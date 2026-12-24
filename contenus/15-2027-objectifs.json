@@ -3,7 +3,7 @@
  "fonction": "objectifs 2027",
  "teinte": "aube",
  "fond": "clair",
- "legende": "Choisis-en 1 à 5, pas plus. Au-delà, aucun n’avance.\nLe tien pour 2027, c’est quoi ? 👇",
+ "legende": "Dans un an, tu seras content d’avoir commencé aujourd’hui.\nTon objectif 2027 en commentaire, on le relit en décembre 👇",
  "hashtags": [
   "objectif2027",
   "nouvelleannee",
@@ -14,13 +14,13 @@
  "slides": [
   {
    "type": "accroche",
-   "titre": "5 objectifs muscu\n*pour 2027*",
-   "sous": "choisis le tien et écris-le en commentaire",
+   "titre": "transforme-toi\n*en 2027*",
+   "sous": "5 objectifs. il t’en faut un seul pour commencer.",
    "perso": "developpe-epaules-h"
   },
   {
    "type": "liste",
-   "titre": "vise un chiffre,\n*pas une envie*",
+   "titre": "un vrai objectif,\n*ça se mesure*",
    "lignes": [
     [
      "ta force",
@@ -41,7 +41,7 @@
   },
   {
    "type": "liste",
-   "titre": "et surtout,\n*tiens-le*",
+   "titre": "ceux qui\n*changent tout*",
    "lignes": [
     [
      "ton rythme",
@@ -54,18 +54,18 @@
      "au maximum, vacances comprises"
     ]
    ],
-   "note": "Tu débutes ? Commence par le rythme. Le reste suit."
+   "note": "Tu débutes ? Commence par le rythme. Le reste suivra."
   },
   {
    "type": "douleur",
-   "titre": "« me remuscler »\n*ne marche pas*",
-   "texte": "Tu ne peux pas savoir si tu avances. Alors en mars, tu laisses tomber. Un chiffre et une date, ça se suit.",
+   "titre": "« je me remets\n*au sport en janvier* »",
+   "texte": "Tu l’as déjà dit l’an dernier. Ce n’est pas la volonté qui t’a manqué. C’est un chiffre, une date et un plan.",
    "perso": "doute-f"
   },
   {
    "type": "app",
-   "titre": "fixe tes objectifs.\n*tiens-les.*",
-   "sous": "Atherys les découpe en 4 étapes et suit chaque séance",
+   "titre": "cette fois,\n*tu as un plan*",
+   "sous": "Choisis tes objectifs 2027, Atherys les découpe en 4 étapes et suit tout",
    "ecrans": [
     "2027-choix"
    ]
