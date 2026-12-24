@@ -1,0 +1,77 @@
+{
+ "theme": "force",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Ne cherche pas 100 kg. Cherche le prochain palier.\nTu pousses combien aujourd’hui ? 👇",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "musculation",
+  "developpecouche",
+  "force"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "100 kg au couché\n*en 2027*",
+   "sous": "le plan, palier par palier",
+   "perso": "developpe-couche-h"
+  },
+  {
+   "type": "liste",
+   "titre": "exemple si tu\n*pousses 82,5 kg*",
+   "lignes": [
+    [
+     "mars",
+     "87,5 kg"
+    ],
+    [
+     "juin",
+     "92,5 kg"
+    ],
+    [
+     "septembre",
+     "97,5 kg"
+    ],
+    [
+     "décembre",
+     "100 kg"
+    ]
+   ],
+   "note": "Tu pars de plus bas ? Garde des paliers de cette taille et vise ton chiffre à toi."
+  },
+  {
+   "type": "choix2",
+   "titre": "ce qui aide à monter",
+   "series": "3 × 6 à 10",
+   "exos": [
+    {
+     "perso": "incline-halteres-h",
+     "nom": "incliné haltères",
+     "note": "Dossier à 30°, pousse les haltères au-dessus du torse"
+    },
+    {
+     "perso": "dips-h",
+     "nom": "dips",
+     "note": "Penche le buste et descends en contrôlant"
+    }
+   ],
+   "puce": "fais les 2"
+  },
+  {
+   "type": "douleur",
+   "titre": "ta charge\n*ne bouge plus ?*",
+   "texte": "Tu testes ton max trop souvent et tu notes rarement tes séries. Ta force a besoin d’un plan, pas d’un coup de chance.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "100 kg,\n*palier par palier*",
+   "sous": "Atherys calcule tes paliers et les valide quand tu notes ta série",
+   "ecrans": [
+    "2027-chemin"
+   ]
+  }
+ ]
+}

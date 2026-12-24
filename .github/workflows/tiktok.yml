@@ -1,8 +1,8 @@
 name: Slideshow du jour
 on:
-  schedule:          # 18 h 07 à Paris, été comme hiver : le script ignore le passage trop tôt et ne renvoie jamais deux fois
-    - cron: '7 16 * * *'
-    - cron: '7 17 * * *'
+  schedule:          # vers 11 h 07 et 18 h 07 à Paris, été comme hiver, avec un passage de rattrapage : le script ignore ce qui est trop tôt ou déjà parti
+    - cron: '7,37 9-10 * * *'
+    - cron: '7,37 16-17 * * *'
   workflow_dispatch:
     inputs:
       code: {description: 'Code TikTok (à coller une seule fois, pour relier le compte)', required: false}
@@ -22,7 +22,7 @@ jobs:
       - run: pip install -q requests cryptography
       - if: inputs.code != ''
         run: python3 publication/tiktok.py connecter
-      - run: python3 publication/tiktok.py preparer ${{ (inputs.code != '' || inputs.action == 'envoyer maintenant') && '--forcer' || '' }}
+      - run: python3 publication/tiktok.py preparer ${{ (inputs.code != '' || inputs.action == 'envoyer maintenant') && '--forcer' || github.event_name != 'schedule' && '--page' || '' }}
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
       - id: pages

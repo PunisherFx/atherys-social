@@ -1,0 +1,78 @@
+{
+ "theme": "régularité",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Compte tes séances de 2026. Combien ? 👇\nEt combien en 2027 ?",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "musculation",
+  "regularite",
+  "discipline"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "180 séances\n*en 2027*",
+   "sous": "l’objectif le plus simple, et le plus utile",
+   "perso": "squat-h"
+  },
+  {
+   "type": "liste",
+   "titre": "choisis\n*ton chiffre*",
+   "lignes": [
+    [
+     "100",
+     "2 séances par semaine",
+     "parfait pour commencer"
+    ],
+    [
+     "150",
+     "3 séances par semaine",
+     "le bon rythme pour progresser"
+    ],
+    [
+     "180",
+     "3 à 4 séances par semaine",
+     "si tu t’entraînes déjà"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "pour\n*les tenir*",
+   "lignes": [
+    [
+     "un jour fixe",
+     "mets-les dans ton agenda",
+     "comme un rendez-vous"
+    ],
+    [
+     "un plan B",
+     "30 minutes si tu es pressé",
+     "elle compte dans le total"
+    ],
+    [
+     "et sinon",
+     "tu rates une séance ?",
+     "fais juste la suivante"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "tu rates une semaine\n*et tu lâches tout ?*",
+   "texte": "Une semaine ratée sur 52, ça ne change rien. Ce qui te ramène au départ, c’est d’arrêter pour de bon.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "compte tes séances,\n*pas tes excuses*",
+   "sous": "Atherys les compte pour toi et te dit combien il en reste",
+   "ecrans": [
+    "2027-suivi"
+   ]
+  }
+ ]
+}

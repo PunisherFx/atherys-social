@@ -1,0 +1,74 @@
+{
+ "theme": "objectifs",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Choisis-en 1 à 5, pas plus. Au-delà, aucun n’avance.\nLe tien pour 2027, c’est quoi ? 👇",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "musculation",
+  "motivation",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "5 objectifs muscu\n*pour 2027*",
+   "sous": "choisis le tien et écris-le en commentaire",
+   "perso": "developpe-epaules-h"
+  },
+  {
+   "type": "liste",
+   "titre": "vise un chiffre,\n*pas une envie*",
+   "lignes": [
+    [
+     "ta force",
+     "100 kg au couché",
+     "ou + 15 kg sur ton exo préféré"
+    ],
+    [
+     "ton corps",
+     "+ 2 cm de tour de bras",
+     "ou de cuisse, ou −5 cm de taille"
+    ],
+    [
+     "un exploit",
+     "ta première traction",
+     "ou 20 d’affilée si tu l’as déjà"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "et surtout,\n*tiens-le*",
+   "lignes": [
+    [
+     "ton rythme",
+     "180 séances dans l’année",
+     "3 à 4 par semaine"
+    ],
+    [
+     "ta limite",
+     "4 semaines sans séance",
+     "au maximum, vacances comprises"
+    ]
+   ],
+   "note": "Tu débutes ? Commence par le rythme. Le reste suit."
+  },
+  {
+   "type": "douleur",
+   "titre": "« me remuscler »\n*ne marche pas*",
+   "texte": "Tu ne peux pas savoir si tu avances. Alors en mars, tu laisses tomber. Un chiffre et une date, ça se suit.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "fixe tes objectifs.\n*tiens-les.*",
+   "sous": "Atherys les découpe en 4 étapes et suit chaque séance",
+   "ecrans": [
+    "2027-choix"
+   ]
+  }
+ ]
+}

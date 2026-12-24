@@ -1,5 +1,6 @@
 """Envoi quotidien en brouillon TikTok, sans intermédiaire (API officielle, post_mode MEDIA_UPLOAD).
-  python3 publication/tiktok.py preparer [--forcer]   choisit les slideshows du jour et fabrique site/ (images + page du jour)
+  python3 publication/tiktok.py preparer [--forcer|--page]   choisit les slideshows dont l'heure est passée et fabrique site/
+                                                      --forcer : le prochain tout de suite ; --page : refait la page sans rien choisir
   python3 publication/tiktok.py envoyer               dépose les brouillons du jour, une fois site/ en ligne
   python3 publication/tiktok.py connecter             échange le code affiché par la page /retour/ contre une connexion durable
 Secrets : TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET. Sans eux, seule la page du jour est mise à jour."""
@@ -45,7 +46,7 @@ const f=Promise.all(u.map(async(x,i)=>new File([await(await fetch(x)).blob()],s.
 v.onclick=async()=>{if(!ok){v.textContent='Images en chargement, réessaie';return}if(!navigator.canShare?.({files:ok})){v.textContent='Appuie longuement sur chaque image';return}try{await navigator.share({files:ok})}catch(e){}};
 l.onclick=async()=>{await navigator.clipboard.writeText(s.querySelector('pre').textContent);l.textContent='Légende copiée ✓'}}"""
     aide='Le brouillon t’attend dans les notifications TikTok. S’il n’y est pas, publie depuis cette page.' if JETON.exists() else 'Enregistre les images, copie la légende, puis crée le post dans TikTok avec un son.'
-    (S/'index.html').write_text(page('Slideshow du jour',f'<h1>Slideshow du jour</h1><p>{aide} Dans TikTok, active « contenu promotionnel » (ta marque) et « contenu généré par IA ».</p>{corps}',js))
+    (S/'index.html').write_text(page('Slideshows du jour',f'<h1>Slideshows du jour</h1><p>{aide} Dans TikTok, active « contenu promotionnel » (ta marque) et « contenu généré par IA ».</p>{corps}',js))
     for f in (R/'publication/verif').glob('*.*'):
         if f.name!='.gitkeep': shutil.copy(f,S)   # fichiers de vérification fournis par TikTok
     if CLE:
@@ -53,16 +54,19 @@ l.onclick=async()=>{await navigator.clipboard.writeText(s.querySelector('pre').t
         (S/'connexion/index.html').write_text(page('Relier TikTok','<h1>Relier TikTok</h1><p>Autorise l’envoi de brouillons sur ton compte.</p><button class="v">Continuer avec TikTok</button>',f"document.querySelector('button').onclick=()=>{{const e=crypto.randomUUID();localStorage.etat=e;location.href='https://www.tiktok.com/v2/auth/authorize/?'+new URLSearchParams({{client_key:{json.dumps(CLE)},response_type:'code',scope:'video.upload',redirect_uri:{json.dumps(SITE+'retour/')},state:e}})}}"))
         (S/'retour/index.html').write_text(page('Compte autorisé','<h1 id="t">Compte autorisé</h1><p id="p">Copie ce code et colle-le tout de suite dans GitHub : il expire vite.</p><section><code></code><button class="v">Copier le code</button></section>',"const q=new URLSearchParams(location.search),c=q.get('code'),b=document.querySelector('button');if(!c||!localStorage.etat||q.get('state')!==localStorage.etat){t.textContent='Connexion non aboutie';p.textContent=q.get('error_description')||'Recommence depuis la page connexion, dans le même navigateur.';document.querySelector('section').remove()}else{document.querySelector('code').textContent=c;b.onclick=async()=>{await navigator.clipboard.writeText(c);b.textContent='Copié ✓'}}"))
 def preparer():
-    j=lire(JOURNAL,[]);auj=[x for x in j if x.get('jour')==JOUR];h=cfg['envoi_a']
-    if '--forcer' in sys.argv:   # relance demandée à la main : un refus net de TikTok peut être retenté, jamais un envoi incertain
+    j=lire(JOURNAL,[]);avant=len(j);j=[x for x in j if not(x.get('jour','9')<JOUR and x['etat']=='pret')]   # jamais parti : il revient en stock
+    auj=[x for x in j if x.get('jour')==JOUR];forcer='--forcer' in sys.argv;H=cfg['envoi_a']
+    if forcer:   # relance demandée à la main : un refus net de TikTok peut être retenté, jamais un envoi incertain
         for x in auj:
             if x['etat']=='refuse': x['etat']='pret'
-        ecrire(j)
-    if not auj and (now.strftime('%H:%M')>=h or '--forcer' in sys.argv):
-        file=pretes(j);auj=[dict(id=id,jour=JOUR,etat='pret') for id,_,_ in file[:cfg['par_jour']]];j+=auj;ecrire(j);reste=(len(file)-len(auj))/cfg['par_jour']
-        print('Choisis :',', '.join(x['id'] for x in auj) or 'aucun');print(f'Stock : {reste:.0f} jour(s)')
+    n=0 if '--page' in sys.argv else sum(h<=now.strftime('%H:%M') for h in H)-len(auj)   # un créneau sauté par GitHub est rattrapé au passage suivant
+    if forcer and len(auj)<len(H) and not any(x['etat']=='pret' for x in auj): n=max(n,1)
+    if n>0:
+        file=pretes(j);neuf=[dict(id=id,jour=JOUR,etat='pret') for id,_,_ in file[:n]];j+=neuf;reste=(len(file)-len(neuf))/len(H)
+        print('Choisis :',', '.join(x['id'] for x in neuf) or 'aucun');print(f'Stock : {reste:.1f} jour(s)')
         if reste<cfg['alerte_stock_jours']: print('::warning::Stock bas : il faut créer de nouveaux slideshows')
-        if not auj: sys.exit('Plus aucun slideshow en stock')
+        if not neuf: sys.exit('Plus aucun slideshow en stock')
+    if n>0 or forcer or len(j)!=avant: ecrire(j)
     dates=[x['jour'] for x in j if x.get('jour')];ecrire_site([x for x in j if x.get('jour')==max(dates,default='')])
 
 # --- envoi
@@ -86,7 +90,7 @@ def envoyer():
             else: raise RuntimeError('images pas en ligne')
             x['etat']='incertain';ecrire(j)   # noté avant l'appel : jamais de second envoi automatique si la réponse se perd
             try: x['publish_id']=appel(acc,'/post/publish/content/init/',dict(media_type='PHOTO',post_mode='MEDIA_UPLOAD',is_aigc=True,post_info=dict(title=t,description=l),source_info=dict(source='PULL_FROM_URL',photo_cover_index=0,photo_images=urls)))['publish_id']
-            except RuntimeError: x['etat']='refuse';raise
+            except RuntimeError as e: x['etat']='pret' if 'too_many_pending' in str(e) else 'refuse';raise   # trop de brouillons en attente : il repartira
             for _ in range(20):
                 s=appel(acc,'/post/publish/status/fetch/',dict(publish_id=x['publish_id']))
                 if s['status']=='FAILED': x['etat']='refuse';raise RuntimeError(s.get('fail_reason'))

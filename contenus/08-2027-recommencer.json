@@ -1,0 +1,78 @@
+{
+ "theme": "mental",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "La motivation s’en va toujours. Le plan, lui, reste.\nTu recommences pour la combientième fois ? Sois honnête 👇",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "musculation",
+  "resolutions",
+  "mental"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "tu recommences\n*tous les ans ?*",
+   "sous": "voici pourquoi ça lâche, et quoi faire",
+   "perso": "doute-h"
+  },
+  {
+   "type": "liste",
+   "titre": "pourquoi\n*ça lâche*",
+   "lignes": [
+    [
+     "trop flou",
+     "« me remettre au sport »",
+     "ça ne dit pas quoi faire lundi"
+    ],
+    [
+     "trop vite",
+     "6 séances par semaine",
+     "après 3 mois sans rien"
+    ],
+    [
+     "trop loin",
+     "un objectif pour décembre",
+     "et rien à fêter avant"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "fais\n*l’inverse*",
+   "lignes": [
+    [
+     "un chiffre",
+     "90 kg, 38 cm, 10 tractions",
+     "tu sais si tu avances"
+    ],
+    [
+     "3 séances",
+     "par semaine, même chargée",
+     "tu en ajouteras plus tard"
+    ],
+    [
+     "4 étapes",
+     "une tous les 3 mois",
+     "une petite victoire à chaque fois"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "en février,\n*l’envie s’en va*",
+   "texte": "C’est normal, ça arrive à tout le monde. Ceux qui continuent ne sont pas plus motivés. Ils savent juste quoi faire ce jour-là.",
+   "perso": "dort-h"
+  },
+  {
+   "type": "app",
+   "titre": "cette année,\n*va au bout*",
+   "sous": "Atherys découpe ton année en 4 étapes, chacune avec sa date",
+   "ecrans": [
+    "2027-chemin"
+   ]
+  }
+ ]
+}

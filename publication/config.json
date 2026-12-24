@@ -1,6 +1,8 @@
 {
- "envoi_a": "18:00",
- "par_jour": 1,
+ "envoi_a": [
+  "11:00",
+  "18:00"
+ ],
  "profil": "atherys",
  "plateformes": [
   "tiktok"
@@ -11,5 +13,5 @@
  "fuseau": "Europe/Paris",
  "visibilite": "PUBLIC_TO_EVERYONE",
  "musique_auto": true,
- "alerte_stock_jours": 4
+ "alerte_stock_jours": 3
 }

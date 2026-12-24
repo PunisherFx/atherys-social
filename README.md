@@ -16,14 +16,14 @@
 Ton : accroche qui promet un résultat, explications en phrases complètes, puis le problème, puis l'app. L'écran montré doit prouver la phrase au-dessus.
 
 ## Publier
-Chaque jour vers 18 h, `.github/workflows/tiktok.yml` :
+Chaque jour vers 11 h et 18 h, `.github/workflows/tiktok.yml` :
 1. choisit le prochain slideshow et met à jour la page du jour (GitHub Pages) ;
 2. dépose le brouillon dans TikTok, si le compte est relié ;
 3. note l'envoi dans `publication/journal.json`.
 
 Il reste à ouvrir la notification TikTok, choisir un son et publier. Si le brouillon n'arrive pas, la page du jour donne les images et la légende.
 
-Réglages dans `publication/config.json` : `envoi_a`, `par_jour` (TikTok accepte 5 brouillons en attente au plus). `"bloque": true` dans un contenu le met de côté.
+Réglages dans `publication/config.json` : `envoi_a`, une heure par brouillon du jour (TikTok accepte 5 brouillons en attente au plus ; garder les heures alignées avec les `cron` de `tiktok.yml`). Ordre de passage : `publication/ordre.json`, puis les numéros. `"bloque": true` dans un contenu le met de côté.
 
 ### Relier TikTok (une fois)
 1. Pages : Settings > Pages > Source « GitHub Actions ». Lancer « Slideshow du jour » avec « mettre la page en ligne ».

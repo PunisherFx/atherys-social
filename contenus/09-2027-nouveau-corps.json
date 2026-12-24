@@ -1,0 +1,84 @@
+{
+ "theme": "corps",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "On commence quand ? 🎆\nIdentifie la personne avec qui tu t’y mets.",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "musculation",
+  "transformationphysique",
+  "nouveaudepart"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "nouvelle année,\n*nouveau corps*",
+   "sous": "ce qui change, mois par mois",
+   "perso": "homme-face"
+  },
+  {
+   "type": "liste",
+   "titre": "si tu t’entraînes\n*3 fois par semaine*",
+   "lignes": [
+    [
+     "mois 1",
+     "tes charges montent vite",
+     "ton corps apprend les gestes"
+    ],
+    [
+     "mois 2 et 3",
+     "tu te sens plus solide",
+     "les escaliers, les courses, le dos"
+    ],
+    [
+     "mois 4 à 6",
+     "ça commence à se voir",
+     "les autres le remarquent"
+    ],
+    [
+     "mois 12",
+     "ressors ta photo",
+     "et compare avec janvier"
+    ]
+   ],
+   "note": "Des repères, pas une promesse : ton sommeil, tes repas et ton point de départ comptent aussi."
+  },
+  {
+   "type": "liste",
+   "titre": "le 1er janvier,\n*note ton départ*",
+   "lignes": [
+    [
+     "1 photo",
+     "même lumière, même pose",
+     "garde-la pour toi"
+    ],
+    [
+     "le mètre",
+     "bras, taille, cuisses",
+     "une fois par mois, le matin"
+    ],
+    [
+     "tes charges",
+     "sur 3 exos",
+     "elles bougent en premier"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "« je ne vois\n*aucun résultat* »",
+   "texte": "Tu te regardes tous les jours, alors tu ne vois rien. Sans point de départ, tu crois que ça ne marche pas. Et tu arrêtes trop tôt.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "regarde\n*le chemin parcouru*",
+   "sous": "Atherys suit tes charges, tes mesures et tes séances toute l’année",
+   "ecrans": [
+    "2027-suivi"
+   ]
+  }
+ ]
+}

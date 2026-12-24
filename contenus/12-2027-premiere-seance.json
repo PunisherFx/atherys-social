@@ -1,0 +1,76 @@
+{
+ "theme": "débuter",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Envoie-la à la personne qui « commence en janvier » 👀\nTu commences quel jour ?",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "musculation",
+  "debutante",
+  "premiereseance"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "peur d’aller à la salle\n*en janvier ?*",
+   "sous": "ta première séance, sans te sentir perdue",
+   "perso": "doute-f"
+  },
+  {
+   "type": "liste",
+   "titre": "avant\n*d’y aller*",
+   "lignes": [
+    [
+     "l’heure",
+     "évite 18 h à 20 h",
+     "c’est souvent l’heure de pointe"
+    ],
+    [
+     "la tenue",
+     "celle où tu es à l’aise",
+     "et des baskets, ça suffit"
+    ],
+    [
+     "le plan",
+     "3 exos, 40 minutes",
+     "écrits avant de partir"
+    ]
+   ]
+  },
+  {
+   "type": "choix2",
+   "titre": "jambes et fessiers",
+   "series": "3 × 10 à 12",
+   "exos": [
+    {
+     "perso": "presse-cuisses-f",
+     "nom": "presse à cuisses",
+     "note": "Plie les genoux à 90°, puis pousse sans les verrouiller"
+    },
+    {
+     "perso": "abduction-f",
+     "nom": "abduction",
+     "note": "Écarte les genoux et reviens lentement"
+    }
+   ],
+   "puce": "fais les 2"
+  },
+  {
+   "type": "douleur",
+   "titre": "puis le dos :\n*tirage vertical*",
+   "texte": "3 × 10 à 12. Tire la barre jusqu’au haut de ta poitrine, puis remonte lentement. Choisis une charge qui te laisse 2 ou 3 répétitions en réserve.",
+   "perso": "tirage-vertical-f"
+  },
+  {
+   "type": "app",
+   "titre": "entre dans la salle\n*en sachant quoi faire*",
+   "sous": "Atherys prépare ta séance et suit ton objectif 2027",
+   "ecrans": [
+    "programme",
+    "2027-choix"
+   ]
+  }
+ ]
+}

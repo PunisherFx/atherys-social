@@ -1,0 +1,80 @@
+{
+ "theme": "exploit",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "4 étapes, une tous les 3 mois. Enregistre-la et commence par la 1 💪\nTu en es à laquelle ? 👇",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "musculation",
+  "traction",
+  "musculationfemme"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "ta première traction\n*en 2027*",
+   "sous": "même si tu pars de zéro. enregistre ça.",
+   "perso": "tirage-vertical-f"
+  },
+  {
+   "type": "liste",
+   "titre": "le chemin\n*en 4 étapes*",
+   "lignes": [
+    [
+     "mars",
+     "10 tirages scapulaires",
+     "bras tendus, baisse les épaules"
+    ],
+    [
+     "juin",
+     "12 rowings australiens",
+     "corps droit sous une barre basse"
+    ],
+    [
+     "septembre",
+     "8 tractions assistées",
+     "avec un élastique ou la machine"
+    ],
+    [
+     "décembre",
+     "ta première traction"
+    ]
+   ],
+   "note": "Tu passes une étape plus tôt ? Enchaîne avec la suivante."
+  },
+  {
+   "type": "choix2",
+   "titre": "en plus, à la salle",
+   "series": "3 × 8 à 12",
+   "exos": [
+    {
+     "perso": "tirage-vertical-f",
+     "nom": "tirage vertical",
+     "note": "Tire la barre jusqu’au haut de ta poitrine"
+    },
+    {
+     "perso": "rowing-haltere-f",
+     "nom": "rowing haltère",
+     "note": "Tire le coude vers ta hanche, dos plat"
+    }
+   ],
+   "puce": "2 fois par semaine"
+  },
+  {
+   "type": "douleur",
+   "titre": "« je suis trop faible\n*pour ça* »",
+   "texte": "Non. Tu essaies juste la dernière étape en premier. Personne ne commence par la traction complète.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "une étape\n*après l’autre*",
+   "sous": "Atherys te montre le chemin et garde ton meilleur score",
+   "ecrans": [
+    "2027-traction"
+   ]
+  }
+ ]
+}

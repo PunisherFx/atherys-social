@@ -18,9 +18,9 @@ def entetes(**k):
     if not c: sys.exit('UPLOAD_POST_API_KEY manquante')
     return {'Authorization':'Apikey '+c,**k}
 def pretes(j):
-    """Slideshows rendus, jamais publiés, dans l'ordre des numéros. "bloque": true dans le contenu met un post de côté."""
-    faits={x['id'] for x in j if not x.get('prive')};out=[]
-    for f in sorted((R/'contenus').glob('*.json')):
+    """Slideshows rendus, jamais publiés, dans l'ordre de publication/ordre.json puis des numéros. "bloque": true dans le contenu met un post de côté."""
+    faits={x['id'] for x in j if not x.get('prive')};out=[];rang={x:i for i,x in enumerate(lire(R/'publication/ordre.json',[]))}
+    for f in sorted((R/'contenus').glob('*.json'),key=lambda f:(rang.get(f.stem,999),f.stem)):
         c=json.loads(f.read_text());im=sorted((R/'sorties'/f.stem).glob('*.jpg'))
         if f.stem in faits or c.get('bloque'): continue
         if len(im)!=len(c['slides']): print(f'⚠ {f.stem} : images absentes ou périmées, ignoré');continue
