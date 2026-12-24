@@ -54,6 +54,10 @@ l.onclick=async()=>{await navigator.clipboard.writeText(s.querySelector('pre').t
         (S/'retour/index.html').write_text(page('Compte autorisé','<h1 id="t">Compte autorisé</h1><p id="p">Copie ce code et colle-le tout de suite dans GitHub : il expire vite.</p><section><code></code><button class="v">Copier le code</button></section>',"const q=new URLSearchParams(location.search),c=q.get('code'),b=document.querySelector('button');if(!c||!localStorage.etat||q.get('state')!==localStorage.etat){t.textContent='Connexion non aboutie';p.textContent=q.get('error_description')||'Recommence depuis la page connexion, dans le même navigateur.';document.querySelector('section').remove()}else{document.querySelector('code').textContent=c;b.onclick=async()=>{await navigator.clipboard.writeText(c);b.textContent='Copié ✓'}}"))
 def preparer():
     j=lire(JOURNAL,[]);auj=[x for x in j if x.get('jour')==JOUR];h=cfg['envoi_a']
+    if '--forcer' in sys.argv:   # relance demandée à la main : un refus net de TikTok peut être retenté, jamais un envoi incertain
+        for x in auj:
+            if x['etat']=='refuse': x['etat']='pret'
+        ecrire(j)
     if not auj and (now.strftime('%H:%M')>=h or '--forcer' in sys.argv):
         file=pretes(j);auj=[dict(id=id,jour=JOUR,etat='pret') for id,_,_ in file[:cfg['par_jour']]];j+=auj;ecrire(j);reste=(len(file)-len(auj))/cfg['par_jour']
         print('Choisis :',', '.join(x['id'] for x in auj) or 'aucun');print(f'Stock : {reste:.0f} jour(s)')
