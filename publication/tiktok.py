@@ -10,7 +10,7 @@ import requests
 from cryptography.fernet import Fernet,InvalidToken
 from publier import R,JOURNAL,lire,ecrire,pretes
 API=os.environ.get('TIKTOK_API','https://open.tiktokapis.com/v2')
-CLE,SECRET=os.environ.get('TIKTOK_CLIENT_KEY',''),os.environ.get('TIKTOK_CLIENT_SECRET','')
+CLE,SECRET=(os.environ.get(k,'').strip() for k in('TIKTOK_CLIENT_KEY','TIKTOK_CLIENT_SECRET'))   # strip : un retour à la ligne se glisse vite dans un copier-coller
 _p,_,_d=os.environ.get('GITHUB_REPOSITORY','local/atherys-social').partition('/')
 SITE=os.environ.get('SITE_URL',f'https://{_p.lower()}.github.io/{_d}/')
 JETON=R/'publication/connexion.enc'
