@@ -5,8 +5,8 @@ on:
     - cron: '7 17 * * *'
   workflow_dispatch:
     inputs:
-      action: {description: 'Action', type: choice, options: [mettre la page en ligne, envoyer maintenant, relier TikTok], default: mettre la page en ligne}
-      code: {description: 'Code affiché après la connexion TikTok (seulement pour « relier TikTok »)', required: false}
+      code: {description: 'Code TikTok (à coller une seule fois, pour relier le compte)', required: false}
+      action: {description: 'Sans code : que faire ?', type: choice, options: [mettre la page en ligne, envoyer maintenant], default: mettre la page en ligne}
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: {group: tiktok}
 jobs:
@@ -20,17 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests cryptography
-      - if: inputs.action == 'relier TikTok'
+      - if: inputs.code != ''
         run: python3 publication/tiktok.py connecter
-      - if: inputs.action != 'relier TikTok'
-        run: python3 publication/tiktok.py preparer ${{ inputs.action == 'envoyer maintenant' && '--forcer' || '' }}
-      - if: inputs.action != 'relier TikTok'
-        uses: actions/upload-pages-artifact@v3
+      - run: python3 publication/tiktok.py preparer ${{ (inputs.code != '' || inputs.action == 'envoyer maintenant') && '--forcer' || '' }}
+      - uses: actions/upload-pages-artifact@v3
         with: {path: site}
-      - if: inputs.action != 'relier TikTok'
-        id: pages
+      - id: pages
         uses: actions/deploy-pages@v4
-      - if: github.event_name == 'schedule' || inputs.action == 'envoyer maintenant'
+      - if: github.event_name == 'schedule' || inputs.action == 'envoyer maintenant' || inputs.code != ''
         run: python3 publication/tiktok.py envoyer
       - name: Garder le journal et la connexion
         if: always()

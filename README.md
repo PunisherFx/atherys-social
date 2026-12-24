@@ -30,6 +30,6 @@ Réglages dans `publication/config.json` : `envoi_a`, `par_jour` (TikTok accepte
 2. developers.tiktok.com : créer l'application, puis un Sandbox avec Login Kit et Content Posting API (`video.upload`), son compte en « target user », et l'adresse de retour `<page>/retour/`.
 3. Vérifier l'adresse de la page dans « URL properties » (type URL prefix) : mettre le fichier fourni dans `publication/verif/`, puis relancer « mettre la page en ligne ».
 4. Secrets GitHub : `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`. Relancer « mettre la page en ligne ».
-5. Ouvrir `<page>/connexion/`, autoriser, copier le code, lancer « relier TikTok » avec ce code.
+5. Ouvrir `<page>/connexion/`, autoriser, copier le code, lancer « Slideshow du jour » en le collant dans « Code TikTok » : le compte est relié et le brouillon part.
 
 `publication/publier.py` et `publier.yml` : variante Upload-Post (payante, tout automatique), non active.
