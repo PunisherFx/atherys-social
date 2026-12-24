@@ -1,0 +1,72 @@
+{
+ "theme": "entrainement",
+ "fonction": "récupération par muscle",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Les 3 parties de l’épaule en une séance. Enregistre 💾\nTu fais l’arrière d’épaule, toi ? 👇",
+ "hashtags": [
+  "epaules",
+  "elevationslaterales",
+  "musculation",
+  "vtaper",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "parais plus large\n*sans gros bras*",
+   "sous": "tout se joue sur les épaules",
+   "perso": "elevations-laterales-f"
+  },
+  {
+   "type": "choix2",
+   "titre": "1 · la largeur",
+   "series": "4 × 10 à 15",
+   "exos": [
+    {
+     "perso": "elevations-laterales-f",
+     "nom": "élévations latérales",
+     "note": "Lève les bras sur les côtés, jusqu’à hauteur d’épaule"
+    },
+    {
+     "perso": "developpe-epaules-h",
+     "nom": "développé haltères",
+     "note": "Pousse au-dessus de ta tête, sans cambrer le dos"
+    }
+   ],
+   "puce": "fais les deux"
+  },
+  {
+   "type": "choix2",
+   "titre": "2 · l’arrière",
+   "series": "3 × 12 à 20",
+   "exos": [
+    {
+     "perso": "oiseau-f",
+     "nom": "oiseau",
+     "note": "Buste penché, ouvre les bras sur les côtés"
+    },
+    {
+     "perso": "face-pull-h",
+     "nom": "face pull",
+     "note": "Tire la corde vers ton visage, coudes hauts"
+    }
+   ],
+   "puce": "choisis 1"
+  },
+  {
+   "type": "douleur",
+   "titre": "épaules hier,\n*pecs aujourd’hui ?*",
+   "texte": "Tes épaules travaillent aussi au développé couché. Si elles n’ont pas récupéré, c’est toute ta séance qui baisse.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "sache quel muscle\n*est prêt.*",
+   "sous": "Atherys suit la récupération de chacun de tes muscles",
+   "ecrans": [
+    "muscles"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "theme": "entrainement",
+ "fonction": "charges ajustées",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "5 mouvements, 3 fois par semaine, et tu travailles tout le corps. Enregistre-la pour ta prochaine séance 💪\nTu prends quel exo en 1 ? 👇",
+ "hashtags": [
+  "fullbody",
+  "musculation",
+  "prisedemuscle",
+  "programmemusculation",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "prends du muscle\navec *3 h par semaine*",
+   "sous": "3 séances d’1 h, 5 exos. enregistre ça.",
+   "perso": "homme-face"
+  },
+  {
+   "type": "choix2",
+   "titre": "1 · jambes",
+   "series": "3 × 6 à 10",
+   "exos": [
+    {
+     "perso": "squat-h",
+     "nom": "squat barre",
+     "note": "Descends jusqu’à avoir les cuisses à l’horizontale"
+    },
+    {
+     "perso": "presse-cuisses-f",
+     "nom": "presse à cuisses",
+     "note": "Plie les genoux à 90°, puis pousse sans les verrouiller"
+    }
+   ]
+  },
+  {
+   "type": "choix2",
+   "titre": "2 · pecs",
+   "series": "3 × 6 à 10",
+   "exos": [
+    {
+     "perso": "developpe-couche-h",
+     "nom": "développé couché",
+     "note": "Descends la barre jusqu’à toucher ta poitrine"
+    },
+    {
+     "perso": "incline-halteres-h",
+     "nom": "incliné haltères",
+     "note": "Dossier à 30°, pousse les haltères au-dessus du torse"
+    }
+   ]
+  },
+  {
+   "type": "choix2",
+   "titre": "3 · dos",
+   "series": "3 × 6 à 12",
+   "exos": [
+    {
+     "perso": "tractions-h",
+     "nom": "tractions",
+     "note": "Monte jusqu’à passer le menton au-dessus de la barre"
+    },
+    {
+     "perso": "tirage-vertical-f",
+     "nom": "tirage vertical",
+     "note": "Tire la barre jusqu’au haut de ta poitrine"
+    }
+   ]
+  },
+  {
+   "type": "choix2",
+   "titre": "4 · fessiers + ischios",
+   "series": "3 × 8 à 12",
+   "exos": [
+    {
+     "perso": "souleve-roumain-h",
+     "nom": "soulevé roumain",
+     "note": "Garde le dos droit et recule les fesses, barre près des jambes"
+    },
+    {
+     "perso": "hip-thrust-f",
+     "nom": "hip thrust",
+     "note": "Monte les hanches et serre les fessiers 1 seconde"
+    }
+   ]
+  },
+  {
+   "type": "choix2",
+   "titre": "5 · épaules",
+   "series": "3 × 10 à 15",
+   "exos": [
+    {
+     "perso": "elevations-laterales-f",
+     "nom": "élévations latérales",
+     "note": "Lève les bras sur les côtés, jusqu’à hauteur d’épaule"
+    },
+    {
+     "perso": "developpe-epaules-h",
+     "nom": "développé haltères",
+     "note": "Pousse au-dessus de ta tête, sans cambrer le dos"
+    }
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "le programme, tu l’as.\n*et dans 3 semaines ?*",
+   "texte": "Tu ne sais plus combien tu as mis. Tu reprends la même charge. Et tes muscles n’ont plus aucune raison de grossir.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "arrête de deviner.\n*progresse.*",
+   "sous": "Atherys choisit ta charge et la monte dès que tu tiens tes répétitions",
+   "ecrans": [
+    "serie"
+   ],
+   "zoom": [
+    "+ 2,5 kg",
+    "8 répétitions propres la dernière fois"
+   ]
+  }
+ ]
+}

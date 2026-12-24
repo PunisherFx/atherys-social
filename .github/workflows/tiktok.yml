@@ -1,0 +1,41 @@
+name: Slideshow du jour
+on:
+  schedule:          # 18 h 07 à Paris, été comme hiver : le script ignore le passage trop tôt et ne renvoie jamais deux fois
+    - cron: '7 16 * * *'
+    - cron: '7 17 * * *'
+  workflow_dispatch:
+    inputs:
+      action: {description: 'Action', type: choice, options: [mettre la page en ligne, envoyer maintenant, relier TikTok], default: mettre la page en ligne}
+      code: {description: 'Code affiché après la connexion TikTok (seulement pour « relier TikTok »)', required: false}
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: tiktok}
+jobs:
+  jour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: {name: github-pages, url: '${{ steps.pages.outputs.page_url }}'}
+    env:
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests cryptography
+      - if: inputs.action == 'relier TikTok'
+        run: python3 publication/tiktok.py connecter
+      - if: inputs.action != 'relier TikTok'
+        run: python3 publication/tiktok.py preparer ${{ inputs.action == 'envoyer maintenant' && '--forcer' || '' }}
+      - if: inputs.action != 'relier TikTok'
+        uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - if: inputs.action != 'relier TikTok'
+        id: pages
+        uses: actions/deploy-pages@v4
+      - if: github.event_name == 'schedule' || inputs.action == 'envoyer maintenant'
+        run: python3 publication/tiktok.py envoyer
+      - name: Garder le journal et la connexion
+        if: always()
+        run: |
+          git add -A publication
+          git diff --cached --quiet && exit 0
+          git config user.name "publication-bot"; git config user.email "actions@users.noreply.github.com"
+          git commit -qm "Journal de publication" && git pull -q --rebase && git push -q

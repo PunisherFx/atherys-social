@@ -1,0 +1,104 @@
+{
+ "theme": "nutrition",
+ "fonction": "photo du repas",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Enregistre pour tes prochaines courses 🛒 Valeurs moyennes, elles varient selon le produit.\nTu en es à combien par jour ? 👇",
+ "hashtags": [
+  "proteines",
+  "nutrition",
+  "repasproteine",
+  "musculation",
+  "mealprep"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "30 g de protéines,\n*ça fait quoi ?*",
+   "sous": "en vrai, dans ton assiette",
+   "perso": "repas-f"
+  },
+  {
+   "type": "liste",
+   "titre": "30 g de protéines,\n*c’est…*",
+   "lignes": [
+    [
+     "100 g",
+     "de blanc de poulet cuit"
+    ],
+    [
+     "115 g",
+     "de thon au naturel",
+     "une boîte égouttée environ"
+    ],
+    [
+     "5 œufs",
+     "de taille moyenne"
+    ],
+    [
+     "300 g",
+     "de skyr nature"
+    ]
+   ],
+   "note": "Valeurs moyennes arrondies : regarde l’étiquette de ton produit."
+  },
+  {
+   "type": "liste",
+   "titre": "et *sans viande*",
+   "lignes": [
+    [
+     "200 g",
+     "de tofu ferme"
+    ],
+    [
+     "330 g",
+     "de lentilles cuites"
+    ],
+    [
+     "115 g",
+     "de cacahuètes",
+     "environ 700 kcal, attention"
+    ]
+   ],
+   "note": "Varie les sources sur la journée : céréales et légumes secs se complètent."
+  },
+  {
+   "type": "liste",
+   "titre": "combien\n*il t’en faut ?*",
+   "lignes": [
+    [
+     "60 kg",
+     "environ 95 g par jour"
+    ],
+    [
+     "70 kg",
+     "environ 110 g par jour"
+    ],
+    [
+     "80 kg",
+     "environ 130 g par jour"
+    ],
+    [
+     "90 kg",
+     "environ 145 g par jour"
+    ]
+   ],
+   "sous": "environ 1,6 g par kilo pour prendre du muscle",
+   "note": "Repère pour un adulte en bonne santé. Maladie rénale ou grossesse : demande à ton médecin."
+  },
+  {
+   "type": "douleur",
+   "titre": "tu crois en manger\n*assez ?*",
+   "texte": "Sans compter, c’est facile de se tromper. Et tout peser à chaque repas, personne ne tient 2 semaines.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "une photo.\n*c’est compté.*",
+   "sous": "Atherys reconnaît ton plat et estime calories et protéines",
+   "ecrans": [
+    "scan"
+   ]
+  }
+ ]
+}

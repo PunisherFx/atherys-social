@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+/archives/
+/mannequin/
+/apercus/
+assets/exos/
+/site/
+*.zip

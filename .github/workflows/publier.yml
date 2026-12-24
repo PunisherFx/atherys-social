@@ -1,0 +1,27 @@
+name: Upload-Post (option payante, non active)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'Mode', type: choice, options: [essai, prive, normal], default: essai}
+permissions: {contents: write}
+concurrency: publier
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          MODE: ${{ inputs.mode || 'normal' }}
+        run: |
+          case "$MODE" in essai) a=--essai;; prive) a=--prive;; *) a=;; esac
+          python3 publication/publier.py $a
+      - name: Enregistrer le journal
+        if: always()
+        run: |
+          [ -f publication/journal.json ] || exit 0
+          git add publication/journal.json
+          git diff --cached --quiet && exit 0
+          git config user.name "publication-bot"; git config user.email "actions@users.noreply.github.com"
+          git commit -m "Journal de publication" && git push

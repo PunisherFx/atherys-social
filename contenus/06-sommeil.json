@@ -1,0 +1,80 @@
+{
+ "theme": "récupération",
+ "fonction": "santé et sommeil",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Combien d’heures cette nuit ? Sois honnête 😴",
+ "hashtags": [
+  "sommeil",
+  "recuperation",
+  "musculation",
+  "prisedemuscle",
+  "conseilsport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "mal dormi ?\n*lis ça avant ta séance*",
+   "sous": "tu n’es pas obligé de l’annuler",
+   "perso": "dort-h"
+  },
+  {
+   "type": "liste",
+   "titre": "adapte\n*ta séance*",
+   "lignes": [
+    [
+     "7 h et +",
+     "fais ta séance normale"
+    ],
+    [
+     "5 à 7 h",
+     "enlève 1 série par exo",
+     "et garde tes charges si ça passe"
+    ],
+    [
+     "- de 5 h",
+     "baisse la charge de 10 %",
+     "ou fais une séance courte"
+    ],
+    [
+     "2 nuits",
+     "ratées de suite : repos ou marche"
+    ]
+   ],
+   "note": "Des repères, pas des règles : ta forme du jour compte plus que le chiffre."
+  },
+  {
+   "type": "liste",
+   "titre": "dors mieux\n*dès ce soir*",
+   "lignes": [
+    [
+     "même heure",
+     "chaque matin au lever, week-end compris"
+    ],
+    [
+     "8 h avant",
+     "le coucher : dernier café"
+    ],
+    [
+     "18 °C",
+     "environ dans la chambre",
+     "et la lumière coupée"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "tu forces\n*les mauvais jours ?*",
+   "texte": "Tu rates tes séries, tu doutes, tu sautes la séance suivante. Alors qu’il suffisait d’alléger un peu.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "sache quand forcer.\n*et quand alléger.*",
+   "sous": "Atherys lit ton sommeil avec ta montre et ajuste tes charges",
+   "ecrans": [
+    "sante"
+   ]
+  }
+ ]
+}

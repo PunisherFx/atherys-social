@@ -1,0 +1,140 @@
+{
+ "theme": "tier list",
+ "fonction": "coach Enzo",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Pas d’accord avec le classement ? Donne le tien en commentaire 👇",
+ "hashtags": [
+  "tierlist",
+  "dos",
+  "tractions",
+  "musculation",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "exos dos :\n*la tier list*",
+   "sous": "le n° 1 est gratuit, et tu l’évites sûrement",
+   "perso": "tractions-h"
+  },
+  {
+   "type": "tier",
+   "titre": "le classement",
+   "rangs": [
+    [
+     "S",
+     [
+      [
+       "tractions-h",
+       "tractions"
+      ],
+      [
+       "tirage-vertical-f",
+       "tirage vertical"
+      ]
+     ]
+    ],
+    [
+     "A",
+     [
+      [
+       "rowing-barre-h",
+       "rowing barre"
+      ],
+      [
+       "rowing-haltere-f",
+       "rowing haltère"
+      ]
+     ]
+    ],
+    [
+     "B",
+     [
+      [
+       "face-pull-h",
+       "face pull"
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "souleve-roumain-h",
+       "soulevé roumain"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "choix2",
+   "titre": "rang S",
+   "series": "3 × 6 à 12",
+   "exos": [
+    {
+     "perso": "tractions-h",
+     "nom": "tractions",
+     "note": "Monte jusqu’à passer le menton au-dessus de la barre"
+    },
+    {
+     "perso": "tirage-vertical-f",
+     "nom": "tirage vertical",
+     "note": "Tire la barre jusqu’au haut de ta poitrine"
+    }
+   ],
+   "puce": "pour la largeur"
+  },
+  {
+   "type": "choix2",
+   "titre": "rang A",
+   "series": "3 × 8 à 12",
+   "exos": [
+    {
+     "perso": "rowing-barre-h",
+     "nom": "rowing barre",
+     "note": "Buste penché, dos droit, tire la barre vers ton nombril"
+    },
+    {
+     "perso": "rowing-haltere-f",
+     "nom": "rowing haltère",
+     "note": "Tire l’haltère vers ta hanche, coude près du corps"
+    }
+   ],
+   "puce": "pour l’épaisseur"
+  },
+  {
+   "type": "choix2",
+   "titre": "rangs B et C",
+   "series": "pas inutiles",
+   "exos": [
+    {
+     "perso": "face-pull-h",
+     "nom": "face pull",
+     "note": "Travaille surtout l’arrière d’épaule, pas le dos"
+    },
+    {
+     "perso": "souleve-roumain-h",
+     "nom": "soulevé roumain",
+     "note": "Excellent pour les ischios, mais ton dos ne fait que tenir"
+    }
+   ],
+   "puce": "à leur place"
+  },
+  {
+   "type": "douleur",
+   "titre": "tu sais quoi faire.\n*mais pour toi ?*",
+   "texte": "Mal au coude, pas de barre, 30 minutes devant toi : une tier list ne s’adapte pas à ta journée.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "demande à Enzo.\n*il adapte tout.*",
+   "sous": "ton coach IA connaît ton programme et change ta séance avec toi",
+   "ecrans": [
+    "coach"
+   ]
+  }
+ ]
+}

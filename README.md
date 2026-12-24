@@ -1,0 +1,35 @@
+# Atherys : slideshows automatiques
+
+| Dossier | Rôle |
+|---|---|
+| `contenus/NN-nom.json` | texte de chaque slideshow ; le numéro donne l'ordre de publication |
+| `assets/persos/` | personnages 3D (PNG d'origine) ; `net/` = version recadrée utilisée par le moteur |
+| `assets/ecrans/` | écrans de l'app |
+| `sorties/` | images prêtes à publier et légende |
+| `publication/` | réglages, envoi, et `journal.json` (ce qui est déjà parti) |
+
+## Créer
+1. Nouveau personnage : le déposer dans `assets/persos/`, puis `python3 moteur/detourer.py`.
+2. Écrire `contenus/NN-nom.json`. Types de slide : `accroche`, `choix2`, `liste`, `tier`, `douleur`, `app` (toujours en dernier).
+3. `node moteur/slides.mjs NN-nom` (demande Playwright ; sans argument : tout refaire). Regarder les images.
+
+Ton : accroche qui promet un résultat, explications en phrases complètes, puis le problème, puis l'app. L'écran montré doit prouver la phrase au-dessus.
+
+## Publier
+Chaque jour vers 18 h, `.github/workflows/tiktok.yml` :
+1. choisit le prochain slideshow et met à jour la page du jour (GitHub Pages) ;
+2. dépose le brouillon dans TikTok, si le compte est relié ;
+3. note l'envoi dans `publication/journal.json`.
+
+Il reste à ouvrir la notification TikTok, choisir un son et publier. Si le brouillon n'arrive pas, la page du jour donne les images et la légende.
+
+Réglages dans `publication/config.json` : `envoi_a`, `par_jour` (TikTok accepte 5 brouillons en attente au plus). `"bloque": true` dans un contenu le met de côté.
+
+### Relier TikTok (une fois)
+1. Pages : Settings > Pages > Source « GitHub Actions ». Lancer « Slideshow du jour » avec « mettre la page en ligne ».
+2. developers.tiktok.com : créer l'application, puis un Sandbox avec Login Kit et Content Posting API (`video.upload`), son compte en « target user », et l'adresse de retour `<page>/retour/`.
+3. Vérifier l'adresse de la page dans « URL properties » (type URL prefix) : mettre le fichier fourni dans `publication/verif/`, puis relancer « mettre la page en ligne ».
+4. Secrets GitHub : `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`. Relancer « mettre la page en ligne ».
+5. Ouvrir `<page>/connexion/`, autoriser, copier le code, lancer « relier TikTok » avec ce code.
+
+`publication/publier.py` et `publier.yml` : variante Upload-Post (payante, tout automatique), non active.

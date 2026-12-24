@@ -1,0 +1,90 @@
+{
+ "theme": "entrainement",
+ "fonction": "records",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "4 exos pour des pecs complets. Enregistre pour lundi 😏\nTu couches combien ? 👇",
+ "hashtags": [
+  "pecs",
+  "developpecouche",
+  "musculation",
+  "prisedemuscle",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "des gros pecs\n*en 4 exos*",
+   "sous": "et l’erreur qui bloque ton développé couché",
+   "perso": "developpe-couche-h"
+  },
+  {
+   "type": "choix2",
+   "titre": "1 · la base",
+   "series": "4 × 6 à 8",
+   "exos": [
+    {
+     "perso": "developpe-couche-h",
+     "nom": "développé couché",
+     "note": "Descends la barre jusqu’à toucher ta poitrine"
+    },
+    {
+     "perso": "incline-halteres-h",
+     "nom": "incliné haltères",
+     "note": "Dossier à 30°, pousse les haltères au-dessus du torse"
+    }
+   ],
+   "puce": "fais les deux"
+  },
+  {
+   "type": "choix2",
+   "titre": "2 · la finition",
+   "series": "3 × 10 à 15",
+   "exos": [
+    {
+     "perso": "dips-h",
+     "nom": "dips",
+     "note": "Penche le buste en avant et plie les coudes à 90°"
+    },
+    {
+     "perso": "ecarte-poulie-h",
+     "nom": "écarté à la poulie",
+     "note": "Rapproche les mains devant toi, coudes à peine pliés"
+    }
+   ],
+   "puce": "fais les deux"
+  },
+  {
+   "type": "liste",
+   "titre": "l’erreur\n*qui te bloque*",
+   "lignes": [
+    [
+     "trop lourd",
+     "la barre rebondit et tes épaules prennent tout"
+    ],
+    [
+     "trop vite",
+     "descends en 2 à 3 secondes, sans rebond"
+    ],
+    [
+     "trop pareil",
+     "ajoute 1 répétition, puis 2,5 kg"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "bloqué au même poids\n*depuis des mois ?*",
+   "texte": "Ce n’est pas ta génétique. Tu ajoutes du poids au hasard, ou tu n’en ajoutes jamais.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "bats ton record.\n*au bon moment.*",
+   "sous": "Atherys suit chaque série et te dit quand monter la charge",
+   "ecrans": [
+    "record"
+   ]
+  }
+ ]
+}

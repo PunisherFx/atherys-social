@@ -1,0 +1,90 @@
+{
+ "theme": "entrainement",
+ "fonction": "programme sur mesure",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "4 exos, 2 fois par semaine. Enregistre-la pour ta prochaine séance 🍑\nLequel tu sens le plus ? 👇",
+ "hashtags": [
+  "fessiers",
+  "hipthrust",
+  "musculationfemme",
+  "programmefessier",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "tes fessiers\n*ne poussent pas ?*",
+   "sous": "ces 4 exos vont changer ça. enregistre.",
+   "perso": "fessiers-f"
+  },
+  {
+   "type": "choix2",
+   "titre": "1 · le plus lourd",
+   "series": "4 × 6 à 10",
+   "exos": [
+    {
+     "perso": "hip-thrust-f",
+     "nom": "hip thrust",
+     "note": "Monte les hanches et serre les fessiers 1 seconde"
+    },
+    {
+     "perso": "souleve-roumain-h",
+     "nom": "soulevé roumain",
+     "note": "Garde le dos droit et recule les fesses, barre près des jambes"
+    }
+   ],
+   "puce": "fais les deux"
+  },
+  {
+   "type": "choix2",
+   "titre": "2 · la finition",
+   "series": "3 × 10 à 15",
+   "exos": [
+    {
+     "perso": "fente-bulgare-f",
+     "nom": "fente bulgare",
+     "note": "Descends droit vers le sol, en poussant dans le talon avant"
+    },
+    {
+     "perso": "abduction-f",
+     "nom": "abduction",
+     "note": "Écarte les genoux, puis reviens lentement en 3 secondes"
+    }
+   ],
+   "puce": "fais les deux"
+  },
+  {
+   "type": "liste",
+   "titre": "la règle\n*qui change tout*",
+   "lignes": [
+    [
+     "2 fois",
+     "par semaine, avec 2 jours entre les séances"
+    ],
+    [
+     "1 à 3",
+     "répétitions encore possibles à la fin de chaque série"
+    ],
+    [
+     "+ lourd",
+     "dès que tu fais toutes tes répétitions proprement"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "même poids,\n*mêmes fessiers.*",
+   "texte": "Si ton hip thrust est au même poids qu’il y a 2 mois, tes fessiers n’ont aucune raison de changer.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "ne cherche plus\n*quoi faire.*",
+   "sous": "Atherys construit ta semaine selon ton objectif, ton niveau et ton matériel",
+   "ecrans": [
+    "programme"
+   ]
+  }
+ ]
+}
