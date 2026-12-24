@@ -35,6 +35,8 @@ jobs:
       - name: Garder le journal et la connexion
         if: always()
         run: |
+          # page pas mise en ligne : le slideshow du jour reste en stock
+          if [ "${{ steps.pages.outcome }}" != success ]; then git checkout -q -- publication/journal.json 2>/dev/null || rm -f publication/journal.json; fi
           git add -A publication
           git diff --cached --quiet && exit 0
           git config user.name "publication-bot"; git config user.email "actions@users.noreply.github.com"
