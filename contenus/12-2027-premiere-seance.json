@@ -15,7 +15,7 @@
   {
    "type": "accroche",
    "titre": "peur d’aller à la salle\n*en janvier ?*",
-   "sous": "ta première séance, sans te sentir perdue",
+   "sous": "fais ça, et personne ne verra que tu débutes",
    "perso": "doute-f"
   },
   {
@@ -65,8 +65,8 @@
   },
   {
    "type": "app",
-   "titre": "entre dans la salle\n*en sachant quoi faire*",
-   "sous": "Atherys prépare ta séance et suit ton objectif 2027",
+   "titre": "entre dans la salle\n*comme chez toi*",
+   "sous": "Ta séance est prête, exo par exo. Ton objectif 2027 est suivi.",
    "ecrans": [
     "programme",
     "2027-choix"

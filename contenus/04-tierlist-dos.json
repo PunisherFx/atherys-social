@@ -14,8 +14,8 @@
  "slides": [
   {
    "type": "accroche",
-   "titre": "exos dos :\n*la tier list*",
-   "sous": "le n° 1 est gratuit, et tu l’évites sûrement",
+   "titre": "un dos large\n*avec les bons exos*",
+   "sous": "la tier list. le n° 1 est gratuit, et tu l’évites sûrement",
    "perso": "tractions-h"
   },
   {
@@ -130,8 +130,8 @@
   },
   {
    "type": "app",
-   "titre": "demande à Enzo.\n*il adapte tout.*",
-   "sous": "ton coach IA connaît ton programme et change ta séance avec toi",
+   "titre": "un coach\n*qui s’adapte à toi*",
+   "sous": "Dis à Enzo ce qui bloque, il change ta séance avec toi",
    "ecrans": [
     "coach"
    ]

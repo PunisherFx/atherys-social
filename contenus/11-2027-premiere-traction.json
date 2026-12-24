@@ -14,8 +14,8 @@
  "slides": [
   {
    "type": "accroche",
-   "titre": "ta première traction\n*en 2027*",
-   "sous": "même si tu pars de zéro. enregistre ça.",
+   "titre": "zéro traction ?\n*plus pour longtemps*",
+   "sous": "4 étapes pour décrocher la première en 2027",
    "perso": "tirage-vertical-f"
   },
   {
@@ -70,7 +70,7 @@
   },
   {
    "type": "app",
-   "titre": "une étape\n*après l’autre*",
+   "titre": "ta première traction,\n*étape par étape*",
    "sous": "Atherys te montre le chemin et garde ton meilleur score",
    "ecrans": [
     "2027-traction"

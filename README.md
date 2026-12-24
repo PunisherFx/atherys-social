@@ -13,7 +13,7 @@
 2. Écrire `contenus/NN-nom.json`. Types de slide : `accroche`, `choix2`, `liste`, `tier`, `douleur`, `app` (toujours en dernier).
 3. `node moteur/slides.mjs NN-nom` (demande Playwright ; sans argument : tout refaire). Regarder les images.
 
-Ton : accroche qui promet un résultat, explications en phrases complètes, puis le problème, puis l'app. L'écran montré doit prouver la phrase au-dessus.
+Ton : accroche de 2 lignes qui touche un problème précis ou promet un résultat tenable (jamais un titre neutre du type « 5 objectifs »), explications en phrases complètes, puis le problème, puis l'app. L'écran montré doit prouver la phrase au-dessus.
 
 ## Publier
 Chaque jour vers 11 h et 18 h, `.github/workflows/tiktok.yml` :

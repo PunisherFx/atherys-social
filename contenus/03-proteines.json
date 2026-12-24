@@ -3,7 +3,7 @@
  "fonction": "photo du repas",
  "teinte": "aube",
  "fond": "clair",
- "legende": "Enregistre pour tes prochaines courses 🛒 Valeurs moyennes, elles varient selon le produit.\nTu en es à combien par jour ? 👇",
+ "legende": "Tu t’entraînes dur, mais tu manges assez ? Enregistre pour tes prochaines courses 🛒 Valeurs moyennes, elles varient selon le produit.\nTu en es à combien par jour ? 👇",
  "hashtags": [
   "proteines",
   "nutrition",
@@ -14,8 +14,8 @@
  "slides": [
   {
    "type": "accroche",
-   "titre": "30 g de protéines,\n*ça fait quoi ?*",
-   "sous": "en vrai, dans ton assiette",
+   "titre": "tes muscles\n*ont faim*",
+   "sous": "voilà à quoi ressemblent 30 g de protéines",
    "perso": "repas-f"
   },
   {

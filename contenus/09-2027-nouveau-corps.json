@@ -15,7 +15,7 @@
   {
    "type": "accroche",
    "titre": "nouvelle année,\n*nouveau corps*",
-   "sous": "ce qui change, mois par mois",
+   "sous": "ce que tu vas voir changer, mois par mois",
    "perso": "homme-face"
   },
   {
@@ -74,8 +74,8 @@
   },
   {
    "type": "app",
-   "titre": "regarde\n*le chemin parcouru*",
-   "sous": "Atherys suit tes charges, tes mesures et tes séances toute l’année",
+   "titre": "dans un an,\n*tu compares*",
+   "sous": "Atherys garde tes charges, tes mesures et tes séances toute l’année",
    "ecrans": [
     "2027-suivi"
    ]

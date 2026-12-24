@@ -14,8 +14,8 @@
  "slides": [
   {
    "type": "accroche",
-   "titre": "écris *une phrase*\navant le 1er janvier",
-   "sous": "elle te servira le jour où tu voudras arrêter",
+   "titre": "la phrase qui\n*sauve ton année*",
+   "sous": "écris-la avant le 1er janvier",
    "perso": "souleve-roumain-h"
   },
   {
@@ -65,8 +65,8 @@
   },
   {
    "type": "app",
-   "titre": "ta phrase,\n*toute l’année*",
-   "sous": "Atherys la garde avec tes objectifs, et tu peux partager ta carte",
+   "titre": "relis-la le jour\n*où tu veux lâcher*",
+   "sous": "Atherys garde ta phrase avec tes objectifs, toute l’année",
    "ecrans": [
     "2027-carte"
    ]

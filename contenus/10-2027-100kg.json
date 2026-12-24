@@ -3,7 +3,7 @@
  "fonction": "objectifs 2027",
  "teinte": "aube",
  "fond": "clair",
- "legende": "Ne cherche pas 100 kg. Cherche le prochain palier.\nTu pousses combien aujourd’hui ? 👇",
+ "legende": "Ne cherche pas 100 kg. Cherche le prochain palier.\nÉcris ta charge d’aujourd’hui, on compare en décembre 👇",
  "hashtags": [
   "objectif2027",
   "nouvelleannee",
@@ -14,7 +14,7 @@
  "slides": [
   {
    "type": "accroche",
-   "titre": "100 kg au couché\n*en 2027*",
+   "titre": "et si tu poussais\n*100 kg en 2027 ?*",
    "sous": "le plan, palier par palier",
    "perso": "developpe-couche-h"
   },

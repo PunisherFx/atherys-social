@@ -3,7 +3,7 @@
  "fonction": "objectifs 2027",
  "teinte": "aube",
  "fond": "clair",
- "legende": "La motivation s’en va toujours. Le plan, lui, reste.\nTu recommences pour la combientième fois ? Sois honnête 👇",
+ "legende": "Tout le monde commence en janvier. Tu seras encore là en mars ? 👇",
  "hashtags": [
   "objectif2027",
   "nouvelleannee",
@@ -14,13 +14,13 @@
  "slides": [
   {
    "type": "accroche",
-   "titre": "tu recommences\n*tous les ans ?*",
-   "sous": "voici pourquoi ça lâche, et quoi faire",
+   "titre": "2027 ne sera pas\n*comme 2026*",
+   "sous": "si tu évites ces 3 pièges",
    "perso": "doute-h"
   },
   {
    "type": "liste",
-   "titre": "pourquoi\n*ça lâche*",
+   "titre": "les 3 pièges\n*de janvier*",
    "lignes": [
     [
      "trop flou",
@@ -62,13 +62,13 @@
   },
   {
    "type": "douleur",
-   "titre": "en février,\n*l’envie s’en va*",
-   "texte": "C’est normal, ça arrive à tout le monde. Ceux qui continuent ne sont pas plus motivés. Ils savent juste quoi faire ce jour-là.",
+   "titre": "en février,\n*la salle se vide*",
+   "texte": "Ceux qui restent ne sont pas plus motivés que toi. Ils savent juste quoi faire en entrant.",
    "perso": "dort-h"
   },
   {
    "type": "app",
-   "titre": "cette année,\n*va au bout*",
+   "titre": "fais partie de\n*ceux qui restent*",
    "sous": "Atherys découpe ton année en 4 étapes, chacune avec sa date",
    "ecrans": [
     "2027-chemin"
