@@ -44,7 +44,8 @@ def ecrire_site(jours):
 const f=Promise.all(u.map(async(x,i)=>new File([await(await fetch(x)).blob()],s.dataset.id+'-'+(i+1)+'.jpg',{type:'image/jpeg'})));let ok;f.then(x=>ok=x,()=>{});
 v.onclick=async()=>{if(!ok){v.textContent='Images en chargement, réessaie';return}if(!navigator.canShare?.({files:ok})){v.textContent='Appuie longuement sur chaque image';return}try{await navigator.share({files:ok})}catch(e){}};
 l.onclick=async()=>{await navigator.clipboard.writeText(s.querySelector('pre').textContent);l.textContent='Légende copiée ✓'}}"""
-    (S/'index.html').write_text(page('Slideshow du jour',f'<h1>Slideshow du jour</h1><p>Le brouillon t’attend dans les notifications TikTok. S’il n’y est pas, publie depuis cette page. Dans TikTok, active « contenu promotionnel » (ta marque) et « contenu généré par IA ».</p>{corps}',js))
+    aide='Le brouillon t’attend dans les notifications TikTok. S’il n’y est pas, publie depuis cette page.' if JETON.exists() else 'Enregistre les images, copie la légende, puis crée le post dans TikTok avec un son.'
+    (S/'index.html').write_text(page('Slideshow du jour',f'<h1>Slideshow du jour</h1><p>{aide} Dans TikTok, active « contenu promotionnel » (ta marque) et « contenu généré par IA ».</p>{corps}',js))
     for f in (R/'publication/verif').glob('*.*'):
         if f.name!='.gitkeep': shutil.copy(f,S)   # fichiers de vérification fournis par TikTok
     if CLE:
