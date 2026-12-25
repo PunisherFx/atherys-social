@@ -1,0 +1,11 @@
+// node photos.mjs <nom> vues 3 9 : contrôle à 3 s et 9 s ; node photos.mjs <nom> : la vidéo entière dans finies/<nom>.mp4
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
+const {chromium}=createRequire(import.meta.url)('playwright'),D=path.dirname(fileURLToPath(import.meta.url)),A=D+'/../assets',[nom,...a]=process.argv.slice(2),P=`${D}/photos/${nom}`;
+const net=n=>[`${A}/persos/net/${n}.webp`,`${A}/persos/${n}.png`].find(f=>fs.existsSync(f));
+const s=http.createServer((q,r)=>{const u=decodeURI(q.url),f=u=='/'?D+'/photos.html':u=='/script.json'?P+'.json':u=='/temps.json'?P+'/temps.json':u=='/icone.png'?A+'/icone.png':u.startsWith('/perso/')?net(path.basename(u)):u.startsWith('/ecran/')?`${A}/ecrans/${path.basename(u)}.webp`:u.startsWith('/pol/')?`${A}/polices/${path.basename(u)}`:'';if(!f||!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',f.endsWith('html')?'text/html':'application/octet-stream');fs.createReadStream(f).pipe(r)}).listen(0);
+const b=await chromium.launch(),page=async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.log('ERREUR',e.message);process.exitCode=1});await p.goto('http://localhost:'+s.address().port);await p.evaluate(()=>charge());return p};
+const im=async(p,f)=>Buffer.from((await p.evaluate(f=>{dessine(f);return c.toDataURL('image/jpeg',.95)},f)).split(',')[1],'base64');
+if(a[0]=='vues'){const p=await page();for(const t of a.slice(1))fs.writeFileSync(`${D}/w_${t}.jpg`,await im(p,Math.round(t*30)))}
+else{const F=`${D}/fr-${nom}`;fs.rmSync(F,{recursive:true,force:true});fs.mkdirSync(F);const p0=await page(),n=await p0.evaluate(()=>NB),L=[p0,await page(),await page()];let k=0;await Promise.all(L.map(async p=>{let f;while((f=k++)<n)fs.writeFileSync(`${F}/${String(f).padStart(4,'0')}.jpg`,await im(p,f))}));
+ execFileSync('ffmpeg',['-v','error','-y','-framerate','30','-i',F+'/%04d.jpg','-i',P+'/son.wav','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',`${D}/finies/${nom}.mp4`]);console.log(n,'images')}
+await b.close();s.close();

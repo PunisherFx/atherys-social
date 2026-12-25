@@ -1,0 +1,18 @@
+{
+ "scenes": [
+  {"voix": "Tu fais dix exercices par séance, et rien ne change ?", "titre": "10 exos par séance\net *rien ne change ?*", "image": "doute-h"},
+  {"voix": "Cinq suffisent, pour tous tes grands muscles.", "titre": "*5 exos* suffisent", "sous": "pour tous tes grands muscles", "image": "homme-face", "allume": 0.45},
+  {"voix": "Et le dernier, tu l'oublies sûrement.", "titre": "et le dernier,\ntu l'oublies *sûrement*", "mystere": "souleve-roumain-h", "suite": 5},
+  {"voix": "Numéro un : le squatte. Pour les cuisses, et les fessiers.", "numero": 1, "titre": "squat", "sous": "cuisses + fessiers", "image": "squat-h", "allume": 0.6},
+  {"voix": "Numéro deux : le développé couché. Pecs et triceps.", "numero": 2, "titre": "développé couché", "sous": "pecs + triceps", "image": "developpe-couche-h", "allume": 0.65},
+  {"voix": "Numéro trois : le rowing barre. Pour tout le dos.", "numero": 3, "titre": "rowing barre", "sous": "tout ton dos", "image": "rowing-barre-h", "allume": 0.65},
+  {"voix": "Numéro quatre : le développé épaules. Pour une silhouette plus large.", "numero": 4, "titre": "développé épaules", "sous": "une silhouette plus large", "image": "developpe-epaules-h", "allume": 0.6},
+  {"voix": "Et tout ça, tu n'as même pas besoin de le retenir.", "titre": "rien à retenir", "grille": ["squat-h", "developpe-couche-h", "rowing-barre-h", "developpe-epaules-h"]},
+  {"voix": "Atérisse prépare ta séance, et te dit combien mettre sur la barre.", "titre": "atherys\n*prépare ta séance*", "titre2": "et te donne\n*ta charge*", "app": ["programme-complet", "serie-complet"], "avale": true},
+  {"voix": "Numéro cinq : le soulevé de terre roumain.", "numero": 5, "titre": "soulevé de terre\nroumain", "image": "souleve-roumain-h"},
+  {"voix": "L'arrière des cuisses, tu ne le vois pas dans le miroir. Alors tu l'oublies.", "numero": 5, "titre": "l'arrière des cuisses", "sous": "invisible dans le miroir", "image": "souleve-roumain-h", "allume": 0.08, "zoom": [0.36, 0.55, 1.45]},
+  {"voix": "Trois séries de chaque, trois fois par semaine.", "titre": "*3 séries* de chaque", "sous": "3 fois par semaine", "grille": ["squat-h", "developpe-couche-h", "rowing-barre-h", "developpe-epaules-h", "souleve-roumain-h"]},
+  {"voix": "Enregistre la vidéo pour ta prochaine séance.", "titre": "*enregistre-la*\npour ta prochaine séance", "garde": true},
+  {"voix": "Et pour ton programme complet, Atérisse est gratuit pendant trois jours. Le lien est en bio.", "titre": "ton programme\n*complet*", "app": ["programme-complet"], "fin": true}
+ ]
+}

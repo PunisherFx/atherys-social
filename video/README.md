@@ -39,6 +39,15 @@ ffmpeg -framerate 30 -i fr-squat/%04d.jpg -i son.wav -c:v libx264 -crf 17 -pix_f
 
 Règles : un problème, un vrai conseil, une règle, puis la fonction de l'app qui l'applique, et « 3 jours gratuits, lien en bio ». Rien d'important sous y = 1600 (légende TikTok). À la publication, activer « Contenu généré par IA » (exigé par la licence de la voix).
 
+### Format « photos animées » (le plus simple : images fixes + texte + voix)
+Une vidéo = un fichier `photos/<nom>.json` (modèle : `cinq-exos.json`). Chaque scène : `voix` (phrase dite), `titre` (`*mots*` surlignés), `sous`, et au choix `image`, `grille` (4 ou 5 images), `mystere`, `app` (écrans), `garde`, `fin`. `allume` : moment (0 à 1) où les muscles passent en bleu. Images : `assets/persos/`.
+```bash
+v/bin/python photos.py cinq-exos          # voix, son, et minutage calé sur la voix
+node photos.mjs cinq-exos vues 0 5 22     # contrôle
+node photos.mjs cinq-exos                 # finies/cinq-exos.mp4, environ 40 s de calcul
+```
+Structure qui marche : problème, promesse chiffrée, « le dernier… » pour faire rester, l'app avant le dernier point, enregistre, essai gratuit. L'écran de l'app montre le même sujet que la vidéo.
+
 ### Vidéo « duel » (histoire, un seul plan continu)
 `duel.py 0 2` et `duel.py 1 2` en parallèle (images, environ 30 min), `son_duel.py`, puis `node rend.mjs duel tout` (images dans `fr-duel/`). Tout le rythme est dans `duel.html`. Principe à garder : l'app explique l'histoire, et un élément de la scène (ici le « 80 kg ») devient un élément de l'écran de l'app. `sons.py` : effets et mixage communs.
 
