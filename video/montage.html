@@ -3,13 +3,13 @@ const x=c.getContext('2d'),W=1080,H=1920,FPS=30,IM={},DATA={},BL='#5b8dff';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),es=v=>{v=cl(v);return v*v*(3-2*v)},eo=v=>1-Math.pow(1-cl(v),3),pt=(a,b,t)=>eo((t-a)/(b-a));
 async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.webp';try{await i.decode();IM[n]=i}catch(e){}}));for(const v of'AB')DATA[v]=await(await fetch('/im/'+v+'.json')).json();icone=new Image;icone.src='/icone.png';await icone.decode();serie=new Image;serie.src='/serie.webp';await serie.decode();await document.fonts.load('90px Mona');await document.fonts.load('600 40px Geist')}
 let Z={s:1,cx:540,cy:960},icone,serie;
-const im=n=>{if(IM[n])return IM[n];const v=n[0],k=+n.slice(1);for(let d=1;d<48;d++)for(const j of[k-d,k+d]){const m=v+String(j).padStart(2,'0');if(IM[m])return IM[m]}return IM[v=='A'?'A_jambe':'B_quad']};
+const im=n=>{if(!IM[n])throw Error('image absente '+n);return IM[n]};
 function fond(){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H)}
 const BA=.86;function zoom(){const a=Z.s*BA;x.setTransform(a,0,0,a,540*(1-a),430+BA*(Z.cy*(1-Z.s)+DY-430))}
 const DY=70;
 function img(n,a=1){if(a<=0)return;x.globalAlpha=a;zoom();x.drawImage(im(n),0,0,W,H);x.globalAlpha=1}
 function bords(){zoom();for(const[x0,y0,x1,y1,rx,ry,w,h]of[[0,268,0,300,0,0,W,301],[0,1690,0,1500,0,1499,W,421],[32,0,75,0,0,0,76,H],[1048,0,1005,0,1004,0,76,H]]){const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(rx,ry,w,h)}}
-function pose(v,t,a=1){const p=cl(t)*47,i=Math.floor(p),f=p-i;img(v+String(i).padStart(2,'0'),a);if(f>.02&&i<47)img(v+String(i+1).padStart(2,'0'),a*f)}
+const NP=188;function pose(v,t,a=1){img(v+String(Math.round(cl(t)*NP)).padStart(3,'0'),a)}
 function proj(v,q){const M=DATA[v].proj,r=M.map(l=>l[0]*q[0]+l[1]*q[1]+l[2]*q[2]+l[3]);return[(r[0]/r[3]*.5+.5)*W,(.5-r[1]/r[3]*.5)*H]}
 const os=(v,k,n)=>DATA[v].pts[k][n];
 function trace(P,a,l=7,col='#fff',dash,glow=26){if(a<=0||P.length<2)return;zoom();x.globalAlpha=a;x.lineWidth=l;x.lineCap=x.lineJoin='round';x.strokeStyle=col;x.shadowColor=BL;x.shadowBlur=glow;x.setLineDash(dash||[]);x.beginPath();P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();x.stroke();x.setLineDash([]);x.shadowBlur=0;x.globalAlpha=1}

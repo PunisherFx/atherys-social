@@ -5,15 +5,15 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),es=v=>{v=cl(v);return v*v*(3-2*v
 // clés : [[t,valeur],…] avec passage doux de l'une à l'autre
 const cle=(K,t)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0])return lerp(K[i-1][1],K[i][1],es((t-K[i-1][0])/(K[i][0]-K[i-1][0])));return K[K.length-1][1]};
 const IW=760,IH=1160;
-async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.webp';try{await i.decode()}catch(e){return}
-  const k=new OffscreenCanvas(IW,IH),g=k.getContext('2d');g.drawImage(i,0,0);for(const[x0,y0,x1,y1,rx,ry,w,h]of[[0,0,26,0,0,0,26,IH],[IW,0,IW-26,0,IW-26,0,26,IH],[0,IH,0,IH-120,0,IH-120,IW,120],[0,0,0,50,0,0,IW,50]]){const d=g.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,'#000');d.addColorStop(1,'#0000');g.fillStyle=d;g.fillRect(rx,ry,w,h)}IM[n]=k}));
+async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.webp';try{await i.decode();IM[n]=i}catch(e){}}));
  for(const[n,u]of[['icone','/icone.png'],['e80','/ecran/serie-roumain'],['e62','/ecran/serie-roumain-62']]){E[n]=new Image;E[n].src=u;await E[n].decode()}
  await document.fonts.load('90px Mona');await document.fonts.load('600 40px Geist')}
-const im=(s,k)=>{for(let d=0;d<36;d++)for(const j of[k-d,k+d]){const m=IM[s+String(j).padStart(2,'0')];if(m)return m}return IM[Object.keys(IM)[0]]};
+const NP=140,im=(s,k)=>{const m=IM[s+String(k).padStart(3,'0')];if(!m)throw Error('image absente '+s+k);return m};
 const T1=new OffscreenCanvas(IW,IH),g1=T1.getContext('2d');
 // personnage : q profondeur, B = {L,M,H} dosage des séries d'images, cx centre du corps, y pieds, k échelle, a opacité, m miroir
-function perso(q,B,cx,y,k,a,m){if(a<=.01)return;const p=cl(q)*35,i=Math.floor(p),f=p-i;g1.globalAlpha=1;g1.fillStyle='#000';g1.fillRect(0,0,IW,IH);let s=0;
- for(const n of'LMH'){const b=B[n]||0;if(b<=0)continue;s+=b;const w=b/s;g1.globalAlpha=w;g1.drawImage(im(n,i),0,0);if(f>.02&&i<35){g1.globalAlpha=w*f;g1.drawImage(im(n,i+1),0,0)}}
+function perso(q,B,cx,y,k,a,m){if(a<=.01)return;const i=Math.round(cl(q)*NP);g1.globalAlpha=1;g1.fillStyle='#000';g1.fillRect(0,0,IW,IH);let s=0;
+ for(const n of'LMH'){const b=B[n]||0;if(b<=0)continue;s+=b;g1.globalAlpha=b/s;g1.drawImage(im(n,i),0,0)}g1.globalAlpha=1;
+ for(const[x0,y0,x1,y1,rx,ry,w,h]of[[0,0,26,0,0,0,26,IH],[IW,0,IW-26,0,IW-26,0,26,IH],[0,IH,0,IH-120,0,IH-120,IW,120],[0,0,0,50,0,0,IW,50]]){const d=g1.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,'#000');d.addColorStop(1,'#0000');g1.fillStyle=d;g1.fillRect(rx,ry,w,h)}
  x.save();x.setTransform(m?-k:k,0,0,k,cx,y);x.globalAlpha=a;x.globalCompositeOperation='lighten';x.drawImage(T1,-.47*IW,-.905*IH);x.restore()}
 function txt(m,X,Y,f,col,a=1,al='center',glow=0,ls='-3px'){if(a<=0)return;x.globalAlpha=a;x.textAlign=al;x.font=f;x.letterSpacing=ls;x.fillStyle=col;if(glow){x.shadowColor='#2f6bff';x.shadowBlur=glow;x.fillText(m,X,Y);x.shadowBlur=0}x.fillText(m,X,Y);x.globalAlpha=1}
 function titre(t,a,b,l,s,taille=96){if(t<a||t>b)return;const u=t-a,o=cl(u/.12)*cl((b-t)/.12),k=1+.10*(1-eo(u/.22)),fl=cl(1-u/.5);x.setTransform(k,0,0,k,540*(1-k),250*(1-k));l.forEach((m,i)=>txt(m,540,(l.length>1?196:240)+i*taille*1.08,`${taille}px Mona`,'#fff',o,'center',30+60*fl));

@@ -29,12 +29,13 @@ Environ 2 min par image ; ajouter `essai=1` pour un brouillon rapide dans le dos
 
 ## 2. Vidéo
 ```bash
+v/bin/python fluide.py squat AB        # une fois ; pour « duel » : fluide.py roumain LMH
 v/bin/python son.py
-node rend.mjs vues 3 9
-node rend.mjs tout
-ffmpeg -framerate 30 -i fr/%04d.jpg -i son.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart finies/squat.mp4
+node rend.mjs squat vues 3 9
+node rend.mjs squat tout
+ffmpeg -framerate 30 -i fr-squat/%04d.jpg -i son.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart finies/squat.mp4
 ```
-`rend.mjs vues 3 9` donne deux images de contrôle (`w_3.jpg`, `w_9.jpg`). Textes, rythme et scènes : `montage.html`. Durée des scènes : la liste `D` de `son.py` doit rester égale à celle de `montage.html`.
+`rend.mjs squat vues 3 9` donne deux images de contrôle (`w_3.jpg`, `w_9.jpg`). Textes, rythme et scènes : `montage.html`. Durée des scènes : la liste `D` de `son.py` doit rester égale à celle de `montage.html`.
 
 Règles : un problème, un vrai conseil, une règle, puis la fonction de l'app qui l'applique, et « 3 jours gratuits, lien en bio ». Rien d'important sous y = 1600 (légende TikTok). À la publication, activer « Contenu généré par IA » (exigé par la licence de la voix).
 
@@ -48,7 +49,8 @@ Règles : un problème, un vrai conseil, une règle, puis la fonction de l'app q
 1. Dans `pose_ia.py`, écrire une fonction comme `squat(p,t)` : position du bassin, inclinaison, pieds et mains ; renvoie la position de la barre.
 2. L'appeler dans `image.py` (essais) puis `anime.py`, avec un dossier `images/<exercice>/`.
 3. `v/bin/python anime.py A 0 1` et `v/bin/python anime.py B 0 1` en parallèle, environ 25 min. Relançable : les images déjà faites sont gardées.
-4. Contrôler qu'aucun point ne saute d'une image à l'autre (squat : 21 mm au plus).
+4. Ne jamais fondre deux poses l'une dans l'autre (double contour) : `fluide.py` crée les positions intermédiaires nettes.
+5. Contrôler qu'aucun point ne saute d'une image à l'autre (squat : 21 mm au plus).
 
 ## 4. Nouveau personnage (femme, autre style)
 Partir d'une image de face, bras légèrement écartés, sur fond blanc (`../assets/persos/homme-face.png` sert de modèle).
