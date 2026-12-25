@@ -14,5 +14,8 @@
  "visibilite": "PUBLIC_TO_EVERYONE",
  "musique_auto": true,
  "alerte_stock_jours": 3,
- "instagram_a": "19:00"
+ "instagram_a": "19:00",
+ "instagram_en_plus": {
+  "2026-12-25": 1
+ }
 }

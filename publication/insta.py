@@ -1,6 +1,6 @@
 """Publication quotidienne d'une vidéo « format 2 » en Reel Instagram (API officielle, votre propre compte).
   python3 publication/insta.py envoyer             publie la vidéo du jour si l'heure est passée et si rien n'est parti aujourd'hui
-  python3 publication/insta.py envoyer --forcer    la publie tout de suite (jamais deux le même jour)
+  python3 publication/insta.py envoyer --forcer    la publie tout de suite (jamais deux le même jour, sauf date ajoutée à « instagram_en_plus » dans config.json)
   python3 publication/insta.py verifier            teste la connexion et le dépôt de la prochaine vidéo, sans rien publier
 Ordre de passage : publication/ordre-insta.json (seules ces vidéos partent). Légende : « legende » et « hashtags » dans video/photos/<nom>.json.
 Secret : INSTAGRAM_TOKEN, le jeton créé dans la page Meta de l'application. Deux sortes, reconnues toutes seules :
@@ -77,8 +77,8 @@ def deposer(t,i,n,l):
 def envoyer():
     j=lire(JOURNAL,[]);forcer='--forcer' in sys.argv
     if not SECRET: print('Instagram pas encore relié : rien ne part');return
-    x=next((x for x in j if x['jour']==JOUR),None)
-    if x and x['etat']!='refuse': print('Déjà fait aujourd’hui :',x['id'],x['etat']);return
+    faits=[x for x in j if x['jour']==JOUR and x['etat']!='refuse'];x=next((x for x in j if x['jour']==JOUR and x['etat']=='refuse'),None)
+    if len(faits)>=1+cfg.get('instagram_en_plus',{}).get(JOUR,0) or any(f['etat']!='publie' for f in faits): print('Déjà fait aujourd’hui :',', '.join(f"{f['id']} {f['etat']}" for f in faits));return
     if x and not forcer: print('Refusée aujourd’hui :',x['id'],'- relance à la main après correction');return
     if not forcer and now.strftime('%H:%M')<cfg['instagram_a']: print('Trop tôt');return
     if x: j.remove(x)
