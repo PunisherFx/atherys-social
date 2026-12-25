@@ -13,3 +13,5 @@ video/mh/
 video/v/
 video/*.wav
 video/*.mp4
+video/ia.npz
+video/mh_pose.npz

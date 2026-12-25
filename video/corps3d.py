@@ -18,8 +18,8 @@ def charge(mel):
 HOMME={'macrodetails/universal-male-young-maxmuscle-averageweight':1.3,'macrodetails/caucasian-male-young':.6,'macrodetails/african-male-young':.4,
  'macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions':.7,
  'macrodetails/universal-male-young-averagemuscle-averageweight':-.15,
- **{f'armslegs/{c}-{x}-muscle-incr':k for c in'lr' for x,k in(('upperarm',.7),('lowerarm',.5),('upperleg',.6),('lowerleg',.6),('upperarm-shoulder',.7))},
- 'torso/torso-muscle-pectoral-incr':.15,'torso/torso-muscle-dorsi-incr':.7,'stomach/stomach-tone-incr':1}
+ **{f'armslegs/{c}-{x}-muscle-incr':k for c in'lr' for x,k in(('upperarm',1),('lowerarm',.8),('upperleg',.9),('lowerleg',.9),('upperarm-shoulder',1))},
+ 'torso/torso-muscle-pectoral-incr':.15,'torso/torso-muscle-dorsi-incr':1,'torso/torso-vshape-incr':.55,'torso/torso-scale-horiz-incr':.35,'neck/neck-scale-horiz-incr':.6,'neck/neck-scale-depth-incr':.4,'stomach/stomach-tone-incr':1}
 def mat(nom,col,rough=.45,**k):
     m=bpy.data.materials.new(nom);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*col,1);b.inputs['Roughness'].default_value=rough
     for a,x in k.items():b.inputs[a.replace('_',' ')].default_value=x
@@ -62,7 +62,7 @@ def perso(mel=HOMME):
         m=o.modifiers.new('os','ARMATURE');m.object=A;m.use_deform_preserve_volume=True
     tb=sum(poids[b] for b in garde if b in poids and any(k in b for k in('arm','wrist','finger','metacarpal','clavicle','shoulder')))
     # --- corps sans tête
-    peau=mat('peau',(.68,.69,.72),.5,Specular_IOR_Level=.45)
+    peau=mat('peau',(.80,.80,.81),.47,Specular_IOR_Level=.45)
     cou=J[B['head']['head']][2]
     cc=[x for x in corps if tete[x].mean()<.93];cache=lambda x:bas+.035<v[x,2].min() and v[x,2].max()<han+.075
     haut=0;gen=J[B['lowerleg01.L']['head']][2];han=J[B['upperleg01.L']['head']][2];bas=gen+(han-gen)*.5
@@ -89,8 +89,9 @@ def perso(mel=HOMME):
         q=np.cross(sv[x[1]]-sv[x[0]],sv[x[2]]-sv[x[0]]);nor_[x]+=q/(np.linalg.norm(q)+1e-9)
     nor_/=np.linalg.norm(nor_,axis=1)[:,None]+1e-9;sv0=sv.copy()
     for _ in range(10):sv=sv*.5+np.array([sv[list(k)].mean(0) for k in ar_])*.5
-    ec=((sv-sv0)*nor_).sum(1);sv=sv+nor_*(np.maximum(0,-ec)+.011)[:,None]
+    ec=((sv-sv0)*nor_).sum(1);oz=np.clip((sv0[:,2]-bas)/.10,0,1);sv=sv+nor_*(np.maximum(0,-ec)+.004+.007*oz)[:,None]
     noir=mat('short',(.012,.013,.016),.62,Sheen_Weight=.3);S=objet('short',sv,sf,noir);lie(S,sid)
+    m=S.modifiers.new('c','CORRECTIVE_SMOOTH');m.factor=.6;m.iterations=14
     m=S.modifiers.new('e','SOLIDIFY');m.thickness=.004;m.offset=1
     m=C.modifiers.new('c','CORRECTIVE_SMOOTH');m.factor=.6;m.iterations=14
     for o in(C,S):m=o.modifiers.new('sub','SUBSURF');m.levels=1;m.render_levels=2
