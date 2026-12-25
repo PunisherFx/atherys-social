@@ -30,14 +30,14 @@ class Peau:
 def perso(f='ia.npz'):
     d=np.load(f);noms=list(d['noms']);J={n:j for n,j in zip(noms,d['J'])};han,gen,poi=d['han'],d['gen'],d['poi']
     peau=mat('peau',(.80,.80,.81),.47,Specular_IOR_Level=.45);noir=mat('short',(.012,.013,.016),.7,Sheen_Weight=.3)
-    cv,cf=d['cv'],d['cf'];c=cv[cf].mean(1);cf=cf[~((c[:,2]>.782)&(c[:,2]<1.035)&(abs(c[:,0])<.235))];u,inv=np.unique(cf,return_inverse=True);cv=cv[u];cf=inv.reshape(-1,3);cw=d['cw'][u]
+    cv,cf=d['cv'],d['cf'];c=cv[cf].mean(1);cf=cf[~((c[:,2]>.742)&(c[:,2]<1.035)&(abs(c[:,0])<.235))];u,inv=np.unique(cf,return_inverse=True);cv=cv[u];cf=inv.reshape(-1,3);cw=d['cw'][u]
     P=dict(J=J,noms=noms,parents=list(d['parents']),objets=[],peau=peau,noir=noir)
     B=np.load('bleu.npz');bx=B['box'];mb=B['b'].astype(np.float32)/255;pas=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
     def muscle(x):
         k=(bx[3]-bx[1])/1.8;c=x[:,0]*k+(bx[0]+bx[2])/2;l=bx[3]-x[:,2]*k;from scipy.ndimage import map_coordinates as mc;return pas((mc(mb,[l,c],order=1)-.3)/.4)
-    jy=lambda x:np.interp(x[:,2],[gen[2],han[2]],[gen[1],han[1]])+.012
+    jy=lambda x:np.interp(x[:,2],[gen[2],han[2]],[gen[1],han[1]])+.012-np.clip((abs(gen[0])-.02-abs(x[:,0]))/.03,0,1)*(.008+.05*np.clip((x[:,2]-.59)/.14,0,1))
     pa=[noms.index(p) if p else -1 for p in P['parents']]
-    for n,v,F,w,m in(('corps',cv,cf,cw,peau),('short',d['sv'],d['sf'],d['sw'],noir),('mains',d['mv'],d['mf'],d['mw'],peau)):
+    for n,v,F,w,m in(('corps',cv,cf,cw,peau),('short',np.c_[d['sv'][:,:2],np.clip(d['sv'][:,2],.709,1.057)],d['sf'],d['sw'],noir),('mains',d['mv'],d['mf'],d['mw'],peau)):
         o=objet(n,v,F.tolist(),m);P['objets'].append((o,Peau(v,F,w,pa)));g=lambda *k:sum(w[:,i] for i,b in enumerate(noms) if any(b.startswith(q) for q in k))
         x=v;ar=np.clip((x[:,1]-han[1]-.01)/.04,0,1);cui=g('upperleg');jam=np.clip(cui+g('lowerleg','foot','toe'),0,1);av=np.clip(.5-(x[:,1]-han[1])/.05,0,1)
         z=dict(jambe=jam,quad=(muscle(x)*np.clip((jy(x)-x[:,1])/.016+.5,0,1)*(x[:,2]<.80)*(x[:,2]>gen[2]-.03) if n=='corps' else 0*jam),fessier=pas((1.04-((abs(x[:,0])-.092)/.088)**2-((x[:,2]-.905)/.108)**2)/.16+.5)*pas((x[:,1]-han[1]-.012)/.02)*(1-pas((.012-abs(x[:,0]))/.008)),pied=np.clip(g('foot','toe')*1.3,0,1)*np.clip((.13-x[:,2])/.04,0,1),dos=np.clip(g('spine')*1.1,0,1)*ar)

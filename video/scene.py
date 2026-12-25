@@ -1,5 +1,5 @@
 import bpy,sys,math,time;sys.path.insert(0,'.');bpy.ops.wm.read_factory_settings(use_empty=True)
-from corps3d import *;import pose
+from corps3d import *
 def zone(loc,cible,e,t,col=(1,1,1)):
     l=bpy.data.lights.new('l','AREA');l.energy=e;l.size=t;l.color=col;o=bpy.data.objects.new('l',l);o.location=loc;o.rotation_euler=(Vector(cible)-Vector(loc)).to_track_quat('-Z','Y').to_euler();bpy.context.collection.objects.link(o);return o
 def decor(x=540,y=960,s=24):

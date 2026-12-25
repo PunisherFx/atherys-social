@@ -1,14 +1,14 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:Mona;src:url(/pol/MonaSansExpanded-ExtraBold.ttf)}@font-face{font-family:Geist;font-weight:100 900;src:url(/pol/geist.woff2)}body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas><script>
 const x=c.getContext('2d'),W=1080,H=1920,FPS=30,IM={},DATA={},BL='#5b8dff';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),es=v=>{v=cl(v);return v*v*(3-2*v)},eo=v=>1-Math.pow(1-cl(v),3),pt=(a,b,t)=>eo((t-a)/(b-a));
-async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.png';try{await i.decode();IM[n]=i}catch(e){}}));for(const v of'AB')DATA[v]=await(await fetch('/im/'+v+'.json')).json();icone=new Image;icone.src='/icone.png';await icone.decode();await document.fonts.load('90px Mona');await document.fonts.load('600 40px Geist')}
-let Z={s:1,cx:540,cy:960},icone;
-const im=n=>{if(IM[n])return IM[n];const v=n[0],k=+n.slice(1);for(let d=1;d<48;d++)for(const j of[k-d,k+d]){const m=v+String(j).padStart(2,'0');if(IM[m])return IM[m]}return IM[v=='A'?'A_pied':'B_fessier']};
+async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.png';try{await i.decode();IM[n]=i}catch(e){}}));for(const v of'AB')DATA[v]=await(await fetch('/im/'+v+'.json')).json();icone=new Image;icone.src='/icone.png';await icone.decode();serie=new Image;serie.src='/serie.webp';await serie.decode();await document.fonts.load('90px Mona');await document.fonts.load('600 40px Geist')}
+let Z={s:1,cx:540,cy:960},icone,serie;
+const im=n=>{if(IM[n])return IM[n];const v=n[0],k=+n.slice(1);for(let d=1;d<48;d++)for(const j of[k-d,k+d]){const m=v+String(j).padStart(2,'0');if(IM[m])return IM[m]}return IM[v=='A'?'A_jambe':'B_quad']};
 function fond(){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H)}
-function zoom(){x.setTransform(Z.s,0,0,Z.s,Z.cx*(1-Z.s),Z.cy*(1-Z.s)+DY)}
+const BA=.86;function zoom(){const a=Z.s*BA;x.setTransform(a,0,0,a,540*(1-a),430+BA*(Z.cy*(1-Z.s)+DY-430))}
 const DY=70;
 function img(n,a=1){if(a<=0)return;x.globalAlpha=a;zoom();x.drawImage(im(n),0,0,W,H);x.globalAlpha=1}
-function bords(v='A'){zoom();const h=v=='B'?154:384;for(const[x0,y0,x1,y1,rx,ry,w,h_]of[[0,h,0,h+66,0,0,W,h+67],[0,1688,0,1480,0,1479,W,441],[32,0,75,0,0,0,76,H],[1048,0,1005,0,1004,0,76,H]]){const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(rx,ry,w,h_)}}
+function bords(){zoom();for(const[x0,y0,x1,y1,rx,ry,w,h]of[[0,268,0,300,0,0,W,301],[0,1690,0,1500,0,1499,W,421],[32,0,75,0,0,0,76,H],[1048,0,1005,0,1004,0,76,H]]){const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(rx,ry,w,h)}}
 function pose(v,t,a=1){const p=cl(t)*47,i=Math.floor(p),f=p-i;img(v+String(i).padStart(2,'0'),a);if(f>.02&&i<47)img(v+String(i+1).padStart(2,'0'),a*f)}
 function proj(v,q){const M=DATA[v].proj,r=M.map(l=>l[0]*q[0]+l[1]*q[1]+l[2]*q[2]+l[3]);return[(r[0]/r[3]*.5+.5)*W,(.5-r[1]/r[3]*.5)*H]}
 const os=(v,k,n)=>DATA[v].pts[k][n];
@@ -21,23 +21,24 @@ function titre(l,s,t,d,taille=104){const a=cl(t/.12)*cl((d-t)/.12),k=1+.10*(1-eo
  if(s){x.globalAlpha=a*cl((t-.12)/.2);x.font='600 47px Geist';x.letterSpacing='-0.5px';x.fillStyle='#b9cbf5';s.forEach((m,i)=>x.fillText(m,540,338+i*58))}x.globalAlpha=1}
 // une répétition : profondeur selon le temps
 const rep=(t,a,d,h,u)=>t<a?0:t<a+d?es((t-a)/d):t<a+d+h?1:1-es((t-a-d-h)/u);
+const lerp=(a,b,t)=>a+(b-a)*t;function etiq(m,col,t,r=9){x.setTransform(1,0,0,1,0,0);x.globalAlpha=cl(t/.1)*cl(r/.12);x.font='64px Mona';x.letterSpacing='-2px';const w=x.measureText(m).width+90;x.fillStyle=col;x.shadowColor=col;x.shadowBlur=40;x.beginPath();x.roundRect(540-w/2,1490,w,108,54);x.fill();x.shadowBlur=0;x.textAlign='center';x.fillStyle='#06080f';x.fillText(m,540,1566);x.globalAlpha=1}
+function gros(m,y,t,col='#fff',taille=160){const k=1+.22*(1-eo(t/.18));x.setTransform(k,0,0,k,540*(1-k),y*(1-k));x.globalAlpha=cl(t/.06);x.textAlign='center';x.font=`${taille}px Mona`;x.letterSpacing='-6px';x.fillStyle=col;x.shadowColor='#2f6bff';x.shadowBlur=60;x.fillText(m,540,y);x.fillText(m,540,y);x.shadowBlur=0;x.globalAlpha=1}
+function niveau(v,q,a,col){trace(L3([q[0],q[1]-.30,q[2]],[q[0],q[1]+.62,q[2]]).map(p=>proj(v,p)),a,7,col,[22,20],18)}
 const S=[
-[3.3,(t,d)=>{Z.s=1.04+.05*t/d;Z.cy=1060;pose('A',rep(t,.45,1.15,.2,1.0));bords();titre(['ton squat','est faux ?'],null,t,d,112)}],
-[3.2,(t,d)=>{Z.s=1.05+.02*es(t/.8);Z.cy=1000;const a=pt(.25,.55,t)*cl((d-t)/.15);pose('A',0);img('A_pied',a);bords();
-  const l=os('A',0,'cL'),r=os('A',0,'cR');for(const[q,o,s]of[[l,os('A',0,'oL'),1],[r,os('A',0,'oR'),-1]]){const m=[(q[0]+o[0])/2,(q[1]+o[1])/2,0];cercle('A',m,.17*pt(.3,.7,t),a,7);const w=((t-.5)%1.1)/1.1;if(t>.5)cercle('A',m,.17+.2*w,a*(1-w),4);
-    const u=[o[0]-q[0],o[1]-q[1]],n=Math.hypot(...u);fleche(L3([o[0]+u[0]/n*.06,o[1]+u[1]/n*.06,.004],[o[0]+u[0]/n*.27,o[1]+u[1]/n*.27,.004]).map(p=>proj('A',p)),pt(1.2,1.6,t),a,10)}
-  titre(['1. les pieds'],['largeur d’épaules,','pointes un peu ouvertes'],t,d)}],
-[3.7,(t,d)=>{Z.s=.93+.04*t/d;Z.cy=1900;const e=28/47,g=es((t-.1)/1.3)*e,a=pt(1.45,1.75,t)*cl((d-t)/.15);pose('B',g);img('B_fessier',a);bords('B');
-  const h=[0,1,2].map(j=>(os('B',28,'hL')[j]+os('B',28,'hR')[j])/2),n=os('B',28,'cou'),b=os('B',28,'bas');trace(part(L3([b[0],b[1]+.05,b[2]],[n[0],n[1]+.05,n[2]]).map(p=>proj('B',p)),pt(2.0,2.4,t)),a,8);
-  fleche(L3([.1,h[1]+.17,h[2]+.02],[.1,h[1]+.52,h[2]-.03]).map(p=>proj('B',p)),pt(1.6,2.0,t),a);titre(['2. recule'],['les fesses partent en arrière,','le dos reste droit'],t,d)}],
-[3.7,(t,d)=>{Z.s=1.05+.08*es((t-.8)/.8);Z.cy=1240;const a=pt(1.05,1.35,t)*cl((d-t)/.15);pose('A',28/47+es((t-.05)/.95)*19/47);img('A_jambe',a);bords();
-  for(const s of'LR'){const P=['h','g','c','o'].map(n=>os('A',47,n+s));trace(part([...L3(P[0],P[1]),...L3(P[1],P[2]),...L3(P[2],P[3])].map(p=>proj('A',p)),pt(1.3,2.0,t)),a,8);const m=[(P[2][0]+P[3][0])/2,(P[2][1]+P[3][1])/2,0];cercle('A',m,.17,a,6);const k=P[1],z=s=='L'?1:-1;fleche(L3([k[0]+z*.07,k[1]-.02,k[2]+.02],[k[0]+z*.24,k[1]-.05,k[2]+.02]).map(p=>proj('A',p)),pt(2.0,2.35,t),a,11)}
-  titre(['3. descends'],['cuisses à l’horizontale,','genoux dans l’axe des pieds'],t,d)}],
-[3.2,(t,d)=>{Z.s=.95;Z.cy=1900;const a=pt(.15,.4,t)*cl((1.55-t)/.25);pose('B',1-es((t-1.4)/1.1));img('B_pousse',a);bords('B');
-  for(const s of'LR'){const q=os('B',47,'c'+s),o=os('B',47,'o'+s),m=[(q[0]+o[0])/2,(q[1]+o[1])/2,0],w=((t-.3)%.8)/.8;cercle('B',m,.17,a);if(t>.3)cercle('B',m,.17+.25*w,a*(1-w),4)}
-  const h=os('B',47,'bas');fleche(L3([-.1,h[1]+.42,h[2]-.12],[-.1,h[1]+.42,h[2]+.40]).map(p=>proj('B',p)),pt(.5,.95,t),a);titre(['4. remonte'],['pousse le sol avec tout le pied,','cuisses et fessiers travaillent'],t,d)}],
-[2.6,(t,d)=>{Z.s=1.09-.05*t/d;Z.cy=1060;pose('A',rep(t,.1,.95,.12,.85));bords();titre(['là, c’est','un vrai squat'],null,t,d,104)}],
-[2.8,(t,d)=>{const a=pt(.05,.4,t);x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;const s=230;x.save();x.beginPath();x.roundRect(540-s/2,650,s,s,54);x.clip();x.drawImage(icone,540-s/2,650,s,s);x.restore();x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#2f6bff';x.shadowBlur=50;x.font='112px Mona';x.letterSpacing='-4px';x.fillText('Atherys',540,1030);x.shadowBlur=0;x.globalAlpha=pt(.3,.6,t);x.font='600 50px Geist';x.letterSpacing='-0.5px';x.fillStyle='#b9cbf5';x.fillText('ton coach muscu sur iPhone',540,1112);x.globalAlpha=pt(.7,1,t);x.fillStyle=BL;x.shadowColor=BL;x.shadowBlur=30;x.beginPath();x.roundRect(300,1200,480,112,56);x.fill();x.shadowBlur=0;x.fillStyle='#06080f';x.font='700 50px Geist';x.fillText('lien en bio',540,1273);x.globalAlpha=1}]];
+[3.1,(t,d)=>{const bloc=pt(1.45,1.6,t),tr=bloc*Math.sin(t*62)*.006*cl((2.9-t)/.3);Z.s=1.13+.07*es(t/d);Z.cy=760;const q=t<.15?0:t<.95?es((t-.15)/.8):t<1.0?1:1-.5*es((t-1.0)/.5);pose('A',cl(q+tr));bords();titre(['ton squat bloque','au même poids ?'],null,t,d,96)}],
+[3.35,(t,d)=>{Z.s=1.02+.04*t/d;Z.cy=1200;const q=t<.75?.52*es((t-.05)/.7):t<1.25?.52:.52+.48*es((t-1.25)/.65),a=pt(1.95,2.2,t)*cl((d-t)/.15);pose('B',q);img('B_quad',a);bords();
+  const g=os('B',47,'gL'),h=os('B',47,'hL');niveau('B',[g[0]+.05,g[1],(g[2]+h[2])/2-.085],pt(.3,.6,t)*cl((d-t)/.15),t>1.85?'#9fc0ff':'#ffffff88');
+  const m=t<1.25?'trop haut':'';if(m&&t>.7)etiq(m,'#ff6b5e',t-.7);if(t>1.9)etiq('là','#5b8dff',t-1.9,d-t);titre(['1. descends plus bas'],['cuisses à l’horizontale'],t,d,84)}],
+[2.95,(t,d)=>{Z.s=1.08+.07*es((t-.3)/.8);Z.cy=1000;const a=pt(.55,.8,t)*cl((d-t)/.15);pose('A',.62+.38*es((t-.02)/.55));img('A_jambe',a);bords();
+  for(const s of'LR'){const P=['h','g','c','o'].map(n=>os('A',47,n+s));trace(part([...L3(P[0],P[1]),...L3(P[1],P[2]),...L3(P[2],P[3])].map(p=>proj('A',p)),pt(.75,1.35,t)),a,8);const m=[(P[2][0]+P[3][0])/2,(P[2][1]+P[3][1])/2,0];cercle('A',m,.17,a,6);const k=P[1],z=s=='L'?1:-1;fleche(L3([k[0]+z*.10,k[1]-.02,k[2]+.02],[k[0]+z*.27,k[1]-.05,k[2]+.02]).map(p=>proj('A',p)),pt(1.3,1.6,t),a,11)}
+  titre(['2. genoux dans l’axe'],['ils suivent la pointe des pieds'],t,d,84)}],
+[4.75,(t,d)=>{const R0=.1,D=.72,n=Math.floor((t-R0)/D),f=(t-R0)/D-n,fin=R0+3*D;Z.s=1.0;Z.cy=1000;pose('A',t<R0||t>fin?0:(f<.5?es(f*2):es(2-f*2)));bords();
+  if(t>R0&&t<fin+.25)gros(Math.min(8,n+6)+'/8',1590,t-R0-Math.min(2,n)*D);if(t>=fin+.25)gros('+ 2,5 kg',1590,t-fin-.25,'#8fb4ff',150);titre(['3. la règle'],['8 répétitions propres,','tu ajoutes 2,5 kg'],t,d,92)}],
+[4.6,(t,d)=>{const e=eo(t/.55),z=es((t-1.75)/.6),k=.80+.36*z,w=880*k,h=1912*k,X=540-w/2,Y=lerp(lerp(2000,470,e),470-150*z,z);x.setTransform(1,0,0,1,0,0);x.save();x.shadowColor='#2f6bff';x.shadowBlur=90;x.fillStyle='#0b0d12';x.beginPath();x.roundRect(X-12,Y-12,w+24,h+24,92*k);x.fill();x.restore();x.save();x.beginPath();x.roundRect(X,Y,w,h,80*k);x.clip();x.drawImage(serie,X,Y,w,h);x.restore();x.strokeStyle='#39435a';x.lineWidth=4;x.beginPath();x.roundRect(X-10,Y-10,w+20,h+20,90*k);x.stroke();
+  for(const[b,t0]of[[[70,583,740,108],2.0],[[76,709,352,229],3.0]]){const a=pt(t0,t0+.25,t);if(a>0){x.globalAlpha=a;x.strokeStyle='#8fb4ff';x.lineWidth=7;x.shadowColor=BL;x.shadowBlur=34;x.beginPath();x.roundRect(X+b[0]*k,Y+b[1]*k,b[2]*k,b[3]*k,26);x.stroke();x.stroke();x.shadowBlur=0;x.globalAlpha=1}}
+  const g=x.createLinearGradient(0,330,0,440);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,W,441);const g2=x.createLinearGradient(0,1920,0,1600);g2.addColorStop(0,'#000');g2.addColorStop(1,'#0000');x.fillStyle=g2;x.fillRect(0,1600,W,320);
+  if(t<1.75)titre(['difficile à retenir ?'],null,t,1.75,84);else titre(['Atherys s’en souvient'],['et te donne ta charge'],t-1.75,d-1.75,80)}],
+[3.9,(t,d)=>{const a=pt(.05,.4,t);x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;const s=230;x.save();x.beginPath();x.roundRect(540-s/2,650,s,s,54);x.clip();x.drawImage(icone,540-s/2,650,s,s);x.restore();x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#2f6bff';x.shadowBlur=50;x.font='112px Mona';x.letterSpacing='-4px';x.fillText('Atherys',540,1030);x.shadowBlur=0;x.globalAlpha=pt(.3,.6,t);x.font='600 50px Geist';x.letterSpacing='-0.5px';x.fillStyle='#b9cbf5';x.fillText('3 jours gratuits sur iPhone',540,1112);x.globalAlpha=pt(.7,1,t);x.fillStyle=BL;x.shadowColor=BL;x.shadowBlur=30;x.beginPath();x.roundRect(300,1200,480,112,56);x.fill();x.shadowBlur=0;x.fillStyle='#06080f';x.font='700 50px Geist';x.fillText('lien en bio',540,1273);x.globalAlpha=1}]];
 const DUREE=S.reduce((a,s)=>a+s[0],0),NB=Math.round(DUREE*FPS);
 function dessine(f){let t=f/FPS;fond();for(const[d,g]of S){if(t<d-1e-6||g==S.at(-1)[1]){g(t,d);
   // le sol se fond dans le noir

@@ -57,6 +57,6 @@ def squat(p,t,demi=.33):
         p.tourne('wrist.'+c,rep((0,.12,1),(sg,0,0))@rep(m,q-i).T)
         for f in'2345':
             for k,d in((1,62),(2,80),(3,45)):p.tourne(f'finger{f}-{k}.{c}',rot((1,0,0),d))
-        p.tourne('finger1-1.'+c,rot((0,1,0),sg*42));p.tourne('finger1-2.'+c,rot((0,1,0),sg*16))
-        for k,d in((1,30),(2,38),(3,35)):p.tourne(f'finger1-{k}.{c}',rot((1,0,0),d))
+        p.tourne('finger1-1.'+c,rot((0,1,0),sg*70));p.tourne('finger1-2.'+c,rot((0,1,0),sg*18))
+        for k,d in((1,42),(2,30),(3,30)):p.tourne(f'finger1-{k}.{c}',rot((1,0,0),d))
     p.ecrit();return bar
