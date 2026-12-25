@@ -14,7 +14,7 @@
 2. Écrire `contenus/NN-nom.json`. Types de slide : `accroche`, `choix2`, `liste`, `tier`, `douleur`, `app` (toujours en dernier).
 3. `node moteur/slides.mjs NN-nom` (demande Playwright ; sans argument : tout refaire). Regarder les images.
 
-Ton : accroche de 2 lignes qui touche un problème précis ou promet un résultat tenable (jamais un titre neutre du type « 5 objectifs »), explications en phrases complètes, puis le problème, puis l'app. L'écran montré doit prouver la phrase au-dessus.
+Ton : accroche de 2 lignes qui touche un problème précis ou promet un résultat tenable (jamais un titre neutre du type « 5 objectifs »), explications en phrases complètes, puis le problème, puis l'app. L'écran montré doit prouver la phrase au-dessus. **Il doit aussi parler du même sujet que le slideshow** : jamais une séance pecs sous un contenu fessiers ou dos. Lire tout le texte visible de l'écran avant de valider (écrans par sujet : `serie-fessiers`, `programme-fessiers`, `coach-dos`, `serie-squat`).
 
 ## Publier
 Chaque jour vers 11 h et 18 h, `.github/workflows/tiktok.yml` :
