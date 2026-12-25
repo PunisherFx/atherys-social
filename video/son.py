@@ -11,7 +11,6 @@ def souffle(d=.5,a=300,b=2600):
     return y*np.sin(np.pi*t/d)**1.6*.35
 def bip(f=1250,d=.35): t=tt(d);return (np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*1.5*t))*np.exp(-16*t)*.5
 def clang(): t=tt(.5);return sum(np.sin(2*np.pi*f*t)*np.exp(-k*t) for f,k in((523,13),(1187,17),(1931,22),(2750,26)))*.18
-db=np.cumsum')].replace('D=[3.3,3.2,3.7,3.7,3.2,2.6,2.8]','D=[3.1,3.35,2.95,4.75,4.6,3.9]'))
 db=np.cumsum([0]+D)
 for i,t in enumerate(db[:-1]):met(t,boum(),.6);met(max(0,t-.18),souffle(.42),.45)
 met(.15,souffle(.8,160,900),.3);met(1.45,boum(60,.5),.5)
