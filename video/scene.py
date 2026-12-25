@@ -13,7 +13,7 @@ def camera(ang,dist=4.6,h=1.15,vise=.92,lens=50):
     S=bpy.context.scene;o=S.camera
     if not o:o=bpy.data.objects.new('c',bpy.data.cameras.new('c'));bpy.context.collection.objects.link(o);S.camera=o
     o.data.lens=lens;a=math.radians(ang);o.location=(math.sin(a)*dist,-math.cos(a)*dist+.08,h);o.rotation_euler=(Vector((0,.08,vise))-o.location).to_track_quat('-Z','Y').to_euler();return o
-def barre():
+def barre(disques=((.225,.05),(.225,.05),(.16,.035))):
     met=mat('metal',(.10,.10,.11),.34,Metallic=1);noir=mat('fonte',(.006,.006,.007),.62,Specular_IOR_Level=.3);rouge=mat('bleu',(.05,.16,.8),.4);r=bpy.data.objects.new('barre',None);bpy.context.collection.objects.link(r)
     def cyl(x0,x1,ray,m,b=0):
         bpy.ops.mesh.primitive_cylinder_add(vertices=72,radius=ray,depth=abs(x1-x0),location=((x0+x1)/2,0,0),rotation=(0,math.pi/2,0));o=bpy.context.object;o.data.materials.append(m);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));o.parent=r
@@ -21,7 +21,7 @@ def barre():
     cyl(-.62,.62,.014,met)
     for s in(-1,1):
         cyl(s*.62,s*.90,.025,met);cyl(s*.605,s*.63,.036,met)
-        for i,(q,e) in enumerate(((.225,.05),(.225,.05),(.16,.035))):
+        for i,(q,e) in enumerate(disques):
             x=.64+i*.056;cyl(s*x,s*(x+e),q,noir,.01);cyl(s*(x-.001),s*(x+e+.001),q*.30,noir,.004)
     return r
 

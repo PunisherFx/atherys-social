@@ -7,7 +7,7 @@ from PIL import Image
 o=dict(t=1,ang=30,barre=1,essai=0);z={}
 for a in sys.argv[2:]:
     k,v=a.split('=');(o if k in o else z)[k]=float(v)
-inconnues=set(z)-{'jambe','quad','fessier','pied','dos'}
+inconnues=set(z)-{'jambe','quad','fessier','pied','dos','ischio'}
 if inconnues:sys.exit('zones inconnues : '+', '.join(inconnues))
 ici=os.path.dirname(os.path.abspath(__file__));P=corps_ia.perso();e=o['essai']
 S=decor(*((512,640,16) if e else (1024,1280,24)));r=barre();S.view_settings.view_transform='Standard';S.view_settings.look='None';S.render.film_transparent=True;S.render.threads_mode='FIXED';S.render.threads=3

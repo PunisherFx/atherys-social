@@ -8,6 +8,7 @@ assets/exos/
 *.zip
 
 video/fr/
+video/fr-*/
 video/mh/
 video/v/
 video/*.wav

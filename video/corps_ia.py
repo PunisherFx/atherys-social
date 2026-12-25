@@ -1,7 +1,7 @@
 """Personnage tiré de l'image Figma (ia.npz, voir prepa_ia.py). Peau calculée ici : squelette + lissage qui garde le relief des muscles."""
 import bpy,numpy as np,os,scipy.sparse as sp
 from corps3d import mat,objet
-Z=('jambe','quad','fessier','pied','dos')
+Z=('jambe','quad','fessier','pied','dos','ischio')
 def normales(v,f):
     n=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);r=np.zeros_like(v)
     for k in range(3):
@@ -44,7 +44,7 @@ def perso(nom='homme'):
     for n,v,F,w,m in(('corps',cv,cf,cw,peau),('short',np.c_[d['sv'][:,:2],np.clip(d['sv'][:,2],.709,1.057)],d['sf'],d['sw'],noir),('mains',d['mv'],d['mf'],d['mw'],peau)):
         o=objet(n,v,F.tolist(),m);P['objets'].append((o,Peau(v,F,w,pa)));g=lambda *k:sum(w[:,i] for i,b in enumerate(noms) if any(b.startswith(q) for q in k))
         x=v;ar=np.clip((x[:,1]-han[1]-.01)/.04,0,1);cui=g('upperleg');jam=np.clip(cui+g('lowerleg','foot','toe'),0,1);av=np.clip(.5-(x[:,1]-han[1])/.05,0,1)
-        z=dict(jambe=jam,quad=(muscle(x)*np.clip((jy(x)-x[:,1])/.016+.5,0,1)*(x[:,2]<.80)*(x[:,2]>gen[2]-.03) if n=='corps' else 0*jam),fessier=pas((1.04-((abs(x[:,0])-.092)/.088)**2-((x[:,2]-.905)/.108)**2)/.16+.5)*pas((x[:,1]-han[1]-.012)/.02)*(1-pas((.012-abs(x[:,0]))/.008)),pied=np.clip(g('foot','toe')*1.3,0,1)*np.clip((.13-x[:,2])/.04,0,1),dos=np.clip(g('spine')*1.1,0,1)*ar)
+        z=dict(jambe=jam,quad=(muscle(x)*np.clip((jy(x)-x[:,1])/.016+.5,0,1)*(x[:,2]<.80)*(x[:,2]>gen[2]-.03) if n=='corps' else 0*jam),fessier=pas((1.04-((abs(x[:,0])-.092)/.088)**2-((x[:,2]-.905)/.108)**2)/.16+.5)*pas((x[:,1]-han[1]-.012)/.02)*(1-pas((.012-abs(x[:,0]))/.008)),pied=np.clip(g('foot','toe')*1.3,0,1)*np.clip((.13-x[:,2])/.04,0,1),dos=np.clip(g('spine')*1.1,0,1)*ar,ischio=cui*pas((x[:,1]-han[1]+.002)/.03)*pas((x[:,2]-gen[2]-.03)/.05)*(1-pas((x[:,2]-.80)/.06))*(n=='corps'))
         for k,a in z.items():q=o.data.attributes.new('z_'+k,'FLOAT','POINT');q.data.foreach_set('value',np.asarray(a,np.float32))
         if n=='mains':s=o.modifiers.new('s','SUBSURF');s.levels=1;s.render_levels=2
         if n=='short':s=o.modifiers.new('e','SOLIDIFY');s.thickness=.004;s.offset=-1

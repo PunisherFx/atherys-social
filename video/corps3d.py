@@ -106,7 +106,7 @@ def perso(mel=HOMME):
     zones(C,ids,vv);zones(S,sid,sv)
     for m_ in(peau,noir):
         t=m_.node_tree;b=t.nodes['Principled BSDF'];som=None
-        for n in('jambe','quad','fessier','pied','dos'):
+        for n in Z_:
             a=t.nodes.new('ShaderNodeAttribute');a.attribute_name='z_'+n;k=t.nodes.new('ShaderNodeMath');k.operation='MULTIPLY';k.name='allume_'+n;k.inputs[1].default_value=0;t.links.new(a.outputs['Fac'],k.inputs[0])
             if som:c=t.nodes.new('ShaderNodeMath');c.operation='MAXIMUM';t.links.new(som.outputs[0],c.inputs[0]);t.links.new(k.outputs[0],c.inputs[1]);som=c
             else:som=k
@@ -116,4 +116,5 @@ def perso(mel=HOMME):
     return dict(corps=C,os=A,tete=H,short=S,v=vv,J={b:(J[B[b]['head']],J[B[b]['tail']]) for b in garde},poids={b:poids[b][ids] for b in poids},peau=peau,noir=noir)
 def allume(P,**k):
     for m in(P['peau'],P['noir']):
-        for n in('jambe','quad','fessier','pied','dos'):m.node_tree.nodes['allume_'+n].inputs[1].default_value=k.get(n,0)
+        for q in m.node_tree.nodes:
+            if q.name.startswith('allume_'):q.inputs[1].default_value=k.get(q.name[7:],0)

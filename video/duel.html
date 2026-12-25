@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Mona;src:url(/pol/MonaSansExpanded-ExtraBold.ttf)}@font-face{font-family:Geist;font-weight:100 900;src:url(/pol/geist.woff2)}body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas><script>
+// « pourquoi lui progresse ? » : un seul plan continu, le poids de la barre devient la charge affichée dans l'app
+const x=c.getContext('2d'),W=1080,H=1920,FPS=30,DUREE=27.2,NB=Math.round(DUREE*FPS),IM={},E={},BL='#5b8dff',GR='#8fb4ff';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),es=v=>{v=cl(v);return v*v*(3-2*v)},eo=v=>1-Math.pow(1-cl(v),3),lerp=(a,b,t)=>a+(b-a)*t;
+// clés : [[t,valeur],…] avec passage doux de l'une à l'autre
+const cle=(K,t)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0])return lerp(K[i-1][1],K[i][1],es((t-K[i-1][0])/(K[i][0]-K[i-1][0])));return K[K.length-1][1]};
+const IW=760,IH=1160;
+async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.webp';try{await i.decode()}catch(e){return}
+  const k=new OffscreenCanvas(IW,IH),g=k.getContext('2d');g.drawImage(i,0,0);for(const[x0,y0,x1,y1,rx,ry,w,h]of[[0,0,26,0,0,0,26,IH],[IW,0,IW-26,0,IW-26,0,26,IH],[0,IH,0,IH-120,0,IH-120,IW,120],[0,0,0,50,0,0,IW,50]]){const d=g.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,'#000');d.addColorStop(1,'#0000');g.fillStyle=d;g.fillRect(rx,ry,w,h)}IM[n]=k}));
+ for(const[n,u]of[['icone','/icone.png'],['e80','/ecran/serie-roumain'],['e62','/ecran/serie-roumain-62']]){E[n]=new Image;E[n].src=u;await E[n].decode()}
+ await document.fonts.load('90px Mona');await document.fonts.load('600 40px Geist')}
+const im=(s,k)=>{for(let d=0;d<36;d++)for(const j of[k-d,k+d]){const m=IM[s+String(j).padStart(2,'0')];if(m)return m}return IM[Object.keys(IM)[0]]};
+const T1=new OffscreenCanvas(IW,IH),g1=T1.getContext('2d');
+// personnage : q profondeur, B = {L,M,H} dosage des séries d'images, cx centre du corps, y pieds, k échelle, a opacité, m miroir
+function perso(q,B,cx,y,k,a,m){if(a<=.01)return;const p=cl(q)*35,i=Math.floor(p),f=p-i;g1.globalAlpha=1;g1.fillStyle='#000';g1.fillRect(0,0,IW,IH);let s=0;
+ for(const n of'LMH'){const b=B[n]||0;if(b<=0)continue;s+=b;const w=b/s;g1.globalAlpha=w;g1.drawImage(im(n,i),0,0);if(f>.02&&i<35){g1.globalAlpha=w*f;g1.drawImage(im(n,i+1),0,0)}}
+ x.save();x.setTransform(m?-k:k,0,0,k,cx,y);x.globalAlpha=a;x.globalCompositeOperation='lighten';x.drawImage(T1,-.47*IW,-.905*IH);x.restore()}
+function txt(m,X,Y,f,col,a=1,al='center',glow=0,ls='-3px'){if(a<=0)return;x.globalAlpha=a;x.textAlign=al;x.font=f;x.letterSpacing=ls;x.fillStyle=col;if(glow){x.shadowColor='#2f6bff';x.shadowBlur=glow;x.fillText(m,X,Y);x.shadowBlur=0}x.fillText(m,X,Y);x.globalAlpha=1}
+function titre(t,a,b,l,s,taille=96){if(t<a||t>b)return;const u=t-a,o=cl(u/.12)*cl((b-t)/.12),k=1+.10*(1-eo(u/.22)),fl=cl(1-u/.5);x.setTransform(k,0,0,k,540*(1-k),250*(1-k));l.forEach((m,i)=>txt(m,540,(l.length>1?196:240)+i*taille*1.08,`${taille}px Mona`,'#fff',o,'center',30+60*fl));
+ if(s)s.forEach((m,i)=>txt(m,540,(l.length>1?196+taille*1.08+76:322)+i*58,'600 47px Geist','#b9cbf5',o*cl((u-.12)/.2),'center',0,'-0.5px'));x.setTransform(1,0,0,1,0,0)}
+function pastille(m,X,Y,a,col='#1a2233',tx='#cfdcff'){if(a<=0)return;x.globalAlpha=a;x.font='600 40px Geist';x.letterSpacing='-.5px';const w=x.measureText(m).width+56;x.fillStyle=col;x.beginPath();x.roundRect(X-w/2,Y-46,w,66,33);x.fill();txt(m,X,Y,'600 40px Geist',tx,a,'center',0,'-.5px')}
+const kg=v=>String(Math.round(v*10)/10).replace('.',',');
+// étiquette sous un personnage : nom + poids ; saut = temps depuis le dernier changement
+function poids(nom,v,X,Y,a,bleu,saut,k=1){if(a<=0)return;const z=k*(1+.20*(1-eo(saut/.22)));pastille(nom,X,Y-118*k,a,bleu?BL:'#232a38',bleu?'#06080f':'#aab4c8');x.save();x.translate(X,Y);x.scale(z,z);txt(kg(v)+' kg',0,0,'100px Mona',bleu?GR:'#e8ecf5',a,'center',bleu?50:0,'-5px');x.restore()}
+// téléphone : retourne la position du nombre de la charge
+function tel(img,img2,mix,X,Y,k,a){if(a<=0)return;const w=880*k,h=1912*k;x.save();x.globalAlpha=a;x.shadowColor='#2f6bff';x.shadowBlur=80;x.fillStyle='#0b0d12';x.beginPath();x.roundRect(X-12*k,Y-12*k,w+24*k,h+24*k,92*k);x.fill();x.restore();x.save();x.globalAlpha=a;x.beginPath();x.roundRect(X,Y,w,h,80*k);x.clip();x.drawImage(img,X,Y,w,h);if(mix>0){x.globalAlpha=a*mix;x.drawImage(img2,X,Y,w,h)}x.restore();x.globalAlpha=a;x.strokeStyle='#39435a';x.lineWidth=4;x.beginPath();x.roundRect(X-10*k,Y-10*k,w+20*k,h+20*k,90*k);x.stroke();x.globalAlpha=1}
+function cadre(b,X,Y,k,a){if(a<=0)return;x.globalAlpha=a;x.strokeStyle=GR;x.lineWidth=7;x.shadowColor=BL;x.shadowBlur=34;x.beginPath();x.roundRect(X+b[0]*k,Y+b[1]*k,b[2]*k,b[3]*k,26);x.stroke();x.stroke();x.shadowBlur=0;x.globalAlpha=1}
+const cyc=f=>f<.5?es(f*2):es(2-f*2),mod=v=>((v%1)+1)%1;
+const REPS=[9.0,10.2,11.4];                                 // ses répétitions réussies : +2,5 kg à chaque remontée
+const SEM=t=>t<2.3?12:t<2.9?Math.max(1,12-Math.floor((t-2.3)/.05)):t<12.75?1:Math.min(12,1+Math.floor((t-12.75)/.085)); // 12 semaines en 1 s
+function dessine(fr){const t=fr/FPS;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+ // --- rythme : ils bougent ensemble, puis chacun son tour
+ const P=1.55,duo=cyc(mod(t/P));let qt,ql;
+ if(t<4.65){qt=ql=duo}
+ else if(t<8.6){qt=cyc(mod((t-4.65)/1.32));ql=0}
+ else if(t<12.65){qt=0;ql=t<9?0:cyc(mod((t-9)/1.2))*(t<12.6?1:0)}
+ else if(t<17){qt=ql=t<12.8?0:cyc(mod((t-12.8)/1.4))}
+ else if(t<22.3){qt=0;ql=t<18.4?cyc(cl((t-17)/1.4)):0}
+ else{const u=(t-22.75)/1.45;qt=u<0?0:cyc(mod(u))}
+ // --- place de chacun
+ const cxT=cle([[4.55,258],[5.05,430],[8.45,430],[8.95,175],[12.5,175],[13,258],[16.8,258],[17.3,-260],[22.0,-260],[22.6,262]],t),kT=cle([[4.55,.78],[5.05,.94],[8.45,.94],[8.95,.70],[12.5,.70],[13,.78],[22,.78],[22.6,.80]],t),aT=cle([[0,1],[8.45,1],[8.95,.28],[12.5,.28],[13,1],[16.8,1],[17.3,0],[22.0,0],[22.5,1]],t);
+ const cxL=cle([[4.55,822],[5.05,930],[8.45,930],[8.95,640],[12.5,640],[13,822],[16.8,822],[17.4,540]],t),kL=cle([[4.55,.78],[5.05,.68],[8.45,.68],[8.95,.94],[12.5,.94],[13,.78],[16.8,.78],[17.4,.94]],t),aL=cle([[4.55,1],[5.05,.28],[8.45,.28],[8.95,1],[18.5,1],[19.1,0]],t);
+ // --- charge de « lui »
+ const sem=SEM(t);let v=60,saut=9;REPS.forEach((r,i)=>{if(t>=r+.95){v=60+2.5*(i+1);saut=t-r-.95}});if(t<2.9){v=t<2.3?80:Math.max(60,60+2.5*Math.floor(sem*.7));saut=t<2.3?9:.12}else if(t>=12.75){v=Math.max(67.5,Math.min(80,60+2.5*Math.floor(sem*.7)));if(sem==12)v=80;saut=t<13.72?.12:t-13.70}
+ const av=1-es((t-2.35)/.45),M=Math.max(av,es((t-9.55)/.4)),Hh=Math.max(av,es((t-13.0)/.35));
+ perso(qt,t<21?{L:1}:{L:1,M:es((t-22.7)/.5)},cxT,1390,kT,aT,true);
+ perso(ql,{L:1,M:M,H:Hh},cxL,1390,kL,aL,false);
+ // --- étiquettes
+ const st=t<4.75?9:t<8.5?mod((t-4.65)/1.32)*1.32:9;
+ if(t<22)poids('toi',60,cxT,1560,aT,false,t<16.7&&t>15.6?t-15.6:st);
+ const vol=es((t-18.45)/.75);                             // le nombre s'envole vers l'app
+ if(vol<=0)poids('lui',v,cxL,1560,aL,t>9.4||t<2.8,saut);
+ pastille('semaine '+sem,540,424,cl(t/.2)*cl((4.6-t)/.15)+(t>12.7?cl((t-12.7)/.15)*cl((16.9-t)/.15):0),'#1a2233','#e6edff');
+ // --- l'app
+ const m=eo((t-18.35)/.75),r=es((t-22.1)/.65),kP=lerp(.92,.44,r),XP=lerp(540-880*.46,648,r),YP=lerp(lerp(2000,440,m),560,r);
+ if(t>18.35){tel(E.e80,E.e62,es((t-22.1)/.5),XP,YP,kP,1);
+  if(t<19.35&&vol<1){const X=XP+86*1.257*kP,Y=YP+873*kP,ta=lerp(100,82*kP,vol);x.globalAlpha=1;if(vol>.0){x.fillStyle='#1e2124';x.fillRect(X-4,YP+800*kP,150*kP,84*kP)}}
+  cadre([76,709,352,229],XP,YP,kP,cl((t-19.15)/.2)*cl((21.9-t)/.2));cadre([70,583,740,108],XP,YP,kP,cl((t-20.5)/.25)*cl((21.9-t)/.2));cadre([76,709,352,229],XP,YP,kP,cl((t-23)/.25));
+  if(vol<1){const X=XP+108*kP,Y=YP+873*kP,ta=lerp(100,82*kP,vol);x.font='100px Mona';x.letterSpacing='-5px';const w80=x.measureText('80').width,w=x.measureText('80 kg').width,k=ta/100,X0=540-w/2,bx=lerp(X0,X,vol),by=lerp(1560,Y,vol)-Math.sin(Math.PI*vol)*60;x.save();x.translate(bx,by);x.scale(k,k);txt('80',0,0,'100px Mona',vol>.9?'#fff':GR,1,'left',50*(1-vol),'-5px');txt('kg',w80+30,0,'100px Mona',GR,cl(1-vol*5),'left',0,'-5px');x.restore()}
+  const g=x.createLinearGradient(0,lerp(1500,1240,r),0,lerp(1680,1400,r));g.addColorStop(0,'#0000');g.addColorStop(1,'#000');if(r<=0){x.fillStyle=g;x.fillRect(0,1500,W,420)}else{x.fillStyle=g;x.fillRect(lerp(0,600,r),lerp(1500,1240,r),W,700)}
+  const h=x.createLinearGradient(0,350,0,450);h.addColorStop(0,'#000');h.addColorStop(1,'#0000');x.fillStyle=h;x.fillRect(0,0,W,451)}
+ // --- toi, avec l'app
+ const f=t-23.15;if(t>22.3)poids('toi',f>0?62.5:60,275,1530,cl((t-22.4)/.3)*(1-es((t-24.0)/.3)),f>0,f>0?f:9,.95);
+ // --- appel à l'action
+ const u=t-24.05;if(u>0){const k=.9+.1*eo(u/.3),a=cl(u/.18);x.save();x.translate(540,1500);x.scale(k,k);x.globalAlpha=a;x.shadowColor='#2f6bff';x.shadowBlur=70;x.fillStyle='#fff';x.beginPath();x.roundRect(-480,-88,960,176,52);x.fill();x.shadowBlur=0;x.save();x.beginPath();x.roundRect(-448,-60,120,120,28);x.clip();x.fillStyle='#000';x.fillRect(-448,-60,120,120);x.drawImage(E.icone,-448,-60,120,120);x.restore();
+  txt('Atherys',-300,-4,'56px Mona','#0c0e13',a,'left',0,'-2px');txt('3 jours gratuits',-300,46,'600 38px Geist','#4b5568',a,'left',0,'-.5px');const p=1+.035*Math.max(0,Math.sin((u-.5)*5));x.save();x.translate(275,0);x.scale(p,p);x.globalAlpha=a;x.fillStyle=BL;x.beginPath();x.roundRect(-165,-50,330,100,50);x.fill();txt('lien en bio',0,14,'600 44px Geist','#06080f',a,'center',0,'-.5px');x.restore();x.restore();x.globalAlpha=1}
+ // --- titres
+ titre(t,0,2.2,['lui progresse.','et pas toi ?'],null,108);titre(t,2.25,4.6,['même salle, même exo'],['même nombre de séances'],74);
+ titre(t,4.7,8.55,['tu reprends 60 kg'],['parce que tu as oublié','ta dernière séance'],86);titre(t,8.7,12.6,['lui, il monte'],['8 répétitions réussies = + 2,5 kg'],100);
+ titre(t,12.75,16.85,['12 semaines plus tard'],null,72);titre(t,16.95,18.3,['il ne force pas','plus que toi'],null,92);
+ titre(t,18.4,20.1,['il sait quoi mettre','sur la barre'],null,84);titre(t,20.2,22.1,['Atherys lui dit'],['à chaque séance'],96);titre(t,22.4,27.3,['fais comme lui'],['dès ta prochaine séance'],96);
+ if(fr==0){x.globalAlpha=1}}
+</script>
