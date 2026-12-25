@@ -6,3 +6,10 @@ __pycache__/
 assets/exos/
 /site/
 *.zip
+
+video/im/
+video/fr/
+video/mh/
+video/v/
+video/*.wav
+video/*.mp4
