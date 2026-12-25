@@ -1,8 +1,8 @@
 name: Slideshow du jour
 on:
-  schedule:          # vers 11 h 07 et 18 h 07 à Paris, été comme hiver, avec un passage de rattrapage : le script ignore ce qui est trop tôt ou déjà parti
-    - cron: '7,37 9-10 * * *'
-    - cron: '7,37 16-17 * * *'
+  schedule:          # vers 11 h 07 et 18 h 07 à Paris, été comme hiver, avec des passages de rattrapage tous les quarts d'heure (GitHub en saute) : le script ignore ce qui est trop tôt ou déjà parti
+    - cron: '7,22,37,52 9-12 * * *'
+    - cron: '7,22,37,52 16-19 * * *'
   workflow_dispatch:
     inputs:
       code: {description: 'Code TikTok (à coller une seule fois, pour relier le compte)', required: false}
