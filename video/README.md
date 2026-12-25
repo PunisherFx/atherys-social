@@ -1,16 +1,62 @@
-# Vidéos 3D
-Personnage tiré de `assets/persos/homme-face.png`, animé dans Blender, sans service payant.
+# Personnage 3D et vidéos
 
-Depuis `video/` :
-1. `python3 -m venv v && v/bin/pip install bpy numpy pillow scipy scikit-image trimesh soundfile`
-2. `git clone --depth 1 https://github.com/makehumancommunity/makehuman mh` (squelette et mains, CC0)
-3. `gunzip -k homme.ply.gz && v/bin/python prepa_ia.py homme.ply` : une fois, environ 1 min, écrit `ia.npz`. `homme.ply.gz` vient de TripoSG (MIT), ne pas le recalculer.
-4. `v/bin/python anime.py A 0 1` et `v/bin/python anime.py B 0 1` en parallèle : images du mouvement dans `im/`, environ 25 min
-5. `v/bin/python son.py` puis `node rend.mjs tout` (`node rend.mjs vues 3 9` : contrôle à 3 s et 9 s)
-6. `ffmpeg -framerate 30 -i fr/%04d.jpg -i son.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart squat.mp4`
+Tout ce qu'il faut est dans ce dossier. Ni Figma, ni service payant, ni carte graphique.
 
-`corps_ia.py` corps et muscles qui s'allument · `pose_ia.py` pose du squat · `scene.py` lumière, caméra, barre · `montage.html` textes et rythme · `corps3d.py` lecture de MakeHuman.
+| Élément | Où |
+|---|---|
+| Personnage homme, prêt à animer | `perso/homme.npz`, muscles bleus dans `perso/homme-bleu.npz` |
+| Images du squat, déjà calculées (2 angles, 48 positions) | `images/squat/` |
+| Voix validée (homme, `M1`) et phrases du squat | `voix/` |
+| Vidéo du squat | `finies/squat.mp4` |
 
-Voix : `voix/voix.py M1` (Supertonic 3, licence OpenRAIL-M : signaler le contenu généré par IA à la publication). Écrire « squatte » et « Atérisse » pour la bonne prononciation.
+## Installer
+```bash
+cd video && python3 -m venv v && v/bin/pip install -r requirements.txt
+```
+Il faut aussi `ffmpeg`, Node et Playwright.
 
-Script : un problème, un vrai conseil, une règle, puis la fonction de l'app qui l'applique, et « 3 jours gratuits, lien en bio ». Rien d'important sous y = 1600 (légende TikTok).
+## 1. Image fixe pour un slideshow (à la place de Figma)
+```bash
+v/bin/python image.py squat-cote t=.9 ang=-66 quad=1 fessier=1
+python3 ../moteur/detourer.py
+```
+Environ 2 min par image ; ajouter `essai=1` pour un brouillon rapide dans le dossier courant. Ensuite `"perso": "squat-cote"` dans un contenu.
+- `t` : 0 debout, 1 en bas. `ang` : 0 de face, 90 de côté, 180 de dos (négatif : l'autre côté).
+- Muscles : `quad`, `fessier`, `jambe`, `dos`, `pied`.
+- Mouvement disponible : le squat. Les autres sont à écrire (point 3). Pas encore de femme (point 4).
+- Les personnages Figma existants restent dans `../assets/persos/` et sont réutilisables sans limite.
+
+## 2. Vidéo
+```bash
+v/bin/python son.py
+node rend.mjs vues 3 9
+node rend.mjs tout
+ffmpeg -framerate 30 -i fr/%04d.jpg -i son.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart finies/squat.mp4
+```
+`rend.mjs vues 3 9` donne deux images de contrôle (`w_3.jpg`, `w_9.jpg`). Textes, rythme et scènes : `montage.html`. Durée des scènes : la liste `D` de `son.py` doit rester égale à celle de `montage.html`.
+
+Règles : un problème, un vrai conseil, une règle, puis la fonction de l'app qui l'applique, et « 3 jours gratuits, lien en bio ». Rien d'important sous y = 1600 (légende TikTok). À la publication, activer « Contenu généré par IA » (exigé par la licence de la voix).
+
+### Voix
+`voix/voix.py M1` lit la liste `L` et écrit une phrase par fichier dans `v_M1/`. Outil : `pip install supertonic`, modèle Supertonic 3 (Hugging Face, licence OpenRAIL-M) dans `st3/`, téléchargé au premier lancement avec `HF_HUB_DISABLE_XET=1`. Écrire « squatte », « Atérisse » et « Essaye-la » pour la bonne prononciation.
+
+## 3. Nouvel exercice
+1. Dans `pose_ia.py`, écrire une fonction comme `squat(p,t)` : position du bassin, inclinaison, pieds et mains ; renvoie la position de la barre.
+2. L'appeler dans `image.py` (essais) puis `anime.py`, avec un dossier `images/<exercice>/`.
+3. `v/bin/python anime.py A 0 1` et `v/bin/python anime.py B 0 1` en parallèle, environ 25 min. Relançable : les images déjà faites sont gardées.
+4. Contrôler qu'aucun point ne saute d'une image à l'autre (squat : 21 mm au plus).
+
+## 4. Nouveau personnage (femme, autre style)
+Partir d'une image de face, bras légèrement écartés, sur fond blanc (`../assets/persos/homme-face.png` sert de modèle).
+1. `python perso/entree.py image.png femme` : détourage ; vérifier `masque.png`.
+2. `python perso/creer.py entree.png 30 1` (environ 35 min), puis `python perso/mailler.py lat_1.npy perso/femme.ply`.
+   Demande [TripoSG](https://github.com/VAST-AI-Research/TripoSG) (MIT, version `a2fce33`) dans `tsg/`, ses poids Hugging Face `VAST-AI/TripoSG` dans `poids/TripoSG`, et torch 2.16, diffusers 0.32.2, transformers 4.49.0.
+3. `v/bin/python perso/prepa_ia.py perso/femme.ply femme` (1 min) : squelette, mains, short. Demande [MakeHuman](https://github.com/makehumancommunity/makehuman) (CC0, version `a8bc2d5`) dans `mh/`. Les réglages du short et des mains sont faits pour l'homme : à revoir pour une femme.
+4. `corps_ia.perso('femme')`.
+
+`perso/homme.ply.gz` est la forme brute de l'homme : `prepa_ia.py` en refait `homme.npz` à l'identique.
+
+## À faire
+- Envoi des vidéos en brouillon TikTok (envoi du fichier, pas encore codé).
+- Exercices : soulevé de terre roumain, développé couché, hip thrust, tractions.
+- Personnage féminin, puis vidéos storytelling.

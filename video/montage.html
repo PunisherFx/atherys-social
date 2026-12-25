@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:Mona;src:url(/pol/MonaSansExpanded-ExtraBold.ttf)}@font-face{font-family:Geist;font-weight:100 900;src:url(/pol/geist.woff2)}body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas><script>
 const x=c.getContext('2d'),W=1080,H=1920,FPS=30,IM={},DATA={},BL='#5b8dff';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),es=v=>{v=cl(v);return v*v*(3-2*v)},eo=v=>1-Math.pow(1-cl(v),3),pt=(a,b,t)=>eo((t-a)/(b-a));
-async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.png';try{await i.decode();IM[n]=i}catch(e){}}));for(const v of'AB')DATA[v]=await(await fetch('/im/'+v+'.json')).json();icone=new Image;icone.src='/icone.png';await icone.decode();serie=new Image;serie.src='/serie.webp';await serie.decode();await document.fonts.load('90px Mona');await document.fonts.load('600 40px Geist')}
+async function charge(noms){await Promise.all(noms.map(async n=>{const i=new Image;i.src='/im/'+n+'.webp';try{await i.decode();IM[n]=i}catch(e){}}));for(const v of'AB')DATA[v]=await(await fetch('/im/'+v+'.json')).json();icone=new Image;icone.src='/icone.png';await icone.decode();serie=new Image;serie.src='/serie.webp';await serie.decode();await document.fonts.load('90px Mona');await document.fonts.load('600 40px Geist')}
 let Z={s:1,cx:540,cy:960},icone,serie;
 const im=n=>{if(IM[n])return IM[n];const v=n[0],k=+n.slice(1);for(let d=1;d<48;d++)for(const j of[k-d,k+d]){const m=v+String(j).padStart(2,'0');if(IM[m])return IM[m]}return IM[v=='A'?'A_jambe':'B_quad']};
 function fond(){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H)}

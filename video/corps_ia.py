@@ -27,12 +27,16 @@ class Peau:
             if p>=0 and q[i]@q[p]<0:q[i]*=-1
         d=.5*mul(np.c_[np.zeros(len(M)),M[:,:3,3]],q);a=s.w@q;b=s.w@d;n=np.linalg.norm(a,axis=1)[:,None];a/=n;b/=n;t=2*mul(b,a*np.array([1,-1,-1,-1]))[:,1:]
         u=a[:,1:];c=2*np.cross(u,s.v);return s.v+a[:,:1]*c+np.cross(u,c)+t
-def perso(f='ia.npz'):
-    d=np.load(f);noms=list(d['noms']);J={n:j for n,j in zip(noms,d['J'])};han,gen,poi=d['han'],d['gen'],d['poi']
+import os
+ICI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'perso/')
+def perso(nom='homme'):
+    d=dict(np.load(ICI+nom+'.npz'))
+    for k in('cw','sw','mw'):a=d[k].astype(np.float32);d[k]=a/a.sum(1,keepdims=True)
+    noms=list(d['noms']);J={n:j for n,j in zip(noms,d['J'])};han,gen,poi=d['han'],d['gen'],d['poi']
     peau=mat('peau',(.80,.80,.81),.47,Specular_IOR_Level=.45);noir=mat('short',(.012,.013,.016),.7,Sheen_Weight=.3)
     cv,cf=d['cv'],d['cf'];c=cv[cf].mean(1);cf=cf[~((c[:,2]>.742)&(c[:,2]<1.035)&(abs(c[:,0])<.235))];u,inv=np.unique(cf,return_inverse=True);cv=cv[u];cf=inv.reshape(-1,3);cw=d['cw'][u]
     P=dict(J=J,noms=noms,parents=list(d['parents']),objets=[],peau=peau,noir=noir)
-    B=np.load('bleu.npz');bx=B['box'];mb=B['b'].astype(np.float32)/255;pas=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
+    B=np.load(ICI+nom+'-bleu.npz');bx=B['box'];mb=B['b'].astype(np.float32)/255;pas=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
     def muscle(x):
         k=(bx[3]-bx[1])/1.8;c=x[:,0]*k+(bx[0]+bx[2])/2;l=bx[3]-x[:,2]*k;from scipy.ndimage import map_coordinates as mc;return pas((mc(mb,[l,c],order=1)-.3)/.4)
     jy=lambda x:np.interp(x[:,2],[gen[2],han[2]],[gen[1],han[1]])+.012-np.clip((abs(gen[0])-.02-abs(x[:,0]))/.03,0,1)*(.008+.05*np.clip((x[:,2]-.59)/.14,0,1))

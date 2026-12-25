@@ -6,10 +6,11 @@
 | `assets/persos/` | personnages 3D (PNG d'origine) ; `net/` = version recadrée utilisée par le moteur |
 | `assets/ecrans/` | écrans de l'app |
 | `sorties/` | images prêtes à publier et légende |
+| `video/` | personnage 3D réutilisable, images fixes sans Figma, vidéos avec voix (voir `video/README.md`) |
 | `publication/` | réglages, envoi, et `journal.json` (ce qui est déjà parti) |
 
 ## Créer
-1. Nouveau personnage : le déposer dans `assets/persos/`, puis `python3 moteur/detourer.py`.
+1. Nouveau personnage : le déposer dans `assets/persos/`, puis `python3 moteur/detourer.py`. Sans Figma : `video/image.py`.
 2. Écrire `contenus/NN-nom.json`. Types de slide : `accroche`, `choix2`, `liste`, `tier`, `douleur`, `app` (toujours en dernier).
 3. `node moteur/slides.mjs NN-nom` (demande Playwright ; sans argument : tout refaire). Regarder les images.
 

@@ -1,5 +1,5 @@
-"""Une fois : maillage de l'IA -> corps propre, short refait, mains articulées, squelette et poids. Écrit ia.npz"""
-import numpy as np,json,sys,os,time;from scipy import ndimage as nd;from scipy.spatial import cKDTree;from skimage import measure
+"""Une fois : maillage de l'IA -> corps propre, short refait, mains articulées, squelette et poids. python prepa_ia.py forme.ply homme -> perso/homme.npz"""
+import numpy as np,json,sys,os,time;ICI=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.dirname(ICI));from scipy import ndimage as nd;from scipy.spatial import cKDTree;from skimage import measure
 import trimesh;from corps3d import charge,HOMME,D;t0=time.time();dit=lambda *a:print(round(time.time()-t0),*a,flush=True)
 m=trimesh.load(sys.argv[1],process=False);v=np.asarray(m.vertices);y0=v[:,1].min();k=1.8/(v[:,1].max()-y0)
 V=np.stack([v[:,0]*k,-v[:,2]*k,(v[:,1]-y0)*k],1);V[:,:2]-=(V[:,:2].max(0)+V[:,:2].min(0))/2;F=np.asarray(m.faces);m=trimesh.Trimesh(V,F,process=False);Nn=np.asarray(m.vertex_normals)
@@ -93,7 +93,7 @@ for b_,l in W.items():
     for i_,q in l:w[i_,vers(b_)]+=q;wg.setdefault(grp(b_),np.zeros(len(mv)))[i_]+=q
 cs=np.array(cs);w=w[cs];w/=w.sum(1,keepdims=True)+1e-9;mp=sum(wg[g_][cs,None]*T_[g_](mv[cs]) for g_ in wg)/(sum(wg[g_][cs] for g_ in wg)[:,None]+1e-9)
 re=-np.ones(len(mv),int);re[cs]=np.arange(len(cs));mf=[[re[i_] for i_ in f] for g,f in MF if g=='body'];mt=np.array([[f[0],f[i_],f[i_+1]] for f in mf for i_ in range(1,len(f)-1)]);mn=np.asarray(trimesh.Trimesh(mp,mt,process=False).vertex_normals)
-np.savez('mh_pose.npz',v=mp,f=mt);dit('squelette')
+dit('squelette')
 import scipy.sparse as sp
 gv,gf,gw=mp.copy(),mt.copy(),w.astype(np.float32)
 u=np.unique(gf);re=-np.ones(len(gv),int);re[u]=np.arange(len(u));gv,gw,gf=gv[u],gw[u],re[gf]
@@ -126,4 +126,5 @@ sw/=sw.sum(1,keepdims=True);dit('poids short')
 tc=cKDTree(cv);pr=np.clip((mp[:,2]-(pz-.045))/.04,0,1)*(abs(mp[:,0])>.235)*(mp[:,2]<pz+.05);dd,ii=tc.query(mp);cnn=np.asarray(trimesh.Trimesh(cv,cf,process=False).vertex_normals)
 pr=pr*pr*(3-2*pr);cib=cv[ii]-cnn[ii]*.0012;cib[:,2]=mp[:,2];ga=np.array([poi[0],poi[1]]);mp2=mp+(cib-mp)*pr[:,None]
 gm=mp[:,2]<pz+.03;gm&=abs(mp[:,0])>.22;f_=[f for f in mf if all(gm[i_] for i_ in f)];u=sorted({i_ for f in f_ for i_ in f});r={i_:j_ for j_,i_ in enumerate(u)}
-np.savez('ia.npz',cv=cv,cf=cf,cw=cw,sv=sv,sf=sf,sw=sw,mv=mp2[u],mf=np.array([[r[i_] for i_ in f] for f in f_]),mw=w[u],noms=noms,J=np.stack([J[b_] for b_ in noms]),parents=[B[b_]['parent'] or '' for b_ in noms],han=han,gen=gen,poi=poi);dit('fini')
+U=lambda a:np.round(np.clip(a,0,1)*65535).astype(np.uint16)
+np.savez_compressed(os.path.join(ICI,(sys.argv[2] if len(sys.argv)>2 else 'homme')+'.npz'),cv=cv.astype(np.float32),cf=cf.astype(np.int32),cw=U(cw),sv=sv.astype(np.float32),sf=sf.astype(np.int32),sw=U(sw),mv=mp2[u],mf=np.array([[r[i_] for i_ in f] for f in f_]),mw=U(w[u]),noms=noms,J=np.stack([J[b_] for b_ in noms]),parents=[B[b_]['parent'] or '' for b_ in noms],han=han,gen=gen,poi=poi);dit('fini')

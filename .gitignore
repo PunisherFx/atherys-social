@@ -7,11 +7,16 @@ assets/exos/
 /site/
 *.zip
 
-video/im/
 video/fr/
 video/mh/
 video/v/
 video/*.wav
 video/*.mp4
-video/ia.npz
-video/mh_pose.npz
+video/perso/tsg/
+video/perso/poids/
+video/perso/*.ply
+video/perso/lat_*.npy
+video/perso/entree.png
+video/perso/masque.png
+video/voix/st3/
+video/w_*.jpg
