@@ -7,7 +7,8 @@ Tout ce qu'il faut est dans ce dossier. Ni Figma, ni service payant, ni carte gr
 | Personnage homme, prêt à animer | `perso/homme.npz`, muscles bleus dans `perso/homme-bleu.npz` |
 | Images du squat, déjà calculées (2 angles, 48 positions) | `images/squat/` |
 | Voix validée (homme, `M1`) et phrases du squat | `voix/` |
-| Vidéo du squat | `finies/squat.mp4` |
+| Vidéos finies | `finies/squat.mp4`, `finies/duel.mp4` |
+| Images du soulevé de terre roumain (60 kg, 60 kg allumé, 80 kg allumé) | `images/roumain/` |
 
 ## Installer
 ```bash
@@ -23,7 +24,7 @@ python3 ../moteur/detourer.py
 Environ 2 min par image ; ajouter `essai=1` pour un brouillon rapide dans le dossier courant. Ensuite `"perso": "squat-cote"` dans un contenu.
 - `t` : 0 debout, 1 en bas. `ang` : 0 de face, 90 de côté, 180 de dos (négatif : l'autre côté).
 - Muscles : `quad`, `fessier`, `jambe`, `dos`, `pied`.
-- Mouvement disponible : le squat. Les autres sont à écrire (point 3). Pas encore de femme (point 4).
+- Mouvement disponible : le squat ; le soulevé de terre roumain existe dans `pose_ia.roumain`, à brancher dans `image.py`. Les autres sont à écrire (point 3). Pas encore de femme (point 4).
 - Les personnages Figma existants restent dans `../assets/persos/` et sont réutilisables sans limite.
 
 ## 2. Vidéo
@@ -36,6 +37,9 @@ ffmpeg -framerate 30 -i fr/%04d.jpg -i son.wav -c:v libx264 -crf 17 -pix_fmt yuv
 `rend.mjs vues 3 9` donne deux images de contrôle (`w_3.jpg`, `w_9.jpg`). Textes, rythme et scènes : `montage.html`. Durée des scènes : la liste `D` de `son.py` doit rester égale à celle de `montage.html`.
 
 Règles : un problème, un vrai conseil, une règle, puis la fonction de l'app qui l'applique, et « 3 jours gratuits, lien en bio ». Rien d'important sous y = 1600 (légende TikTok). À la publication, activer « Contenu généré par IA » (exigé par la licence de la voix).
+
+### Vidéo « duel » (histoire, un seul plan continu)
+`duel.py 0 2` et `duel.py 1 2` en parallèle (images, environ 30 min), `son_duel.py`, puis `node rend.mjs duel tout` (images dans `fr-duel/`). Tout le rythme est dans `duel.html`. Principe à garder : l'app explique l'histoire, et un élément de la scène (ici le « 80 kg ») devient un élément de l'écran de l'app. `sons.py` : effets et mixage communs.
 
 ### Voix
 `voix/voix.py M1` lit la liste `L` et écrit une phrase par fichier dans `v_M1/`. Outil : `pip install supertonic`, modèle Supertonic 3 (Hugging Face, licence OpenRAIL-M) dans `st3/`, téléchargé au premier lancement avec `HF_HUB_DISABLE_XET=1`. Écrire « squatte », « Atérisse » et « Essaye-la » pour la bonne prononciation.
@@ -58,5 +62,5 @@ Partir d'une image de face, bras légèrement écartés, sur fond blanc (`../ass
 
 ## À faire
 - Envoi des vidéos en brouillon TikTok (envoi du fichier, pas encore codé).
-- Exercices : soulevé de terre roumain, développé couché, hip thrust, tractions.
+- Exercices : développé couché, hip thrust, tractions.
 - Personnage féminin, puis vidéos storytelling.
