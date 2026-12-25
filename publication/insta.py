@@ -1,18 +1,20 @@
 """Publication quotidienne d'une vidéo « format 2 » en Reel Instagram (API officielle, votre propre compte).
   python3 publication/insta.py envoyer             publie la vidéo du jour si l'heure est passée et si rien n'est parti aujourd'hui
   python3 publication/insta.py envoyer --forcer    la publie tout de suite (jamais deux le même jour)
-  python3 publication/insta.py verifier            teste la connexion, sans rien publier
+  python3 publication/insta.py verifier            teste la connexion et le dépôt de la prochaine vidéo, sans rien publier
 Ordre de passage : publication/ordre-insta.json (seules ces vidéos partent). Légende : « legende » et « hashtags » dans video/photos/<nom>.json.
-Secret : INSTAGRAM_TOKEN, le jeton créé dans la page Meta de l'application. Il est ensuite renouvelé tout seul et gardé chiffré avec ce secret."""
+Secret : INSTAGRAM_TOKEN, le jeton créé dans la page Meta de l'application. Deux sortes, reconnues toutes seules :
+  « Instagram login » : valable 60 jours, renouvelé chaque semaine et gardé chiffré avec ce secret ;
+  « Unified login » (commence par EAA) : durée choisie dans la configuration Meta, à régler sur « jamais »."""
 import base64,datetime as dt,hashlib,json,os,sys,time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
 from cryptography.fernet import Fernet,InvalidToken
 R=Path(__file__).resolve().parent.parent;P=R/'publication';JOURNAL=P/'journal-insta.json';COFFRE=P/'connexion-insta.enc'
-API=os.environ.get('INSTA_API','https://graph.instagram.com');V=os.environ.get('INSTA_VERSION','v27.0');RUP=os.environ.get('INSTA_RUPLOAD','https://rupload.facebook.com')
+API_IG=os.environ.get('INSTA_API','https://graph.instagram.com');API_FB=os.environ.get('INSTA_API_FB','https://graph.facebook.com');V=os.environ.get('INSTA_VERSION','v27.0');RUP=os.environ.get('INSTA_RUPLOAD','https://rupload.facebook.com')
 BRUT=os.environ.get('INSTA_BRUT',f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY','local/x')}/main/video/finies/");PAUSE=float(os.environ.get('PAUSE',15))
-SECRET=os.environ.get('INSTAGRAM_TOKEN','').strip()
+SECRET=os.environ.get('INSTAGRAM_TOKEN','').strip();UNIFIE=SECRET.startswith('EAA');API=API_FB if UNIFIE else API_IG
 lire=lambda p,d:json.loads(p.read_text()) if p.exists() else d
 ecrire=lambda j:JOURNAL.write_text(json.dumps(j,ensure_ascii=False,indent=1)+'\n')
 cfg=lire(P/'config.json',{});now=dt.datetime.now(ZoneInfo(cfg['fuseau']));JOUR=now.date().isoformat()
@@ -27,6 +29,12 @@ def appel(m,u,**k):
     if r.status_code>=400 or 'error' in b: e=b.get('error',b.get('debug_info',{}));raise Refus(f"{e.get('code',r.status_code)} : {e.get('error_user_msg') or e.get('message','refus')}")
     return b
 def jeton():
+    if UNIFIE:
+        try: fin=appel('GET',f'{API}/{V}/debug_token',params=dict(input_token=SECRET,access_token=SECRET))['data'].get('expires_at',0)
+        except (Refus,ConnectionError,KeyError): return SECRET      # simple information : son absence ne bloque rien
+        j=(fin-time.time())/86400;print('Connexion sans date de fin' if not fin else f'Connexion valable encore {j:.0f} jour(s)')
+        if fin and j<10: print('::warning::La connexion Instagram expire bientôt : il faut créer un nouveau jeton')
+        return SECRET
     f=Fernet(base64.urlsafe_b64encode(hashlib.sha256(b'atherys-insta:'+SECRET.encode()).digest()));auj=now.date();d=None
     if COFFRE.exists():
         try: d=json.loads(f.decrypt(COFFRE.read_bytes()))
@@ -36,7 +44,12 @@ def jeton():
         try: d=dict(t=appel('GET',API+'/refresh_access_token',params=dict(grant_type='ig_refresh_token',access_token=d['t']))['access_token'],le=JOUR);print('::add-mask::'+d['t']);print('Connexion renouvelée')
         except (Refus,ConnectionError) as e: print(f'::warning::Renouvellement de la connexion Instagram à revoir : {e}')
     COFFRE.write_bytes(f.encrypt(json.dumps(d).encode()));return d['t']
-def compte(t): b=appel('GET',f'{API}/{V}/me',params=dict(fields='user_id,username,account_type',access_token=t));return b['user_id'],b
+def compte(t):
+    if UNIFIE:
+        c=appel('GET',f'{API}/{V}/me/assigned_instagram_accounts',params=dict(fields='id,username',access_token=t)).get('data',[])
+        if len(c)!=1: raise Refus(f'{len(c)} compte(s) Instagram relié(s) à ce jeton, il en faut exactement un')
+        return c[0]['id'],c[0]
+    b=appel('GET',f'{API}/{V}/me',params=dict(fields='user_id,username,account_type',access_token=t));return b['user_id'],b
 def legende(n): c=lire(R/f'video/photos/{n}.json',{});return c['legende']+'\n\n'+' '.join('#'+h for h in c['hashtags'])
 def stock(j):
     faits={x['id'] for x in j if x['etat']!='pret'}
@@ -94,7 +107,8 @@ def envoyer():
     ecrire(j);print('✓ Publiée :',n,x.get('lien') or '')
 def verifier():
     if not SECRET: sys.exit('Secret INSTAGRAM_TOKEN absent')
-    t=jeton();i,b=compte(t);recents(t,i);q=appel('GET',f'{API}/{V}/{i}/content_publishing_limit',params=dict(access_token=t));print('✓ Compte relié, type',b.get('account_type'),'- publication autorisée' if 'data' in q else '');print('Prochaines :',', '.join(stock(lire(JOURNAL,[]))[:7]) or 'aucune')
+    t=jeton();i,_=compte(t);recents(t,i);print('✓ Compte relié');file=stock(lire(JOURNAL,[]));print('Prochaines :',', '.join(file[:7]) or 'aucune')
+    if file: deposer(t,i,file[0],legende(file[0]));print('✓ Vidéo acceptée par Instagram, déclarée « contenu IA ». Rien n’est publié : ce dépôt s’efface tout seul en 24 h')
 if __name__=='__main__':
     try: {'envoyer':envoyer,'verifier':verifier}[sys.argv[1]]()
     except (Refus,ConnectionError) as e: sys.exit(f'::error::Instagram : {e}')
