@@ -13,5 +13,6 @@
  "fuseau": "Europe/Paris",
  "visibilite": "PUBLIC_TO_EVERYONE",
  "musique_auto": true,
- "alerte_stock_jours": 3
+ "alerte_stock_jours": 3,
+ "instagram_a": "19:00"
 }

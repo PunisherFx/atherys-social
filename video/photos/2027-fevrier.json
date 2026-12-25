@@ -1,0 +1,94 @@
+{
+ "legende": "Un chiffre, un rythme, des étapes. C’est tout ce qu’il te faut pour tenir après janvier.\nTon objectif 2027 ? Écris-le en commentaire 👇",
+ "hashtags": [
+  "objectif2027",
+  "musculation",
+  "motivation",
+  "salledesport",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Deux mille vingt-sept. Tu vas encore arrêter la salle en février ?",
+   "titre": "2027 : tu arrêtes encore\n*en février ?*",
+   "image": "doute-f"
+  },
+  {
+   "voix": "Ce n'est pas la volonté qui te manque. Ce sont trois choses.",
+   "titre": "il te manque\n*3 choses*",
+   "mystere": "tractions-h",
+   "suite": 3
+  },
+  {
+   "voix": "Numéro un : un chiffre. Ta première traction, ou cent kilos au développé couché.",
+   "titre": "un chiffre",
+   "numero": 1,
+   "sous": "ta 1re traction, 100 kg au couché…",
+   "image": "tractions-h",
+   "allume": 0.4
+  },
+  {
+   "voix": "Numéro deux : un rythme que tu peux tenir. Trois séances par semaine, pas six.",
+   "titre": "un rythme",
+   "numero": 2,
+   "sous": "3 séances par semaine, pas 6",
+   "image": "presse-cuisses-f",
+   "allume": 0.5
+  },
+  {
+   "voix": "Numéro trois : des étapes. Parce qu'un an, c'est trop loin.",
+   "titre": "des étapes",
+   "numero": 3,
+   "sous": "un an, c’est trop loin",
+   "cartes": [
+    [
+     "mars",
+     "87,5 kg"
+    ],
+    [
+     "juin",
+     "92,5 kg"
+    ],
+    [
+     "septembre",
+     "97,5 kg"
+    ],
+    [
+     "décembre",
+     "100 kg"
+    ]
+   ],
+   "des": 0.9,
+   "pas": 0.3
+  },
+  {
+   "voix": "Atérisse découpe ton objectif en quatre étapes, et te montre où tu en es.",
+   "titre": "atherys découpe\n*ton objectif*",
+   "titre2": "et te montre\n*où tu en es*",
+   "app": [
+    "2027-chemin",
+    "2027-suivi"
+   ],
+   "cadre": [
+    26,
+    786,
+    828,
+    160
+   ]
+  },
+  {
+   "voix": "Écris ton objectif en commentaire.",
+   "titre": "ton objectif 2027 ?\n*en commentaire*",
+   "image": "developpe-epaules-h",
+   "marque": "commentaire"
+  },
+  {
+   "voix": "Et n'attends pas janvier. Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "n’attends pas\n*janvier*",
+   "app": [
+    "2027-choix"
+   ],
+   "fin": true
+  }
+ ]
+}

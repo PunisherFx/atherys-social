@@ -1,0 +1,81 @@
+{
+ "legende": "30 g de protéines, ça ressemble à ça. Valeurs moyennes : regarde l’étiquette de ton produit.\nTu en manges combien par jour ? 👇",
+ "hashtags": [
+  "proteines",
+  "nutrition",
+  "prisedemuscle",
+  "musculation",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Tu crois manger assez de protéines ?",
+   "titre": "tu manges *assez*\nde protéines ?",
+   "image": "repas-f"
+  },
+  {
+   "voix": "Trente grammes, c'est ça. Cent grammes de poulet. Une boîte de thon. Cinq œufs. Ou trois cents grammes de skyr.",
+   "titre": "30 g, *c’est ça*",
+   "sous": "valeurs moyennes",
+   "cartes": [
+    [
+     "100 g",
+     "de poulet cuit"
+    ],
+    [
+     "1 boîte",
+     "de thon, 115 g"
+    ],
+    [
+     "5 œufs",
+     "moyens"
+    ],
+    [
+     "300 g",
+     "de skyr"
+    ]
+   ],
+   "des": 1.25,
+   "pas": 1.35
+  },
+  {
+   "voix": "Et si tu pèses soixante-dix kilos, vise environ cent dix grammes par jour.",
+   "titre": "70 kg ? *110 g*",
+   "sous": "environ 1,6 g par kilo, chaque jour",
+   "image": "homme-face",
+   "allume": 0.55
+  },
+  {
+   "voix": "Tout peser à chaque repas ? Tu ne tiendras pas deux semaines.",
+   "titre": "tout peser ?\n*impossible*",
+   "image": "doute-f"
+  },
+  {
+   "voix": "Alors prends ton assiette en photo. Atérisse estime les calories, et les protéines.",
+   "titre": "une photo,\n*c’est compté*",
+   "app": [
+    "scan"
+   ],
+   "cadre": [
+    35,
+    715,
+    802,
+    235
+   ]
+  },
+  {
+   "voix": "Enregistre la vidéo pour tes prochaines courses.",
+   "titre": "*enregistre-la*\npour tes courses",
+   "image": "repas-f",
+   "marque": "enregistre"
+  },
+  {
+   "voix": "Et pour vérifier ton prochain repas, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "vérifie\n*ton prochain repas*",
+   "app": [
+    "repas"
+   ],
+   "fin": true
+  }
+ ]
+}

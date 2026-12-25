@@ -1,0 +1,93 @@
+{
+ "legende": "Mal dormi ? Ne saute pas ta séance, adapte-la. Ce sont des repères : ta forme du jour compte plus que le chiffre.\nTu dors combien d’heures en ce moment ? 👇",
+ "hashtags": [
+  "sommeil",
+  "recuperation",
+  "musculation",
+  "salledesport",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Tu as mal dormi, et tu as séance aujourd'hui ?",
+   "titre": "mal dormi, et\n*séance aujourd’hui ?*",
+   "image": "dort-h"
+  },
+  {
+   "voix": "Ne l'annule pas. Il y a trois cas.",
+   "titre": "ne l’annule pas.\n*3 cas*",
+   "mystere": "developpe-couche-h",
+   "suite": 3
+  },
+  {
+   "voix": "Premier cas : entre cinq et sept heures de sommeil. Enlève une série par exercice.",
+   "titre": "5 à 7 h de sommeil",
+   "numero": 1,
+   "sous": "enlève 1 série par exercice",
+   "image": "incline-halteres-h",
+   "allume": 0.5
+  },
+  {
+   "voix": "Deuxième cas : moins de cinq heures. Baisse tes charges de dix pour cent.",
+   "titre": "moins de 5 h",
+   "numero": 2,
+   "sous": "baisse tes charges de 10 %",
+   "image": "squat-h",
+   "allume": 0.5
+  },
+  {
+   "voix": "Atérisse regarde ton sommeil grâce à ta montre, et ajuste tes charges.",
+   "titre": "atherys regarde\n*ton sommeil*",
+   "app": [
+    "sante"
+   ],
+   "cadre": [
+    32,
+    967,
+    395,
+    474
+   ]
+  },
+  {
+   "voix": "Troisième cas : deux nuits ratées de suite. Repos, ou marche.",
+   "titre": "2 nuits ratées",
+   "numero": 3,
+   "sous": "repos, ou marche",
+   "image": "dort-h"
+  },
+  {
+   "voix": "Retiens ça pour ta prochaine mauvaise nuit.",
+   "titre": "mal dormi ?",
+   "sous": "des repères, pas des règles",
+   "cartes": [
+    [
+     "5 à 7 h",
+     "- 1 série par exo"
+    ],
+    [
+     "- de 5 h",
+     "- 10 % de charge"
+    ],
+    [
+     "2 nuits",
+     "repos ou marche"
+    ]
+   ],
+   "des": 0.1,
+   "pas": 0.4
+  },
+  {
+   "voix": "Enregistre la vidéo.",
+   "titre": "*enregistre-la*\npour la prochaine fois",
+   "garde": "enregistre"
+  },
+  {
+   "voix": "Et pour savoir quel jour forcer, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "sache\n*quand forcer*",
+   "app": [
+    "accueil"
+   ],
+   "fin": true
+  }
+ ]
+}

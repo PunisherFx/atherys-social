@@ -14,8 +14,9 @@ for i,s in enumerate(J['scenes']):
     e+=[(a+.03,boum(95 if s.get('numero') else 80,.35),.5 if s.get('numero') else .3)]
     if 'allume' in s:e.append((a+dur*s['allume'],bip(1250,.35),.32))
     for k in range(len(s.get('grille',()))):e.append((a+.1+k*.13,bip(700+110*k,.09),.2))
+    for k in range(len(s.get('cartes',()))):e.append((a+s.get('des',.1)+k*s.get('pas',.3),bip(700+110*k,.09),.25))
     for k in range(s.get('suite',0)):e.append((a+.1+k*.13,bip(700+110*k,.09),.2))
     if s.get('avale'):e+=[(a+.15,souffle(.6,300,3200),.5),(a+.8,clang(),.4)]
-    if s.get('garde') or s.get('fin'):e+=[(a+.35,clang(),.35),(a+.35,bip(1700,.4),.3)]
+    if s.get('garde') or s.get('fin') or s.get('marque'):e+=[(a+.35,clang(),.35),(a+.35,bip(1700,.4),.3)]
     q=fin
 json.dump(A,open(D+'dit.json','w'),ensure_ascii=False,indent=1);N=int(np.ceil(C[-1][1]*30));json.dump({'images':N,'scenes':C},open(D+'temps.json','w'));mixe(N/30,e,V,D+'son.wav');print(N/30,'s')

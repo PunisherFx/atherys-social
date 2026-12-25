@@ -1,4 +1,6 @@
 {
+ "legende": "5 exos, 3 séries de chaque, 3 fois par semaine. Enregistre-la pour ta prochaine séance 📌\nEt le 5e, tu le fais ou tu l’oublies ? 👇",
+ "hashtags": ["musculation", "fullbody", "programmemusculation", "salledesport", "atherys"],
  "scenes": [
   {"voix": "Tu fais dix exercices par séance, et rien ne change ?", "titre": "10 exos par séance\net *rien ne change ?*", "image": "doute-h"},
   {"voix": "Cinq suffisent, pour tous tes grands muscles.", "titre": "*5 exos* suffisent", "sous": "pour tous tes grands muscles", "image": "homme-face", "allume": 0.45},

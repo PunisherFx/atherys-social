@@ -1,0 +1,89 @@
+{
+ "legende": "Le squat ne suffit pas toujours. Ajoute ces 4 exos, 2 fois par semaine, et enregistre la vidéo 📌\nTu commences par lequel ? 👇",
+ "hashtags": [
+  "fessiers",
+  "hipthrust",
+  "musculationfemme",
+  "salledesport",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Le squatte ne suffit pas, pour avoir des fessiers.",
+   "titre": "le squat *ne suffit pas*\npour tes fessiers",
+   "image": "fessiers-f",
+   "allume": 0.6
+  },
+  {
+   "voix": "Il te manque ces quatre exercices. Et le dernier brûle dès la première série.",
+   "titre": "4 exos. le dernier\n*brûle*",
+   "mystere": "abduction-f",
+   "suite": 4
+  },
+  {
+   "voix": "Numéro un : le hip thrust. Contracte une seconde, en haut.",
+   "titre": "hip thrust",
+   "numero": 1,
+   "sous": "contracte 1 seconde en haut",
+   "image": "hip-thrust-f",
+   "allume": 0.5
+  },
+  {
+   "voix": "Numéro deux : le soulevé de terre roumain. Recule les fesses, le dos bien droit.",
+   "titre": "soulevé roumain",
+   "numero": 2,
+   "sous": "recule les fesses, dos droit",
+   "image": "souleve-roumain-h",
+   "allume": 0.5
+  },
+  {
+   "voix": "Numéro trois : la fente bulgare. Pousse dans le talon avant.",
+   "titre": "fente bulgare",
+   "numero": 3,
+   "sous": "pousse dans le talon avant",
+   "image": "fente-bulgare-f",
+   "allume": 0.5
+  },
+  {
+   "voix": "Atérisse choisit ta charge, et la monte dès que tu es prête.",
+   "titre": "atherys choisit\n*ta charge*",
+   "titre2": "et la monte\n*quand tu es prête*",
+   "app": [
+    "programme-fessiers",
+    "serie-fessiers"
+   ]
+  },
+  {
+   "voix": "Numéro quatre : l'abduction. Reviens lentement, en trois secondes.",
+   "titre": "abduction",
+   "numero": 4,
+   "sous": "reviens en 3 secondes",
+   "image": "abduction-f",
+   "allume": 0.45
+  },
+  {
+   "voix": "Fais les quatre, deux fois par semaine.",
+   "titre": "*2 fois* par semaine",
+   "sous": "avec 2 jours entre les séances",
+   "grille": [
+    "hip-thrust-f",
+    "souleve-roumain-h",
+    "fente-bulgare-f",
+    "abduction-f"
+   ]
+  },
+  {
+   "voix": "Enregistre la vidéo pour ta prochaine séance.",
+   "titre": "*enregistre-la*\npour ta prochaine séance",
+   "garde": "enregistre"
+  },
+  {
+   "voix": "Et pour ton programme complet, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "ton programme\n*complet*",
+   "app": [
+    "programme-fessiers"
+   ],
+   "fin": true
+  }
+ ]
+}

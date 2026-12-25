@@ -1,0 +1,93 @@
+{
+ "legende": "4 exos pour un dos large, sans faire le tour des machines. Enregistre-la pour ta prochaine séance dos 📌\nTu en es à combien de tractions ? 👇",
+ "hashtags": [
+  "dos",
+  "tractions",
+  "musculation",
+  "salledesport",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Ton dos reste étroit, malgré tes séances ?",
+   "titre": "ton dos\n*reste étroit ?*",
+   "image": "tractions-h",
+   "allume": 0.4
+  },
+  {
+   "voix": "Oublie les dix machines. Quatre exercices suffisent.",
+   "titre": "pas 10 machines.\n*4 exos*",
+   "mystere": "rowing-haltere-f",
+   "suite": 4
+  },
+  {
+   "voix": "Numéro un : les tractions. C'est dur. C'est pour ça que tu les évites.",
+   "titre": "tractions",
+   "numero": 1,
+   "sous": "menton au-dessus de la barre",
+   "image": "tractions-h",
+   "allume": 0.3
+  },
+  {
+   "voix": "Numéro deux : le tirage vertical. Pas encore de traction ? Commence par lui.",
+   "titre": "tirage vertical",
+   "numero": 2,
+   "sous": "pas encore de traction ? commence ici",
+   "image": "tirage-vertical-f",
+   "allume": 0.35
+  },
+  {
+   "voix": "Numéro trois : le rowing barre. Tire vers ton nombril.",
+   "titre": "rowing barre",
+   "numero": 3,
+   "sous": "tire vers ton nombril",
+   "image": "rowing-barre-h",
+   "allume": 0.55
+  },
+  {
+   "voix": "Un imprévu samedi ? Demande à Enzo, le coach d'Atérisse. Il te replace ta séance.",
+   "titre": "un imprévu ?\n*demande à enzo*",
+   "app": [
+    "coach-dos"
+   ],
+   "cadre": [
+    22,
+    967,
+    832,
+    518
+   ]
+  },
+  {
+   "voix": "Numéro quatre : le rowing haltère. Tire vers la hanche, pas vers l'épaule.",
+   "titre": "rowing haltère",
+   "numero": 4,
+   "sous": "vers la hanche, pas l’épaule",
+   "image": "rowing-haltere-f",
+   "allume": 0.45
+  },
+  {
+   "voix": "Trois séries de chaque exercice.",
+   "titre": "*3 séries* de chaque",
+   "sous": "6 à 12 répétitions",
+   "grille": [
+    "tractions-h",
+    "tirage-vertical-f",
+    "rowing-barre-h",
+    "rowing-haltere-f"
+   ]
+  },
+  {
+   "voix": "Enregistre la vidéo pour ta prochaine séance.",
+   "titre": "*enregistre-la*\npour ta prochaine séance",
+   "garde": "enregistre"
+  },
+  {
+   "voix": "Et pour avoir un coach dans ta poche, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "un coach\n*dans ta poche*",
+   "app": [
+    "accueil"
+   ],
+   "fin": true
+  }
+ ]
+}

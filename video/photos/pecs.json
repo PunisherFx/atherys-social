@@ -1,0 +1,95 @@
+{
+ "legende": "4 exos pour des pecs qui se voient, et l’erreur qui te bloque au couché. Enregistre-la pour ta prochaine séance 📌\nTu es bloqué à combien au couché ? 👇",
+ "hashtags": [
+  "pecs",
+  "musculation",
+  "developpecouche",
+  "salledesport",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Tes pectoraux ne grossissent pas ?",
+   "titre": "tes pecs\n*ne grossissent pas ?*",
+   "image": "developpe-couche-h",
+   "allume": 0.45
+  },
+  {
+   "voix": "Voilà quatre exercices. Et à la fin, l'erreur qui te bloque.",
+   "titre": "4 exos, et l’erreur\n*qui te bloque*",
+   "mystere": "doute-h",
+   "suite": 5
+  },
+  {
+   "voix": "Numéro un : le développé couché. Descends la barre jusqu'à la poitrine.",
+   "titre": "développé couché",
+   "numero": 1,
+   "sous": "la barre touche la poitrine",
+   "image": "developpe-couche-h",
+   "allume": 0.45
+  },
+  {
+   "voix": "Numéro deux : le développé incliné. Pour le haut des pectoraux.",
+   "titre": "développé incliné",
+   "numero": 2,
+   "sous": "le haut des pecs",
+   "image": "incline-halteres-h",
+   "allume": 0.6
+  },
+  {
+   "voix": "Numéro trois : les dips. Penche le buste en avant.",
+   "titre": "dips",
+   "numero": 3,
+   "sous": "buste penché en avant",
+   "image": "dips-h",
+   "allume": 0.5
+  },
+  {
+   "voix": "Numéro quatre : l'écarté à la poulie. Pour finir en douceur.",
+   "titre": "écarté à la poulie",
+   "numero": 4,
+   "sous": "coudes à peine pliés",
+   "image": "ecarte-poulie-h",
+   "allume": 0.55
+  },
+  {
+   "voix": "Et l'erreur ? Tu mets le même poids depuis des mois.",
+   "titre": "l’erreur : toujours\n*le même poids*",
+   "numero": 5,
+   "image": "doute-h"
+  },
+  {
+   "voix": "Atérisse suit chaque série, et te dit à quel moment augmenter.",
+   "titre": "atherys suit\n*chaque série*",
+   "titre2": "et te dit\n*quand augmenter*",
+   "app": [
+    "programme",
+    "serie"
+   ]
+  },
+  {
+   "voix": "Trois à quatre séries de chaque exercice.",
+   "titre": "*3 à 4 séries* de chaque",
+   "sous": "1 à 2 fois par semaine",
+   "grille": [
+    "developpe-couche-h",
+    "incline-halteres-h",
+    "dips-h",
+    "ecarte-poulie-h"
+   ]
+  },
+  {
+   "voix": "Enregistre la vidéo pour ta prochaine séance.",
+   "titre": "*enregistre-la*\npour ta prochaine séance",
+   "garde": "enregistre"
+  },
+  {
+   "voix": "Et pour ton programme complet, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "ton programme\n*complet*",
+   "app": [
+    "programme"
+   ],
+   "fin": true
+  }
+ ]
+}
