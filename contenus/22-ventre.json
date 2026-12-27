@@ -1,0 +1,80 @@
+{
+ "theme": "nutrition",
+ "fonction": "photo du repas",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Les abdos, oui. Mais le ventre part surtout avec l’assiette et la marche 🚶\nTu fais combien de pas par jour ? 👇",
+ "hashtags": [
+  "ventreplat",
+  "abdos",
+  "nutrition",
+  "pertedepoids",
+  "musculation"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "200 abdos par jour,\n*toujours du ventre ?*",
+   "sous": "ce qui marche vraiment",
+   "perso": "homme-face"
+  },
+  {
+   "type": "liste",
+   "titre": "ce qui fait\n*partir le ventre*",
+   "lignes": [
+    [
+     "−300 kcal",
+     "par jour environ",
+     "pas −1 000, sinon tu craques"
+    ],
+    [
+     "protéines",
+     "à chaque repas",
+     "tu as moins faim, tu gardes ton muscle"
+    ],
+    [
+     "la marche",
+     "30 minutes par jour",
+     "même en 3 fois"
+    ],
+    [
+     "3 séances",
+     "de muscu par semaine"
+    ]
+   ],
+   "note": "Enceinte, moins de 18 ans ou rapport difficile à la nourriture : vois un professionnel."
+  },
+  {
+   "type": "liste",
+   "titre": "et\n*les abdos ?*",
+   "lignes": [
+    [
+     "fais-les",
+     "2 fois par semaine, 3 séries"
+    ],
+    [
+     "ils servent",
+     "à tenir ton dos et ton squat"
+    ],
+    [
+     "mais",
+     "ils ne brûlent pas le gras juste au-dessus"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "« pourtant,\n*je mange léger* »",
+   "texte": "L’huile dans la poêle, la sauce, le jus du matin : tout ça compte. Et on l’oublie presque toujours.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "vois ce que tu\n*manges vraiment*",
+   "sous": "Prends ton assiette en photo, Atherys estime les calories",
+   "ecrans": [
+    "scan"
+   ]
+  }
+ ]
+}

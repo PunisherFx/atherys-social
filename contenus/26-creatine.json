@@ -1,0 +1,77 @@
+{
+ "theme": "nutrition",
+ "fonction": "suivi des compléments",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "3 à 5 g par jour, et c’est tout. Pas besoin de plus 🥄\nTu en prends, ou tu hésites encore ? 👇",
+ "hashtags": [
+  "creatine",
+  "complementalimentaire",
+  "musculation",
+  "prisedemuscle",
+  "nutrition"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "la créatine,\n*utile ou pas ?*",
+   "sous": "ce qu’elle fait, et ce qu’elle ne fera jamais",
+   "perso": "developpe-epaules-h"
+  },
+  {
+   "type": "liste",
+   "titre": "comment\n*la prendre*",
+   "lignes": [
+    [
+     "3 à 5 g",
+     "par jour, même sans séance"
+    ],
+    [
+     "quand ?",
+     "quand tu veux",
+     "avec un grand verre d’eau"
+    ],
+    [
+     "laquelle ?",
+     "la créatine monohydrate",
+     "la plus étudiée"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "ce qu’elle\n*fait vraiment*",
+   "lignes": [
+    [
+     "oui",
+     "un peu plus de force",
+     "sur les séries courtes et lourdes"
+    ],
+    [
+     "oui",
+     "souvent 1 kg en plus au début",
+     "surtout de l’eau dans le muscle"
+    ],
+    [
+     "non",
+     "elle ne remplace ni tes repas, ni tes séances"
+    ]
+   ],
+   "note": "Maladie rénale, grossesse, traitement ou moins de 18 ans : demande à ton médecin."
+  },
+  {
+   "type": "douleur",
+   "titre": "tu l’oublies\n*un jour sur deux ?*",
+   "texte": "Elle agit quand tu la prends tous les jours. Un pot qui dort dans le placard ne sert à rien.",
+   "perso": "dort-h"
+  },
+  {
+   "type": "app",
+   "titre": "coche-la,\n*et c’est fait*",
+   "sous": "Atherys suit tes compléments et te les rappelle chaque jour",
+   "ecrans": [
+    "creatine"
+   ]
+  }
+ ]
+}

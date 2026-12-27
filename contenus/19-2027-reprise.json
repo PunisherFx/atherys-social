@@ -1,0 +1,81 @@
+{
+ "theme": "reprise",
+ "fonction": "programme sur mesure",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Enregistre-la et suis les 4 semaines dans l’ordre 📌\nÇa fait combien de temps, ta dernière séance ? 👇",
+ "hashtags": [
+  "reprisedusport",
+  "objectif2027",
+  "musculation",
+  "motivation",
+  "debutantmusculation"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "3 mois sans sport ?\n*reprends comme ça*",
+   "sous": "sans te cramer dès la première semaine",
+   "perso": "presse-cuisses-f"
+  },
+  {
+   "type": "liste",
+   "titre": "tes 4 premières\n*semaines*",
+   "lignes": [
+    [
+     "semaine 1",
+     "2 séances",
+     "la moitié de tes charges d’avant"
+    ],
+    [
+     "semaine 2",
+     "2 séances",
+     "un peu plus lourd"
+    ],
+    [
+     "semaine 3",
+     "3 séances",
+     "2 ou 3 séries par exo"
+    ],
+    [
+     "semaine 4",
+     "3 séances",
+     "presque tes charges d’avant"
+    ]
+   ],
+   "note": "Douleur, maladie ou opération pendant ta pause ? Vois d’abord ton médecin."
+  },
+  {
+   "type": "liste",
+   "titre": "la bonne\n*nouvelle*",
+   "lignes": [
+    [
+     "ta force",
+     "revient plus vite que la première fois"
+    ],
+    [
+     "tes gestes",
+     "ton corps ne les a pas oubliés"
+    ],
+    [
+     "ton souffle",
+     "2 marches par semaine suffisent pour commencer"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "repartir là où\n*tu t’étais arrêté ?*",
+   "texte": "C’est le piège. Trop lourd lundi, cassé mardi, et tu ne reviens pas jeudi.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "ta reprise\n*est déjà prête*",
+   "sous": "Choisis ton rythme, Atherys prépare ta semaine, séance par séance",
+   "ecrans": [
+    "programme-complet"
+   ]
+  }
+ ]
+}

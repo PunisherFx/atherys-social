@@ -1,0 +1,90 @@
+{
+ "theme": "entrainement",
+ "fonction": "séance prête",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "4 exos pour des jambes complètes. Enregistre-la pour ta prochaine séance 🦵\nTon exo préféré, et celui que tu détestes ? 👇",
+ "hashtags": [
+  "jambes",
+  "legday",
+  "squat",
+  "musculation",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "tu sautes\n*le jour des jambes ?*",
+   "sous": "4 exos, 1 h, et plus aucune excuse",
+   "perso": "fente-bulgare-f"
+  },
+  {
+   "type": "choix2",
+   "titre": "1 · le plus lourd",
+   "series": "4 × 6 à 8",
+   "exos": [
+    {
+     "perso": "squat-h",
+     "nom": "squat barre",
+     "note": "Descends jusqu’à avoir les cuisses à l’horizontale"
+    },
+    {
+     "perso": "souleve-roumain-h",
+     "nom": "soulevé roumain",
+     "note": "Garde le dos droit et recule les fesses, barre près des jambes"
+    }
+   ],
+   "puce": "fais les deux"
+  },
+  {
+   "type": "choix2",
+   "titre": "2 · la suite",
+   "series": "3 × 10 à 12",
+   "exos": [
+    {
+     "perso": "presse-cuisses-f",
+     "nom": "presse à cuisses",
+     "note": "Plie les genoux à 90°, puis pousse sans les verrouiller"
+    },
+    {
+     "perso": "fente-bulgare-f",
+     "nom": "fente bulgare",
+     "note": "Descends droit vers le sol, en poussant dans le talon avant"
+    }
+   ],
+   "puce": "fais les deux"
+  },
+  {
+   "type": "liste",
+   "titre": "pour que\n*ça pousse*",
+   "lignes": [
+    [
+     "descends",
+     "en 2 à 3 secondes, sans rebond"
+    ],
+    [
+     "souffle",
+     "2 à 3 minutes entre les séries lourdes"
+    ],
+    [
+     "ajoute",
+     "1 répétition, puis 2,5 kg"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "de gros bras,\n*et les jambes ?*",
+   "texte": "Tes jambes, c’est la moitié de ton corps. Les sauter, c’est laisser la moitié de tes progrès au vestiaire.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "ta séance jambes\n*est déjà prête*",
+   "sous": "Exos, séries et durée : tu n’as plus qu’à démarrer",
+   "ecrans": [
+    "programme-fessiers"
+   ]
+  }
+ ]
+}

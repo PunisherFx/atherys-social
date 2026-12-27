@@ -1,0 +1,79 @@
+{
+ "theme": "entrainement",
+ "fonction": "temps de repos",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "2 à 3 minutes sur les gros exos, 1 minute sur les petits. Enregistre-la 📌\nTu te reposes combien, toi ? 👇",
+ "hashtags": [
+  "musculation",
+  "salledesport",
+  "prisedemuscle",
+  "conseilmusculation",
+  "force"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "1 minute de repos ?\n*pas toujours*",
+   "sous": "le bon temps, exo par exo",
+   "perso": "doute-f"
+  },
+  {
+   "type": "liste",
+   "titre": "combien\n*de repos ?*",
+   "lignes": [
+    [
+     "2 à 3 min",
+     "squat, couché, tractions",
+     "les gros mouvements lourds"
+    ],
+    [
+     "1 à 2 min",
+     "presse, rowing haltère, dips"
+    ],
+    [
+     "1 min",
+     "élévations, curls, écartés",
+     "les petits muscles"
+    ]
+   ],
+   "note": "Encore essoufflé ? Attends un peu plus. C’est ta série suivante qui compte."
+  },
+  {
+   "type": "liste",
+   "titre": "pendant\n*ce temps*",
+   "lignes": [
+    [
+     "marche",
+     "ou reste debout, respire calmement"
+    ],
+    [
+     "note",
+     "ta charge et tes répétitions"
+    ],
+    [
+     "range",
+     "ton téléphone, sinon 2 minutes en font 6"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "10, puis 7,\n*puis 4 ?*",
+   "texte": "Tes répétitions s’écroulent à chaque série. Tu n’es pas faible. Tu repars juste trop tôt.",
+   "perso": "dips-h"
+  },
+  {
+   "type": "app",
+   "titre": "le bon repos,\n*à chaque exo*",
+   "sous": "Atherys te l’indique, avec ta charge et tes répétitions",
+   "ecrans": [
+    "serie-complet"
+   ],
+   "zoom": [
+    "2 min 30",
+    "de repos sur ce squat"
+   ]
+  }
+ ]
+}

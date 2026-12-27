@@ -1,0 +1,77 @@
+{
+ "theme": "débuter",
+ "fonction": "séances comptées",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Le meilleur âge pour commencer ? Celui que tu as 💙\nTu as commencé à quel âge ? 👇",
+ "hashtags": [
+  "objectif2027",
+  "debutantmusculation",
+  "musculation",
+  "sante",
+  "motivation"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "trop tard\n*pour commencer ?*",
+   "sous": "à 30, 45 ou 60 ans, la réponse est la même",
+   "perso": "rowing-haltere-f"
+  },
+  {
+   "type": "liste",
+   "titre": "à chaque âge,\n*sa raison*",
+   "lignes": [
+    [
+     "30 ans",
+     "un dos solide derrière un bureau"
+    ],
+    [
+     "45 ans",
+     "le muscle baisse avec l’âge",
+     "la muscu ralentit ça"
+    ],
+    [
+     "60 ans",
+     "les escaliers, les courses, les petits-enfants"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "commence\n*comme ça*",
+   "lignes": [
+    [
+     "2 séances",
+     "par semaine",
+     "c’est le minimum conseillé par l’OMS"
+    ],
+    [
+     "léger",
+     "10 à 15 répétitions",
+     "avec 3 encore possibles"
+    ],
+    [
+     "lent",
+     "le geste d’abord",
+     "le poids viendra après"
+    ]
+   ],
+   "note": "Problème de cœur, douleur ou longue pause ? Vois ton médecin avant de commencer."
+  },
+  {
+   "type": "douleur",
+   "titre": "« ce n’est plus\n*de mon âge* »",
+   "texte": "Le muscle se construit à tout âge. Ce qui coûte cher, c’est d’attendre encore un an.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "chaque séance\n*compte*",
+   "sous": "Atherys les garde toutes, et te montre que tu avances",
+   "ecrans": [
+    "activite"
+   ]
+  }
+ ]
+}

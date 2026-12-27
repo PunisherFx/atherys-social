@@ -1,0 +1,77 @@
+{
+ "theme": "mental",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Un objectif, un chiffre, en commentaire. Reviens lire le tien en juin 👀👇",
+ "hashtags": [
+  "objectif2027",
+  "motivation",
+  "mental",
+  "musculation",
+  "nouvelleannee"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "ton objectif reste\n*dans ta tête ?*",
+   "sous": "3 façons de le rendre réel, dès ce soir",
+   "perso": "hip-thrust-f"
+  },
+  {
+   "type": "liste",
+   "titre": "rends-le\n*réel*",
+   "lignes": [
+    [
+     "écris-le",
+     "un chiffre et une date",
+     "sur ton frigo ou ton téléphone"
+    ],
+    [
+     "dis-le",
+     "à une seule personne",
+     "celle qui osera te demander"
+    ],
+    [
+     "montre-le",
+     "partage-le à tes amis",
+     "et demande-leur le leur"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "et si\n*tu as peur ?*",
+   "lignes": [
+    [
+     "du regard",
+     "les autres oublieront ton chiffre",
+     "toi, tu t’en souviendras"
+    ],
+    [
+     "de rater",
+     "décale la date",
+     "mais garde l’objectif"
+    ],
+    [
+     "d’en faire trop",
+     "un seul objectif suffit"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "un objectif secret,\n*ça s’oublie*",
+   "texte": "Personne ne te demande où tu en es. Alors un jour, toi non plus, tu ne te poses plus la question.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "et toi,\n*en 2027 ?*",
+   "sous": "Atherys crée la carte de tes objectifs, tu n’as plus qu’à la partager",
+   "ecrans": [
+    "2027-carte"
+   ]
+  }
+ ]
+}

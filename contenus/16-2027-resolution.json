@@ -1,0 +1,77 @@
+{
+ "theme": "objectifs",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Une envie, ça s’oublie. Un chiffre et une date, non 💪\nC’est quoi, ta résolution ? Écris-la, on te dit si elle est assez précise 👇",
+ "hashtags": [
+  "objectif2027",
+  "nouvelleannee",
+  "resolution",
+  "musculation",
+  "motivation"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "ta résolution tient\n*jusqu’à quand ?*",
+   "sous": "réécris-la en 2 minutes. voilà comment.",
+   "perso": "incline-halteres-h"
+  },
+  {
+   "type": "liste",
+   "titre": "de flou\n*à précis*",
+   "lignes": [
+    [
+     "mincir",
+     "5 cm de moins",
+     "au tour de taille"
+    ],
+    [
+     "se muscler",
+     "2 cm de plus",
+     "au tour de bras"
+    ],
+    [
+     "s’y remettre",
+     "100 séances dans l’année",
+     "2 par semaine"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "3 questions\n*à te poser*",
+   "lignes": [
+    [
+     "combien ?",
+     "un chiffre, pas une envie"
+    ],
+    [
+     "quand ?",
+     "une étape tous les 3 mois",
+     "décembre, c’est trop loin"
+    ],
+    [
+     "pourquoi ?",
+     "une phrase à relire",
+     "les jours où tu n’as pas envie"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "« cette année,\n*c’est la bonne* »",
+   "texte": "Tu le penses vraiment. Mais une envie ne te dit pas quoi faire mardi à 18 h. Un chiffre et une date, si.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "un chiffre, une date,\n*un plan*",
+   "sous": "Choisis tes objectifs 2027, Atherys en fait 4 étapes datées",
+   "ecrans": [
+    "2027-chemin"
+   ]
+  }
+ ]
+}

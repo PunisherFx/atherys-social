@@ -1,0 +1,80 @@
+{
+ "theme": "récupération",
+ "fonction": "récupération du jour",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Un excès ne ruine rien. Ce que tu fais les autres jours, si 😉\nTeam canapé ou team marche aujourd’hui ? 👇",
+ "hashtags": [
+  "lendemaindefete",
+  "recuperation",
+  "musculation",
+  "conseilsport",
+  "bienetre"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "lendemain de fête ?\n*repars en douceur*",
+   "sous": "ce qui aide vraiment, et ce qui ne sert à rien",
+   "perso": "dort-h"
+  },
+  {
+   "type": "liste",
+   "titre": "aujourd’hui,\n*fais ça*",
+   "lignes": [
+    [
+     "de l’eau",
+     "à chaque repas, et entre les repas"
+    ],
+    [
+     "30 min",
+     "de marche dehors",
+     "à ton rythme"
+    ],
+    [
+     "3 repas",
+     "normaux, avec des protéines",
+     "œufs, poisson, yaourt, lentilles"
+    ],
+    [
+     "au lit tôt",
+     "c’est ce qui aide le plus"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "et\n*évite ça*",
+   "lignes": [
+    [
+     "la diète",
+     "sauter des repas pour compenser",
+     "tu craques le soir"
+    ],
+    [
+     "la punition",
+     "2 h de cardio pour « éliminer »"
+    ],
+    [
+     "le record",
+     "une séance lourde quand tu te sens mal",
+     "elle sera meilleure demain"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "un repas n’a jamais\n*tout gâché*",
+   "texte": "Une soirée ne se voit pas sur ton corps. Ce qui compte, c’est ce que tu fais les 360 autres jours.",
+   "perso": "repas-f"
+  },
+  {
+   "type": "app",
+   "titre": "reprends\n*au bon moment*",
+   "sous": "Atherys lit ton sommeil et te dit si ton corps a récupéré",
+   "ecrans": [
+    "accueil"
+   ]
+  }
+ ]
+}

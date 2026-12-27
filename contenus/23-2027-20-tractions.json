@@ -1,0 +1,78 @@
+{
+ "theme": "exploit",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "11, 14, 17, puis 20. Une étape tous les 3 mois 💪\nTon max aujourd’hui ? Sans tricher 👇",
+ "hashtags": [
+  "tractions",
+  "objectif2027",
+  "streetworkout",
+  "musculation",
+  "dos"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "8 tractions ?\n*vise 20 en 2027*",
+   "sous": "le plan, étape par étape",
+   "perso": "tractions-h"
+  },
+  {
+   "type": "liste",
+   "titre": "ton chemin\n*vers 20*",
+   "lignes": [
+    [
+     "mars",
+     "11 tractions"
+    ],
+    [
+     "juin",
+     "14 tractions"
+    ],
+    [
+     "septembre",
+     "17 tractions"
+    ],
+    [
+     "décembre",
+     "20 tractions"
+    ]
+   ],
+   "note": "Tu en fais plus ou moins ? Garde les mêmes écarts, change juste ton point de départ."
+  },
+  {
+   "type": "liste",
+   "titre": "2 fois\n*par semaine*",
+   "lignes": [
+    [
+     "5 séries",
+     "en gardant 2 répétitions en réserve"
+    ],
+    [
+     "+ 1",
+     "répétition au total à chaque séance",
+     "pas plus"
+    ],
+    [
+     "le test",
+     "une fois par mois, bien reposé"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "ton max\n*à chaque séance ?*",
+   "texte": "Tu te fatigues, tes coudes tirent, et ton chiffre ne bouge plus. Un max, ça se teste. Ça ne se travaille pas tous les jours.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "20 tractions,\n*en 4 étapes*",
+   "sous": "Atherys calcule tes paliers et garde ton meilleur score",
+   "ecrans": [
+    "2027-chemin"
+   ]
+  }
+ ]
+}

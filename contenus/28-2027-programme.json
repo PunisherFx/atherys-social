@@ -1,0 +1,76 @@
+{
+ "theme": "régularité",
+ "fonction": "programme suivi",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Garde le même programme 8 semaines. C’est comme ça que tu vois si tu progresses 📈\nTu as changé combien de fois en 2026 ? 👇",
+ "hashtags": [
+  "programmemusculation",
+  "objectif2027",
+  "musculation",
+  "prisedemuscle",
+  "salledesport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "encore un nouveau\n*programme ?*",
+   "sous": "en 2027, gardes-en un seul. voilà lequel.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "liste",
+   "titre": "le bon,\n*c’est celui…*",
+   "lignes": [
+    [
+     "que tu tiens",
+     "3 jours libres ?",
+     "prends un programme de 3 jours"
+    ],
+    [
+     "qui fait tout",
+     "jambes, dos, pecs, épaules",
+     "chaque semaine"
+    ],
+    [
+     "qui avance",
+     "1 répétition ou 2,5 kg de plus",
+     "quand c’est propre"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "garde-le\n*8 semaines*",
+   "lignes": [
+    [
+     "semaine 1",
+     "note tes charges de départ"
+    ],
+    [
+     "semaine 4",
+     "compare, sans rien changer"
+    ],
+    [
+     "semaine 8",
+     "change 1 ou 2 exos",
+     "pas tout le programme"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "tu repars\n*toujours de zéro*",
+   "texte": "Nouveaux exos, nouvelles charges, rien à comparer. Tu travailles dur, mais tu ne sais jamais si tu progresses.",
+   "perso": "souleve-roumain-h"
+  },
+  {
+   "type": "app",
+   "titre": "un seul programme,\n*qui avance avec toi*",
+   "sous": "Atherys retient tes séries et monte la charge quand tu es prêt",
+   "ecrans": [
+    "serie"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "theme": "corps",
+ "fonction": "objectifs 2027",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Mesure ton bras aujourd’hui, et reviens comparer dans 3 mois 📏\nTu fais combien ? 👇",
+ "hashtags": [
+  "bras",
+  "triceps",
+  "objectif2027",
+  "musculation",
+  "prisedemuscle"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "des bras plus gros\n*en 2027*",
+   "sous": "les curls ne suffisent pas. voilà pourquoi.",
+   "perso": "dips-h"
+  },
+  {
+   "type": "liste",
+   "titre": "ce qui fait\n*grossir un bras*",
+   "lignes": [
+    [
+     "le triceps",
+     "environ les deux tiers du bras",
+     "dips, extensions à la poulie"
+    ],
+    [
+     "le biceps",
+     "curls, et tractions paumes vers toi"
+    ],
+    [
+     "le volume",
+     "environ 10 séries par semaine",
+     "pour chacun, en 2 séances"
+    ],
+    [
+     "l’assiette",
+     "sans assez manger, il ne pousse pas"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "mesure\n*comme il faut*",
+   "lignes": [
+    [
+     "le matin",
+     "jamais juste après la séance",
+     "ton bras est gonflé"
+    ],
+    [
+     "contracté",
+     "bras plié, à l’endroit le plus gros"
+    ],
+    [
+     "1 fois",
+     "par mois, toujours le même bras"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "5 exos de biceps,\n*0 de triceps ?*",
+   "texte": "Tu travailles la petite partie du bras, et tu oublies la grosse. C’est pour ça que ton t-shirt ne bouge pas.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "regarde ton bras\n*prendre des cm*",
+   "sous": "Note ta mesure, Atherys te dit combien il reste avant l’étape",
+   "ecrans": [
+    "2027-suivi"
+   ]
+  }
+ ]
+}

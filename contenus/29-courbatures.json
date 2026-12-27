@@ -1,0 +1,78 @@
+{
+ "theme": "récupération",
+ "fonction": "récupération par muscle",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Les courbatures ne mesurent pas une bonne séance. Tes charges, oui 📈\nTa pire courbature, c’était après quoi ? 👇",
+ "hashtags": [
+  "courbatures",
+  "recuperation",
+  "musculation",
+  "legday",
+  "conseilsport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "pas de courbatures,\n*séance ratée ?*",
+   "sous": "non. et voilà ce qui compte vraiment.",
+   "perso": "squat-h"
+  },
+  {
+   "type": "liste",
+   "titre": "vrai\n*ou faux ?*",
+   "lignes": [
+    [
+     "faux",
+     "« sans courbatures, pas de muscle »"
+    ],
+    [
+     "faux",
+     "« il faut attendre qu’elles partent »",
+     "légères, tu peux t’entraîner"
+    ],
+    [
+     "vrai",
+     "elles viennent surtout quand l’exo est nouveau"
+    ],
+    [
+     "vrai",
+     "marcher aide à les supporter"
+    ]
+   ],
+   "note": "Une douleur vive dans une articulation n’est pas une courbature : arrête l’exercice."
+  },
+  {
+   "type": "liste",
+   "titre": "une bonne séance,\n*c’est…*",
+   "lignes": [
+    [
+     "+ 1",
+     "répétition par rapport à la dernière fois"
+    ],
+    [
+     "propre",
+     "la dernière répétition ressemble à la première"
+    ],
+    [
+     "à refaire",
+     "tu peux y retourner 2 ou 3 jours après"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "tu cherches\n*à avoir mal ?*",
+   "texte": "Tu détruis tes jambes lundi, et tu sautes jeudi. Deux séances correctes valent mieux qu’une séance héroïque.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "ne devine plus.\n*regarde.*",
+   "sous": "Atherys montre la récupération de chaque muscle, et quand il sera prêt",
+   "ecrans": [
+    "muscles"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "theme": "entrainement",
+ "fonction": "échauffement proposé",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "5 minutes d’échauffement, puis tu montes vers ta charge. Enregistre-la pour ta prochaine séance 📌\nSois honnête : tu t’échauffes ou tu sautes ? 👇",
+ "hashtags": [
+  "echauffement",
+  "musculation",
+  "salledesport",
+  "squat",
+  "conseilsport"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "tu sautes\n*l’échauffement ?*",
+   "sous": "5 minutes à faire avant ta première série",
+   "perso": "rowing-barre-h"
+  },
+  {
+   "type": "liste",
+   "titre": "5 minutes,\n*pas plus*",
+   "lignes": [
+    [
+     "3 min",
+     "de vélo ou de marche rapide",
+     "jusqu’à avoir un peu chaud"
+    ],
+    [
+     "15 squats",
+     "sans poids, lents et profonds"
+    ],
+    [
+     "10 cercles",
+     "de bras, dans chaque sens"
+    ],
+    [
+     "10 balancés",
+     "par jambe, en te tenant"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "puis monte\n*vers ta charge*",
+   "lignes": [
+    [
+     "20 kg",
+     "la barre à vide",
+     "10 répétitions"
+    ],
+    [
+     "35 kg",
+     "5 répétitions"
+    ],
+    [
+     "50 kg",
+     "3 répétitions"
+    ],
+    [
+     "60 kg",
+     "ta première vraie série"
+    ]
+   ],
+   "note": "Exemple pour un squat à 60 kg. Repose-toi 1 minute entre chaque palier."
+  },
+  {
+   "type": "douleur",
+   "titre": "première série\n*toujours dure ?*",
+   "texte": "Tu passes du vestiaire à ta charge lourde. Ton corps est froid, ton geste n’est pas calé, et tu gâches ta meilleure série.",
+   "perso": "doute-h"
+  },
+  {
+   "type": "app",
+   "titre": "échauffé\n*avant de charger*",
+   "sous": "Atherys te propose les bons gestes, selon ta séance du jour",
+   "ecrans": [
+    "echauffement"
+   ]
+  }
+ ]
+}

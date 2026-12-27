@@ -1,0 +1,80 @@
+{
+ "theme": "nutrition",
+ "fonction": "journal des repas",
+ "teinte": "aube",
+ "fond": "clair",
+ "legende": "Enregistre-la pour savoir quoi manger avant ta prochaine séance 🍌\nTu t’entraînes à quelle heure ? 👇",
+ "hashtags": [
+  "nutrition",
+  "avantlaseance",
+  "musculation",
+  "prisedemuscle",
+  "repas"
+ ],
+ "slides": [
+  {
+   "type": "accroche",
+   "titre": "ventre vide\n*ou ventre plein ?*",
+   "sous": "quoi manger avant, et après ta séance",
+   "perso": "repas-f"
+  },
+  {
+   "type": "liste",
+   "titre": "avant\n*la séance*",
+   "lignes": [
+    [
+     "3 h avant",
+     "un vrai repas",
+     "riz, poulet, légumes"
+    ],
+    [
+     "1 h avant",
+     "une banane ou du pain",
+     "facile à digérer"
+    ],
+    [
+     "le matin",
+     "avoine, skyr, banane",
+     "2 h avant, ou un petit bol"
+    ],
+    [
+     "à jeun",
+     "possible, si tu te sens bien"
+    ]
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "après\n*la séance*",
+   "lignes": [
+    [
+     "protéines",
+     "25 à 40 g au repas suivant"
+    ],
+    [
+     "glucides",
+     "riz, pâtes ou pommes de terre"
+    ],
+    [
+     "du calme",
+     "tu as quelques heures",
+     "pas 30 minutes"
+    ]
+   ]
+  },
+  {
+   "type": "douleur",
+   "titre": "plus de jus\n*à la 3e série ?*",
+   "texte": "Ce n’est pas toujours le sommeil. Parfois, ton dernier repas remonte simplement à midi.",
+   "perso": "doute-f"
+  },
+  {
+   "type": "app",
+   "titre": "tes repas,\n*sans calculette*",
+   "sous": "Atherys compte calories et protéines, repas par repas",
+   "ecrans": [
+    "journal"
+   ]
+  }
+ ]
+}
