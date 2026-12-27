@@ -1,0 +1,88 @@
+{
+ "legende": "3 à 5 g par jour, et c’est tout. Maladie rénale, grossesse, traitement ou moins de 18 ans : demande à ton médecin.\nTu en prends, ou tu hésites ? 👇",
+ "hashtags": [
+  "creatine",
+  "complementalimentaire",
+  "musculation",
+  "prisedemuscle",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "La créatine, est-ce que c'est utile ?",
+   "titre": "la créatine :\n*utile, ou pas ?*",
+   "image": "developpe-epaules-h",
+   "allume": 0.5
+  },
+  {
+   "voix": "Oui : un peu plus de force, sur les séries courtes et lourdes.",
+   "titre": "*oui* : un peu\nplus de force",
+   "sous": "sur les séries courtes et lourdes",
+   "image": "developpe-couche-h",
+   "allume": 0.4
+  },
+  {
+   "voix": "Non : elle ne remplace ni tes repas, ni tes séances.",
+   "titre": "*non* : elle ne remplace\npas tes repas",
+   "image": "repas-f"
+  },
+  {
+   "voix": "Trois à cinq grammes par jour. À l'heure que tu veux. Même sans séance.",
+   "titre": "comment\n*la prendre*",
+   "cartes": [
+    [
+     "3 à 5 g",
+     "par jour"
+    ],
+    [
+     "l’heure ?",
+     "celle que tu veux"
+    ],
+    [
+     "et sans séance ?",
+     "oui, aussi"
+    ]
+   ],
+   "des": 0.2,
+   "pas": 1.4
+  },
+  {
+   "voix": "Le piège, c'est de l'oublier un jour sur deux.",
+   "titre": "le piège : l’oublier\n*1 jour sur 2*",
+   "image": "dort-h"
+  },
+  {
+   "voix": "Coche-la dans Atérisse. Il te la rappelle chaque jour.",
+   "titre": "coche-la,\n*et c’est fait*",
+   "app": [
+    "creatine"
+   ],
+   "cadre": [
+    28,
+    560,
+    824,
+    270
+   ]
+  },
+  {
+   "voix": "Un traitement, ou un souci aux reins ? Demande d'abord à ton médecin.",
+   "titre": "reins, traitement ?",
+   "sous": "demande d’abord à ton médecin",
+   "image": "doute-h"
+  },
+  {
+   "voix": "Et toi, tu en prends ? Dis-le en commentaire.",
+   "titre": "tu en prends ?\n*en commentaire*",
+   "image": "rowing-barre-h",
+   "marque": "commentaire"
+  },
+  {
+   "voix": "Et pour suivre tes repas et tes compléments, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "tes repas,\n*tes compléments*",
+   "app": [
+    "repas"
+   ],
+   "fin": true
+  }
+ ]
+}

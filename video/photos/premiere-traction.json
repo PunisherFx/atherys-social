@@ -1,0 +1,87 @@
+{
+ "legende": "4 étapes, une tous les 3 mois. Enregistre-la et commence par la 1 📌\nTu en es à laquelle ? 👇",
+ "hashtags": [
+  "traction",
+  "tractions",
+  "objectif2027",
+  "musculation",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Zéro traction ? Tu commences par la mauvaise étape.",
+   "titre": "zéro traction ?\n*mauvaise étape*",
+   "image": "doute-f"
+  },
+  {
+   "voix": "Il y en a quatre. Et toi, tu commences par la dernière.",
+   "titre": "il y a *4 étapes*",
+   "mystere": "tractions-h",
+   "suite": 4
+  },
+  {
+   "voix": "Un : dix tirages scapulaires. Deux : douze rowings australiens. Trois : huit tractions assistées. Et quatre : ta première traction.",
+   "titre": "le chemin,\n*en 4 étapes*",
+   "cartes": [
+    [
+     "10",
+     "tirages scapulaires"
+    ],
+    [
+     "12",
+     "rowings australiens"
+    ],
+    [
+     "8",
+     "tractions assistées"
+    ],
+    [
+     "1",
+     "ta première traction"
+    ]
+   ],
+   "des": 0.1,
+   "pas": 2.6
+  },
+  {
+   "voix": "À la salle, ajoute du tirage vertical, deux fois par semaine.",
+   "titre": "tirage vertical",
+   "sous": "2 fois par semaine, 3 × 8 à 12",
+   "image": "tirage-vertical-f",
+   "allume": 0.45
+  },
+  {
+   "voix": "Et du rowing haltère. Tire le coude vers la hanche.",
+   "titre": "rowing haltère",
+   "sous": "tire le coude vers la hanche",
+   "image": "rowing-haltere-f",
+   "allume": 0.45
+  },
+  {
+   "voix": "Atérisse te montre le chemin, et garde ton meilleur score.",
+   "titre": "atherys te montre\n*le chemin*",
+   "app": [
+    "2027-traction"
+   ],
+   "cadre": [
+    96,
+    600,
+    730,
+    310
+   ]
+  },
+  {
+   "voix": "Enregistre la vidéo, et commence par la première étape.",
+   "titre": "*enregistre-la*\net commence par la 1",
+   "garde": "enregistre"
+  },
+  {
+   "voix": "Et pour décrocher ta première traction, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "ta première traction,\n*en 2027*",
+   "app": [
+    "2027-choix"
+   ],
+   "fin": true
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "legende": "Un excès ne ruine rien. Ce que tu fais les autres jours, si 😉\nTeam canapé ou team marche aujourd’hui ? 👇",
+ "hashtags": [
+  "lendemaindefete",
+  "recuperation",
+  "musculation",
+  "bienetre",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Lendemain de fête ? Ne fais surtout pas ça.",
+   "titre": "lendemain de fête ?\n*ne fais pas ça*",
+   "image": "dort-h"
+  },
+  {
+   "voix": "Sauter des repas. Ou faire deux heures de cardio. Ça ne sert à rien.",
+   "titre": "sauter des repas,\n*2 h de cardio*",
+   "sous": "ça ne sert à rien",
+   "image": "doute-f"
+  },
+  {
+   "voix": "Fais plutôt ça. De l'eau. Trente minutes de marche. Trois repas normaux. Et au lit, tôt.",
+   "titre": "fais plutôt *ça*",
+   "cartes": [
+    [
+     "de l’eau",
+     "toute la journée"
+    ],
+    [
+     "30 min",
+     "de marche dehors"
+    ],
+    [
+     "3 repas",
+     "normaux, avec des protéines"
+    ],
+    [
+     "au lit tôt",
+     "c’est ce qui aide le plus"
+    ]
+   ],
+   "des": 1.1,
+   "pas": 1.15
+  },
+  {
+   "voix": "Et la séance ? Seulement si tu te sens bien. Sinon, demain.",
+   "titre": "et la séance ?",
+   "sous": "seulement si tu te sens bien",
+   "image": "squat-h",
+   "allume": 0.4
+  },
+  {
+   "voix": "Atérisse regarde ton sommeil. Et il te dit si tu as bien récupéré.",
+   "titre": "ton corps\n*a récupéré ?*",
+   "app": [
+    "accueil"
+   ],
+   "cadre": [
+    26,
+    425,
+    828,
+    480
+   ]
+  },
+  {
+   "voix": "Un repas n'a jamais tout gâché. Ce sont les autres jours qui comptent.",
+   "titre": "un repas n’a jamais\n*tout gâché*",
+   "image": "repas-f"
+  },
+  {
+   "voix": "Plutôt canapé, ou plutôt marche ? Dis-le en commentaire.",
+   "titre": "canapé\n*ou marche ?*",
+   "image": "homme-face",
+   "marque": "commentaire"
+  },
+  {
+   "voix": "Et pour repartir au bon moment, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "repars\n*au bon moment*",
+   "app": [
+    "sante"
+   ],
+   "fin": true
+  }
+ ]
+}

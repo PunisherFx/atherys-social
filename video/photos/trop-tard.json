@@ -1,0 +1,93 @@
+{
+ "legende": "Le meilleur âge pour commencer ? Celui que tu as 💙 Problème de cœur, douleur ou longue pause : vois ton médecin avant.\nTu as commencé à quel âge ? 👇",
+ "hashtags": [
+  "debutantmusculation",
+  "objectif2027",
+  "musculation",
+  "sante",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Trop tard pour commencer la musculation ?",
+   "titre": "trop tard\n*pour commencer ?*",
+   "image": "rowing-haltere-f",
+   "allume": 0.5
+  },
+  {
+   "voix": "À trente, quarante-cinq ou soixante ans, la réponse est la même. Non.",
+   "titre": "30, 45, 60 ans ?\n*non*",
+   "image": "homme-face",
+   "allume": 0.75
+  },
+  {
+   "voix": "À trente ans, pour ton dos. À quarante-cinq, parce que le muscle baisse. Et à soixante, pour rester autonome.",
+   "titre": "à chaque âge,\n*sa raison*",
+   "cartes": [
+    [
+     "30 ans",
+     "un dos solide"
+    ],
+    [
+     "45 ans",
+     "le muscle baisse avec l’âge"
+    ],
+    [
+     "60 ans",
+     "rester autonome"
+    ]
+   ],
+   "des": 0.1,
+   "pas": 1.9
+  },
+  {
+   "voix": "Commence par deux séances par semaine.",
+   "titre": "2 séances par semaine",
+   "numero": 1,
+   "sous": "le minimum conseillé par l’OMS",
+   "image": "presse-cuisses-f",
+   "allume": 0.5
+  },
+  {
+   "voix": "Prends léger. Entre dix et quinze répétitions, sans forcer.",
+   "titre": "prends léger",
+   "numero": 2,
+   "sous": "10 à 15 répétitions, sans forcer",
+   "image": "elevations-laterales-f",
+   "allume": 0.5
+  },
+  {
+   "voix": "Atérisse garde chaque séance, et te montre que tu avances.",
+   "titre": "chaque séance\n*compte*",
+   "app": [
+    "activite"
+   ],
+   "cadre": [
+    26,
+    320,
+    440,
+    700
+   ]
+  },
+  {
+   "voix": "Un souci de santé ? Demande d'abord à ton médecin.",
+   "titre": "un souci de santé ?",
+   "sous": "vois ton médecin avant de commencer",
+   "image": "doute-f"
+  },
+  {
+   "voix": "Tu as commencé à quel âge ? Dis-le en commentaire.",
+   "titre": "commencé\n*à quel âge ?*",
+   "image": "incline-halteres-h",
+   "marque": "commentaire"
+  },
+  {
+   "voix": "Et n'attends pas encore un an. Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "n’attends pas\n*encore un an*",
+   "app": [
+    "programme-complet"
+   ],
+   "fin": true
+  }
+ ]
+}

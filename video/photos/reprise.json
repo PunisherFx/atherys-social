@@ -1,0 +1,80 @@
+{
+ "legende": "4 semaines pour reprendre sans te cramer. Douleur, maladie ou opération pendant ta pause ? Vois d’abord ton médecin.\nÇa fait combien de temps, ta dernière séance ? 👇",
+ "hashtags": [
+  "reprisedusport",
+  "objectif2027",
+  "musculation",
+  "motivation",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Trois mois sans sport ? Ne reprends pas comme avant.",
+   "titre": "3 mois sans sport ?\n*pas comme avant*",
+   "image": "doute-h"
+  },
+  {
+   "voix": "Trop lourd lundi. Cassé mardi. Et jeudi, tu ne reviens pas.",
+   "titre": "trop lourd lundi,\n*cassé mardi*",
+   "image": "souleve-roumain-h",
+   "allume": 0.4
+  },
+  {
+   "voix": "Semaine une : deux séances, avec la moitié de tes charges. Semaine deux : un peu plus lourd. Semaine trois : trois séances. Semaine quatre : presque tes charges d'avant.",
+   "titre": "tes 4 premières\n*semaines*",
+   "cartes": [
+    [
+     "semaine 1",
+     "2 séances, moitié charge"
+    ],
+    [
+     "semaine 2",
+     "un peu plus lourd"
+    ],
+    [
+     "semaine 3",
+     "3 séances"
+    ],
+    [
+     "semaine 4",
+     "presque comme avant"
+    ]
+   ],
+   "des": 0.9,
+   "pas": 2.77
+  },
+  {
+   "voix": "La bonne nouvelle ? Ta force revient plus vite que la première fois.",
+   "titre": "ta force revient\n*plus vite*",
+   "image": "developpe-couche-h",
+   "allume": 0.5
+  },
+  {
+   "voix": "Choisis ton rythme, et Atérisse prépare ta semaine, séance par séance.",
+   "titre": "atherys prépare\n*ta semaine*",
+   "app": [
+    "programme-complet"
+   ],
+   "cadre": [
+    26,
+    675,
+    828,
+    655
+   ]
+  },
+  {
+   "voix": "Ta dernière séance, c'était quand ? Dis-le en commentaire.",
+   "titre": "ta dernière séance ?\n*en commentaire*",
+   "image": "tirage-vertical-f",
+   "marque": "commentaire"
+  },
+  {
+   "voix": "Et pour reprendre en douceur, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "reprends\n*en douceur*",
+   "app": [
+    "accueil"
+   ],
+   "fin": true
+  }
+ ]
+}

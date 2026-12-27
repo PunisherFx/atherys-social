@@ -1,0 +1,92 @@
+{
+ "legende": "Une envie, ça s’oublie. Un chiffre, une date et une raison, non.\nTa résolution 2027, avec un chiffre ? 👇",
+ "hashtags": [
+  "resolution",
+  "objectif2027",
+  "musculation",
+  "motivation",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Ta résolution, elle tient jusqu'à quand ?",
+   "titre": "ta résolution tient\n*jusqu’à quand ?*",
+   "image": "doute-h"
+  },
+  {
+   "voix": "Elle est trop floue. Réécris-la, avec trois questions.",
+   "titre": "trop floue ?\n*3 questions*",
+   "mystere": "developpe-epaules-h",
+   "suite": 3
+  },
+  {
+   "voix": "Question une : combien ? Maigrir, c'est vague. Cinq centimètres de tour de taille en moins, c'est clair.",
+   "titre": "combien ?",
+   "numero": 1,
+   "sous": "pas « maigrir » : 5 cm de taille en moins",
+   "image": "homme-face",
+   "allume": 0.5
+  },
+  {
+   "voix": "Question deux : quand ? Décembre, c'est trop loin. Fixe une étape tous les trois mois.",
+   "titre": "quand ?",
+   "numero": 2,
+   "sous": "une étape tous les 3 mois",
+   "cartes": [
+    [
+     "mars",
+     "−2 cm"
+    ],
+    [
+     "juin",
+     "−3 cm"
+    ],
+    [
+     "septembre",
+     "−4 cm"
+    ],
+    [
+     "décembre",
+     "−5 cm"
+    ]
+   ],
+   "des": 1.2,
+   "pas": 0.35
+  },
+  {
+   "voix": "Atérisse découpe ton objectif en quatre étapes, et chacune a sa date.",
+   "titre": "atherys découpe\n*ton objectif*",
+   "app": [
+    "2027-chemin"
+   ],
+   "cadre": [
+    26,
+    445,
+    832,
+    250
+   ]
+  },
+  {
+   "voix": "Question trois : pourquoi ? Écris une phrase, à relire les jours sans envie.",
+   "titre": "pourquoi ?",
+   "numero": 3,
+   "sous": "une phrase, à relire les jours sans envie",
+   "image": "souleve-roumain-h",
+   "allume": 0.5
+  },
+  {
+   "voix": "Écris ta résolution en commentaire, avec un chiffre.",
+   "titre": "ta résolution ?\n*en commentaire*",
+   "image": "elevations-laterales-f",
+   "marque": "commentaire"
+  },
+  {
+   "voix": "Et pour la tenir toute l'année, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "tiens-la\n*toute l’année*",
+   "app": [
+    "2027-choix"
+   ],
+   "fin": true
+  }
+ ]
+}

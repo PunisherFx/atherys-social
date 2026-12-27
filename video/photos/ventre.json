@@ -1,0 +1,77 @@
+{
+ "legende": "Les abdos, oui. Mais le ventre part surtout avec l’assiette et la marche. Enceinte, moins de 18 ans ou rapport difficile à la nourriture : vois un professionnel.\nTu fais combien de pas par jour ? 👇",
+ "hashtags": [
+  "abdos",
+  "ventre",
+  "nutrition",
+  "musculation",
+  "atherys"
+ ],
+ "scenes": [
+  {
+   "voix": "Deux cents abdominaux par jour, et toujours du ventre ?",
+   "titre": "200 abdos par jour,\n*toujours du ventre ?*",
+   "image": "homme-face",
+   "allume": 0.35
+  },
+  {
+   "voix": "C'est normal. Les abdos ne brûlent pas le gras qui est dessus.",
+   "titre": "les abdos ne brûlent pas\n*le gras au-dessus*",
+   "image": "doute-h"
+  },
+  {
+   "voix": "Voilà les trois choses qui marchent vraiment.",
+   "titre": "ce qui marche :\n*3 choses*",
+   "mystere": "repas-f",
+   "suite": 3
+  },
+  {
+   "voix": "Numéro un : mange un peu moins. Trois cents calories de moins, ça suffit.",
+   "titre": "mange un peu moins",
+   "numero": 1,
+   "sous": "environ 300 kcal, pas 1 000",
+   "image": "repas-f"
+  },
+  {
+   "voix": "Numéro deux : marche trente minutes par jour.",
+   "titre": "marche 30 minutes",
+   "numero": 2,
+   "sous": "chaque jour, même en 3 fois",
+   "image": "fessiers-f"
+  },
+  {
+   "voix": "Numéro trois : la muscu, trois fois par semaine. Pour garder ton muscle.",
+   "titre": "3 séances de muscu",
+   "numero": 3,
+   "sous": "pour garder ton muscle",
+   "image": "squat-h",
+   "allume": 0.45
+  },
+  {
+   "voix": "Et prends ton assiette en photo. Atérisse estime les calories.",
+   "titre": "une photo,\n*c’est compté*",
+   "app": [
+    "scan"
+   ],
+   "cadre": [
+    35,
+    715,
+    802,
+    235
+   ]
+  },
+  {
+   "voix": "Enregistre la vidéo, et commence demain matin.",
+   "titre": "*enregistre-la*\net commence demain",
+   "garde": "enregistre"
+  },
+  {
+   "voix": "Et pour voir ce que tu manges vraiment, Atérisse est gratuit pendant trois jours. Le lien est en bio.",
+   "titre": "vois ce que\n*tu manges vraiment*",
+   "app": [
+    "repas"
+   ],
+   "fin": true
+  }
+ ]
+}
