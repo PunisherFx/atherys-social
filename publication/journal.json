@@ -106,5 +106,11 @@
   "jour": "2027-01-01",
   "etat": "brouillon",
   "publish_id": "p_inbox_url~v2.7725886229497088022"
+ },
+ {
+  "id": "19-2027-reprise",
+  "jour": "2027-01-02",
+  "etat": "brouillon",
+  "publish_id": "p_inbox_url~v2.7726149080749164547"
  }
 ]
